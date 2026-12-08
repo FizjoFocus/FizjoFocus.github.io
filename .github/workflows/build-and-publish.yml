@@ -1,0 +1,64 @@
+name: Build Astro and publish to main
+
+on:
+  push:
+    branches:
+      - astro
+  schedule:
+    # Codziennie 02:17 UTC (03:17 / 04:17 czasu polskiego).
+    # Filtrowanie dat odbywa się w strefie Europe/Warsaw.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fizjofocus-publish-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout astro
+        uses: actions/checkout@v5
+        with:
+          ref: astro
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro
+        run: npm run build
+
+      - name: Publish public to main
+        run: |
+          rm -rf /tmp/main
+          git clone --branch main https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git /tmp/main
+
+          cd /tmp/main
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          rm -rf public
+          cp -R "$GITHUB_WORKSPACE/dist" public
+
+          git add public
+
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+
+          git commit -m "chore: rebuild from astro"
+          git push origin main
