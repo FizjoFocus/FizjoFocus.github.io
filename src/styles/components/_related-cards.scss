@@ -1,0 +1,105 @@
+@use '../base/variables' as *;
+@use '../components/method-cards' as sharedCard;
+
+.ff-related { max-width: var(--ff-layout-max); margin: 36px auto 44px; padding: 0 20px; color: #263d51; }
+.ff-related__inner { max-width: 1200px; margin: 0 auto; }
+/* Taki sam H2 jak FAQ i sekcje dolegliwości (.section-title).
+   Style są wspólne również dla podstron metod i terapii. */
+.ff-related__heading { text-align: center; margin: 40px 0 10px; }
+
+.ff-related__description { width: 100%; max-width: none; text-align: center; line-height: 1.65; margin: 0 0 20px; }
+/* Kafelki korzystają z dokładnie tych samych styli Sass co „Metody pracy”
+   na stronie głównej. Jedyny wyjątek: na podstronach nie ukrywamy kart przed animacją. */
+.ff-related__grid {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+  padding: 24px 0;
+  margin: 0 auto;
+  overflow: hidden;
+  list-style: none;
+}
+.ff-related__grid li {
+  display: flex;
+  flex: 0 1 300px;
+  max-width: 300px;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.ff-related__card {
+  @include sharedCard.card;
+  @include sharedCard.interactions;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ff-related__card-title {
+  @include sharedCard.title;
+  min-width: 0;
+}
+.ff-related__card-description { @include sharedCard.description; }
+
+/* Kafelki artykułów (najnowsze i powiązane): niższy wariant wspólnych kart.
+   Nie zmienia kafelków metod ani kart indeksu poradnika. */
+.ff-related--articles {
+  // Nie przycinaj wspolnego cienia kart ani obrysu fokusu przy krawedziach siatki.
+  .ff-related__grid {
+    overflow: visible;
+  }
+  .ff-related__grid li {
+    flex-basis: 360px;
+    max-width: 360px;
+  }
+  .ff-related__card {
+    max-width: 360px;
+    padding: 16px 20px;
+    gap: 12px;
+  }
+  .ff-related__card-title {
+    flex-direction: column;
+    gap: 6px;
+    h3 {
+      width: 100%;
+      padding: 0;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    svg {
+      flex: 0 0 30px;
+      color: #1691d7;
+    }
+  }
+}
+
+/* Zachowaj liczbę kolumn dotychczasowej siatki również na tabletach. */
+@media (min-width: 664px) {
+  .ff-related--articles .ff-related__grid li {
+    flex-basis: min(360px, calc((100% - 24px) / 2));
+  }
+}
+@media (min-width: 988px) {
+  .ff-related--articles .ff-related__grid li {
+    flex-basis: min(360px, calc((100% - 48px) / 3));
+  }
+}
+/* Na podstronach dolegliwości ikony metod są już niebieskie.
+   Dla ikon dolegliwości z nawigacji stosujemy filtr, bez edytowania ich plików. */
+.ff-related:not(.ff-related--methods) .ff-related__card-title img {
+  filter: brightness(0) saturate(100%) invert(43%) sepia(76%) saturate(1343%) hue-rotate(162deg) brightness(92%) contrast(95%);
+}
+.ff-related .ff-related__label--nowrap { white-space: nowrap; }
+@media (max-width: 600px) {
+  .ff-related { margin: 28px auto 36px; padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-related__card { transition: none; }
+  .ff-related__card:hover { transform: none; }
+}

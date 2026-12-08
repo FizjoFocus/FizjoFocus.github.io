@@ -1,0 +1,46 @@
+---
+import { conditionToMethods, therapyToConditions, methodToConditions, labels, methodIcons, homepageMethodCards, conditionIcons } from '../data/relatedPages';
+const pathname = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const isCondition = pathname.startsWith('dolegliwosci/');
+const isMethod = pathname.startsWith('metody/');
+const links = isCondition
+  ? (conditionToMethods[pathname] ?? [])
+  : isMethod
+    ? (methodToConditions[pathname] ?? [])
+    : (therapyToConditions[pathname] ?? []);
+const heading = isCondition
+  ? 'Metody, które mogę zastosować przy tym problemie'
+  : 'Powiązane dolegliwości';
+const explanation = isCondition
+  ? 'Wybór technik wynika z badania. Nie każda z\u00A0wymienionych metod będzie odpowiednia dla każdego pacjenta.'
+  : 'Zobacz, w\u00A0jakich problemach wykorzystuję wybrane elementy postępowania fizjoterapeutycznego. O\u00A0planie decyduje badanie.';
+const cards = links.map(link => ({
+  href: `/${link}/`,
+  name: isCondition ? (homepageMethodCards[link]?.name ?? labels[link] ?? link) : (labels[link] ?? link),
+  description: isCondition ? (homepageMethodCards[link]?.description ?? '') : '',
+  icon: isCondition ? methodIcons[link] : conditionIcons[link]
+}));
+---
+{cards.length > 0 && (
+  <aside class:list={["ff-related", { "ff-related--methods": isCondition }]} aria-labelledby="ff-related-title">
+    <div class="ff-related__inner">
+      <div class="section-title ff-related__heading">
+        <h2 id="ff-related-title" class={pathname.startsWith('terapie/') ? 'ff-content-title' : 'ff-section-title'}>{heading}</h2>
+      </div>
+      <p class="ff-related__description">{explanation}</p>
+      <ul class="ff-related__grid">
+        {cards.map(card => (
+          <li>
+            <a class="ff-related__card" href={card.href}>
+              <div class="ff-related__card-title">
+                {card.icon && <img src={card.icon} alt="" width="30" height="30" loading="lazy" decoding="async" aria-hidden="true" />}
+                <h3 class:list={["ff-related__label", { "ff-related__label--nowrap": card.name === "P-DTR" }]}>{card.name}</h3>
+              </div>
+              {card.description && <p class="ff-related__card-description">{card.description}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </aside>
+)}

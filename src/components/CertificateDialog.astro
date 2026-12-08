@@ -1,0 +1,15 @@
+---
+// Okno podglądu certyfikatu. Skrypt trafia tylko na strony używające tego komponentu.
+const { label = "Powiększony certyfikat szkolenia", closeLabel = "Zamknij certyfikat" } = Astro.props;
+---
+<dialog class="ff-about-page__certificate-dialog" aria-label={label}>
+    <div class="ff-about-page__certificate-dialog-inner">
+        <button type="button" class="ff-about-page__certificate-close" aria-label={closeLabel}>&times;</button>
+        <img class="ff-about-page__certificate-large" alt="" />
+        <p class="ff-about-page__certificate-caption"></p>
+    </div>
+</dialog>
+
+<script>
+    import '../scripts/about-certificates.js';
+</script>

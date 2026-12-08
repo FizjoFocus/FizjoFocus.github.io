@@ -1,0 +1,41 @@
+@use '../base/variables' as *;
+
+.cookie-banner {
+    position: fixed;
+    inset: auto 16px 16px;
+    z-index: 2000;
+    max-width: 720px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: $color-light;
+    box-shadow: 0 8px 32px rgba(31, 58, 95, 0.28);
+
+    &[hidden] {
+        display: none;
+    }
+
+    .cookie-banner_text {
+        flex: 1 1 300px;
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #2b3440;
+
+        a {
+            color: #127cb8;
+            text-decoration: underline;
+        }
+    }
+
+    .cookie-banner_actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}

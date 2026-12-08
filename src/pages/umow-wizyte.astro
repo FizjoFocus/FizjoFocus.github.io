@@ -1,0 +1,55 @@
+---
+import { householdVisitPrice, businessPhone, homeVisitPrice, officeVisitPrice } from '../lib/siteIdentity';
+import Layout from '../layouts/MethodLayout.astro';
+import CalBooking from '../components/CalBooking.astro';
+---
+<Layout title="Umów wizytę u fizjoterapeuty Wrocław | Fizjo Focus"
+ description="Zarezerwuj wizytę u mgr Pawła Kozyry w gabinecie Fizjo Focus we Wrocławiu. Kalendarz online, telefon i informacje o cenach."
+ hideContactCTA={true}>
+  <section class="ff-simple-page ff-booking-page">
+    <h1 class="ff-page-title">Umów wizytę w&nbsp;Fizjo&nbsp;Focus</h1>
+    <p class="ff-booking-lead">Wizyta w&nbsp;gabinecie we Wrocławiu trwa <strong>60 minut</strong> i&nbsp;kosztuje <strong>{officeVisitPrice}&nbsp;zł</strong>. Wybierz dogodny termin w&nbsp;kalendarzu poniżej.</p>
+
+    <p class="ff-booking-home-link">Potrzebujesz wizyty z&nbsp;dojazdem? <a href="/wizyty-domowe-wroclaw/">Sprawdź szczegóły wizyt domowych i&nbsp;obszar dojazdu</a>. Wizyty domowe umawiam telefonicznie.</p>
+
+    <CalBooking />
+
+    <section class="ff-booking-next" aria-labelledby="ff-booking-confirm-title">
+      <h2 id="ff-booking-confirm-title">Co dzieje się po wybraniu terminu?</h2>
+      <p>Po wybraniu godziny w&nbsp;kalendarzu poczekaj na wiadomość potwierdzającą termin. Jeśli termin wymaga mojej akceptacji, samo wysłanie prośby nie oznacza jeszcze potwierdzonej wizyty. W&nbsp;razie braku potwierdzenia możesz skontaktować się telefonicznie.</p>
+    </section>
+
+    <section class="ff-booking-info" aria-labelledby="ff-booking-info-title">
+      <h2 id="ff-booking-info-title">Informacje o&nbsp;wizytach</h2>
+      <p><strong>Wizyta w&nbsp;gabinecie:</strong> 60 minut, {officeVisitPrice}&nbsp;zł. Czas wizyty obejmuje wywiad, badanie funkcjonalne oraz dobrane postępowanie.</p>
+      <p><strong>Wizyta domowa:</strong> 60 minut, {homeVisitPrice}&nbsp;zł z&nbsp;dojazdem. Czas dojazdu nie jest wliczany w&nbsp;60 minut wizyty. Wizyty domowe umawiam <a href={`tel:${businessPhone}`}>telefonicznie</a>.</p>
+      <p><strong>Kolejny domownik:</strong> 60 minut, {householdVisitPrice}&nbsp;zł za osobną wizytę podczas tego samego dojazdu.</p>
+      <p><strong>Płatność:</strong> gotówka lub przelew BLIK na telefon. <a href="/cennik/">Sprawdź pełny cennik i&nbsp;przebieg pierwszej wizyty</a>.</p>
+    </section>
+
+    <section class="ff-booking-route" aria-labelledby="ff-booking-route-title">
+      <h2 id="ff-booking-route-title">Jak trafić do gabinetu?</h2>
+      <p class="ff-booking-route__address"><strong>Fizjo&nbsp;Focus:</strong> Dom Studencki T-22 (Wittigowo), ul. Zygmunta Wróblewskiego 25, <strong>51-627 Wrocław</strong>.</p>
+      <p>W&nbsp;pobliżu znajduje się przystanek <strong>Tramwajowa</strong>. Obecnie szlaban przy wjeździe na teren akademików jest otwarty. Parkowanie na ich terenie jest bezpłatne, w&nbsp;miarę dostępności miejsc. Gdy zabraknie wolnych miejsc, możesz zaparkować przy ul. Pugeta, zgodnie z&nbsp;oznakowaniem.</p>
+      <div class="ff-booking-route__actions">
+        <a class="ff-button ff-button--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fizjo%20Focus%20Fizjoterapia%20-%20Pawe%C5%82%20Kozyra%2C%20Zygmunta%20Wr%C3%B3blewskiego%2025%2C%2051-627%20Wroc%C5%82aw%2C%20Polska&amp;destination_place_id=ChIJPRsCtzjpD0cRU27RyAVdQeg" target="_blank" rel="noopener noreferrer">Wyznacz trasę</a>
+      </div>
+      <p><strong>Godziny przyjęć:</strong> 7:00-21:00, po wcześniejszym umówieniu.</p>
+    </section>
+  </section>
+</Layout>
+
+<style>
+  .ff-booking-lead {font-size:1.08rem;line-height:1.6;text-indent:2em;}
+  .ff-booking-next,.ff-booking-info,.ff-booking-route {border:1px solid #d4e7f0; border-radius:14px;padding:20px 23px;margin:22px 0;background:#f7fbfd;color:#214359;}
+  .ff-booking-next h2,.ff-booking-info h2,.ff-booking-route h2 {margin:0 0 10px;font-size:1.3rem;color:#174769;}
+  .ff-booking-next p,.ff-booking-info p,.ff-booking-route p {margin:0 0 13px;line-height:1.65;text-indent:2em;}
+  .ff-booking-home-link {text-indent:2em;}
+  .ff-booking-route__actions {display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 18px;}
+  .ff-booking-route__actions .ff-button {flex:0 1 auto;}
+  @media (min-width:742px) {.ff-booking-info p {text-indent:0;}}
+  @media (min-width:820px) {.ff-booking-route .ff-booking-route__address {text-indent:0;}}
+  @media (min-width:923px) {.ff-booking-lead {text-indent:0;}}
+  @media (min-width:1000px) {.ff-booking-home-link {text-indent:0;}}
+  @media (max-width:600px) {.ff-booking-next,.ff-booking-info,.ff-booking-route{padding:17px 15px;}}
+</style>

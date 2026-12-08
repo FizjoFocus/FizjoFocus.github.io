@@ -1,123 +1,96 @@
 ---
-import Layout from '../layouts/methodslauout.astro';
+import { businessEmail, businessPhone, businessPhoneDisplay } from '../lib/siteIdentity';
+import Layout from '../layouts/MethodLayout.astro';
 ---
 
 <Layout
   title="Polityka prywatności | Fizjo Focus"
   description="Jak Fizjo Focus przetwarza dane osobowe pacjentów i odwiedzających stronę: administrator, cele, podstawy prawne, okres przechowywania i prawa użytkownika.">
 
-    <section class="methods-page-detail">
-      <div class="container">
-       <div class="legal">
-        <h1>Polityka prywatności</h1>
-        <p class="legal_updated">Ostatnia aktualizacja: 7 września 2026</p>
+  <section class="ff-simple-page ff-privacy-page">
+    <h1 class="ff-page-title">Polityka prywatności</h1>
+    <p class="ff-privacy-page__updated">Ostatnia aktualizacja: 7 grudnia 2026</p>
 
-        <h2>Administrator danych</h2>
-        <p>
-            Administratorem Twoich danych osobowych jest <strong>Paweł Kozyra</strong>, prowadzący
-            działalność pod nazwą <strong>Fizjo Focus Fizjoterapia – Paweł Kozyra</strong>,
-            z&nbsp;gabinetem przy ul. Zygmunta Wróblewskiego 25 (Dom Studencki T-22), 51-657 Wrocław.
-        </p>
-        <p>
-            Kontakt w sprawach danych osobowych: <a href="mailto:fizjo.focus@gmail.com">fizjo.focus@gmail.com</a>,
-            telefon <a href="tel:+48661228200">+48 661 228 200</a>.
-        </p>
+    <h2 class="ff-subtitle">Administrator danych</h2>
+    <p>
+        Administratorem Twoich danych osobowych jest <strong>Paweł Kozyra</strong>, prowadzący
+        działalność pod nazwą <strong>Fizjo&nbsp;Focus Fizjoterapia – Paweł Kozyra</strong>,
+        z&nbsp;gabinetem przy ul. Zygmunta Wróblewskiego 25 (Dom Studencki T-22), 51-627 Wrocław.
+    </p>
+    <p>
+        Kontakt w&nbsp;sprawach danych osobowych: <a href={`mailto:${businessEmail}`}>{businessEmail}</a>,
+        telefon <a href={`tel:${businessPhone}`}>{businessPhoneDisplay}</a>.
+    </p>
 
-        <h2>Jakie dane zbieram</h2>
-        <p><strong>Gdy kontaktujesz się ze mną</strong> telefonicznie lub mailowo — imię, numer telefonu
-        lub adres e-mail oraz treść wiadomości, czyli to, co sam podasz.</p>
-        <p><strong>Gdy korzystasz z&nbsp;terapii</strong> — dane niezbędne do prowadzenia dokumentacji
-        fizjoterapeutycznej, w&nbsp;tym informacje o&nbsp;stanie zdrowia. Są to dane szczególnej kategorii
-        i&nbsp;traktuję je z&nbsp;odpowiednią starannością.</p>
-        <p><strong>Gdy rezerwujesz wizytę online</strong> — imię, adres e-mail i&nbsp;numer telefonu,
-        które podajesz w&nbsp;formularzu rezerwacji. Nie pytam tam o&nbsp;stan zdrowia — o&nbsp;tym
-        porozmawiamy na wizycie.</p>
-        <p><strong>Gdy odwiedzasz tę stronę</strong> — wyłącznie anonimowe statystyki odwiedzin,
-        i&nbsp;tylko jeśli wyrazisz na to zgodę. Bez zgody żadne narzędzie analityczne się nie uruchamia.</p>
+    <h2 class="ff-subtitle">Jakie dane zbieram</h2>
+    <p><strong>Gdy kontaktujesz się ze mną</strong> telefonicznie lub mailowo - imię, numer telefonu
+    lub adres e-mail oraz treść wiadomości, czyli to, co sam podasz.</p>
+    <p><strong>Gdy korzystasz z&nbsp;terapii</strong> - dane niezbędne do prowadzenia dokumentacji
+    fizjoterapeutycznej, w&nbsp;tym informacje o&nbsp;stanie zdrowia. Są to dane szczególnej kategorii
+    i&nbsp;traktuję je z&nbsp;odpowiednią starannością.</p>
+    <p><strong>Gdy rezerwujesz wizytę online</strong> - imię, adres e-mail i&nbsp;numer telefonu,
+    które podajesz w&nbsp;formularzu rezerwacji. Nie pytam tam o&nbsp;stan zdrowia - o&nbsp;tym
+    porozmawiamy na wizycie.</p>
+    <p><strong>Gdy odwiedzasz tę stronę</strong> - dostawcy hostingu i&nbsp;ochrony serwisu mogą przetwarzać dane techniczne połączenia, takie jak adres IP, czas żądania i&nbsp;informacje o&nbsp;przeglądarce. Cloudflare Web Analytics / Real User Measurements (RUM) służy do statystyk odwiedzin i&nbsp;pomiaru działania strony bez analitycznych plików cookie. Po dobrowolnej zgodzie korzystam również z&nbsp;Google Analytics 4 (GA4), aby analizować ruch na poszczególnych podstronach i&nbsp;działania kontaktowe.</p>
 
-        <h2>Po co i&nbsp;na jakiej podstawie</h2>
-        <ul>
-            <li>Umówienie i&nbsp;przeprowadzenie wizyty — podjęcie działań na Twoje żądanie
-            oraz wykonanie umowy (art. 6 ust. 1 lit. b RODO).</li>
-            <li>Prowadzenie dokumentacji fizjoterapeutycznej — obowiązek prawny ciążący na
-            administratorze oraz świadczenie opieki zdrowotnej (art. 6 ust. 1 lit. c
-            i&nbsp;art. 9 ust. 2 lit. h RODO).</li>
-            <li>Odpowiedź na pytanie zadane telefonicznie lub mailowo — prawnie uzasadniony
-            interes, jakim jest komunikacja z&nbsp;osobami zainteresowanymi (art. 6 ust. 1 lit. f RODO).</li>
-            <li>Statystyka odwiedzin strony — wyłącznie Twoja zgoda (art. 6 ust. 1 lit. a RODO),
-            którą możesz w&nbsp;każdej chwili wycofać.</li>
-        </ul>
+    <h2 class="ff-subtitle">Po co i&nbsp;na jakiej podstawie</h2>
+    <ul>
+        <li>Umówienie i&nbsp;przeprowadzenie wizyty - podjęcie działań na Twoje żądanie
+        oraz wykonanie umowy (art. 6 ust. 1 lit. b RODO).</li>
+        <li>Prowadzenie dokumentacji fizjoterapeutycznej - obowiązek prawny ciążący na
+        administratorze oraz świadczenie opieki zdrowotnej (art. 6 ust. 1 lit. c
+        i&nbsp;art. 9 ust. 2 lit. h RODO).</li>
+        <li>Odpowiedź na pytanie zadane telefonicznie lub mailowo - prawnie uzasadniony
+        interes, jakim jest komunikacja z&nbsp;osobami zainteresowanymi (art. 6 ust. 1 lit. f RODO).</li>
+        <li>Pomiar ruchu na stronie za pomocą Cloudflare Web Analytics bez analitycznych plików cookie — prawnie uzasadniony interes polegający na ocenie działania strony (art. 6 ust. 1 lit. f RODO).</li>
+        <li>Opcjonalna analityka Google Analytics 4 - dobrowolna zgoda (art. 6 ust. 1 lit. a RODO), którą można wycofać w&nbsp;ustawieniach cookies w&nbsp;stopce.</li>
+    </ul>
 
-        <h2>Jak długo przechowuję dane</h2>
-        <p>
-            Dokumentację fizjoterapeutyczną przechowuję przez okres wymagany przepisami o&nbsp;dokumentacji
-            medycznej. Korespondencję, która nie zakończyła się wizytą, usuwam po zakończeniu sprawy.
-            Dane statystyczne ze strony przechowywane są przez okres wskazany w&nbsp;ustawieniach Google
-            Analytics, nie dłużej niż 14 miesięcy.
-        </p>
+    <h2 class="ff-subtitle">Jak długo przechowuję dane</h2>
+    <p>
+        Dokumentację fizjoterapeutyczną przechowuję przez okres wymagany przepisami o&nbsp;dokumentacji
+        medycznej. Korespondencję, która nie zakończyła się wizytą, usuwam po zakończeniu sprawy.
+        Zbiorcze statystyki strony przechowywane są zgodnie z&nbsp;ustawieniami i&nbsp;zasadami retencji Cloudflare Web Analytics. Dane użytkowników i&nbsp;zdarzeń GA4 są przechowywane przez 2 lub 14 miesięcy, zależnie od ustawień usługi; zagregowane raporty mogą być dostępne dłużej. Wybór dotyczący analityki jest zapisywany w&nbsp;przeglądarce na 180 dni.
+    </p>
 
-        <h2>Komu przekazuję dane</h2>
-        <p>
-            Nie sprzedaję ani nie udostępniam danych w&nbsp;celach marketingowych. Dane mogą być powierzone
-            podmiotom, które obsługują moją działalność technicznie: dostawcy hostingu strony
-            (DigitalOcean, Cloudflare), dostawcy poczty elektronicznej (Google), dostawcy systemu
-            rezerwacji wizyt (Cal.com) oraz — jeśli wyrazisz zgodę — Google Ireland Limited
-            w&nbsp;zakresie statystyki odwiedzin. Dane mogą być również udostępnione podmiotom
-            uprawnionym na podstawie przepisów prawa.
-        </p>
+    <h2 class="ff-subtitle">Komu przekazuję dane</h2>
+    <p>
+        Nie sprzedaję danych osobowych. Dane analityczne mogą być dostępne dla upoważnionych osób wspierających mnie w&nbsp;analizie ruchu i&nbsp;SEO. Dane mogą być powierzone
+        podmiotom, które obsługują moją działalność technicznie: dostawcy hostingu strony
+        (DigitalOcean, Cloudflare), dostawcy poczty elektronicznej (Google), dostawcy systemu
+        rezerwacji wizyt (Cal.com) oraz Cloudflare w&nbsp;zakresie statystyk odwiedzin. Po wyrażeniu zgody na dodatkową analitykę dane techniczne przetwarza także Google Ireland Limited jako dostawca Google Analytics 4, a&nbsp;w&nbsp;zakresie obsługi usługi także inne podmioty Google. Po wybraniu
+        opcji wyświetlenia mapy dane techniczne połączenia mogą trafić również do Google (Google Maps).
+        Dane mogą być również udostępnione podmiotom
+        uprawnionym na podstawie przepisów prawa.
+    </p>
 
-        <h2>Pliki cookie</h2>
-        <p>
-            Strona nie używa plików cookie do działania — możesz korzystać z&nbsp;niej w&nbsp;całości bez
-            wyrażania jakiejkolwiek zgody. Jedyne cookie, jakie mogą się pojawić, pochodzą z&nbsp;Google
-            Analytics i&nbsp;zapisują się dopiero po kliknięciu „Akceptuję" w&nbsp;komunikacie na dole strony.
-        </p>
-        <p>
-            Twój wybór zapamiętuję w&nbsp;pamięci lokalnej przeglądarki. Możesz go zmienić w każdej chwili:
-        </p>
-        <p>
-            <button type="button" id="reset-consent" class="btn-solid">
-                Zmień zgodę na cookie
-            </button>
-        </p>
+    <h2 class="ff-subtitle">Pliki cookie i&nbsp;usługi zewnętrzne</h2>
+    <p><strong>Cloudflare.</strong> Korzystam z&nbsp;Cloudflare Web Analytics / RUM do zbiorczych pomiarów odwiedzin i&nbsp;wydajności strony. Według dostawcy narzędzie to nie zapisuje analitycznych plików cookie ani danych w&nbsp;localStorage. Nie korzystam z&nbsp;narzędzi reklamowych. GA4 wymaga odrębnej zgody. Cloudflare może stosować techniczne pliki cookie związane z&nbsp;ochroną strony (np. <code>cf_clearance</code> po przejściu weryfikacji bezpieczeństwa), gdy są one potrzebne do obsługi żądania lub zabezpieczenia serwisu.</p>
+    <h3 id="analityka-ga4" class="ff-subtitle">Opcjonalna analityka Google Analytics 4</h3>
+    <p>Google Analytics 4 (GA4) uruchamia się wyłącznie po wybraniu „Akceptuję” w&nbsp;banerze zgody. Możesz odmówić lub w&nbsp;dowolnym momencie wycofać zgodę, wybierając „Ustawienia cookies” w&nbsp;stopce i&nbsp;„Odrzucam”. Nie wpływa to na dostęp do strony ani umawianie wizyt. Sygnały Global Privacy Control i&nbsp;Do Not Track blokują analitykę.</p>
+    <p>Pomiar obejmuje adresy i&nbsp;tytuły odwiedzanych publicznych podstron (w&nbsp;tym artykułów i&nbsp;stron dotyczących dolegliwości), źródła odwiedzin, przybliżoną lokalizację, urządzenie, czas zaangażowania, przewijanie i&nbsp;rodzaje kliknięć (np. telefon, rezerwacja, mapa, opinie). GA4 może zapisywać analityczne pliki cookie, m.in. <code>_ga</code> i&nbsp;<code>_ga_*</code>, służące rozpoznawaniu przeglądarki i&nbsp;sesji. W&nbsp;konfiguracji strony ich okres ważności wynosi 180 dni i&nbsp;może być odnawiany podczas kolejnych wizyt. Google przetwarza także dane techniczne połączenia, w&nbsp;tym adres IP, którego GA4 według dostawcy nie rejestruje ani nie przechowuje jako indywidualnego adresu IP.</p>
+    <p>Nie przekazuję treści formularzy, danych kontaktowych pacjentów, dokumentacji medycznej ani danych rezerwacji. Własne zdarzenia nie zawierają parametrów adresów URL ani fragmentów adresów. Nie stosuję remarketingu, Google Signals ani personalizacji reklam. Informacje o&nbsp;przetwarzaniu danych i&nbsp;możliwych transferach poza EOG, w&nbsp;tym do USA, oraz stosowanych przez Google zabezpieczeniach: <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener noreferrer">Polityka prywatności Google</a>, <a href="https://business.safety.google/adsprocessorterms/" target="_blank" rel="noopener noreferrer">warunki przetwarzania danych</a> oraz <a href="https://policies.google.com/technologies/partner-sites?hl=pl" target="_blank" rel="noopener noreferrer">informacje o&nbsp;danych z&nbsp;witryn partnerskich</a>.</p>
+    <p>Decyzja o&nbsp;zgodzie lub odmowie wraz z&nbsp;terminem ważności jest zapisywana lokalnie w&nbsp;przeglądarce (localStorage, 180 dni). Po upływie tego okresu potrzebna jest ponowna zgoda. Wycofanie zgody blokuje kolejne pomiary i&nbsp;usuwa dostępne analityczne pliki cookie GA4 z&nbsp;domeny strony. Nie wpływa na zgodność z&nbsp;prawem wcześniejszego przetwarzania.</p>
+    <p><strong>Google Maps.</strong> Mapa nie ładuje się automatycznie. Dopiero po kliknięciu przycisku „Wyświetl mapę Google” przeglądarka nawiąże połączenie z&nbsp;Google, który może otrzymać dane techniczne, takie jak adres IP, i&nbsp;stosować swoje technologie przechowywania informacji. Możesz korzystać z&nbsp;adresu gabinetu bez otwierania mapy. Szczegóły: <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener noreferrer">Polityka prywatności Google</a>.</p>
+    <p><strong>Cal.com.</strong> Na stronie <a href="/umow-wizyte/">rezerwacji wizyty</a> kalendarz nie pobiera się automatycznie. Dopiero po wybraniu „Wyświetl dostępne terminy” ładowany jest zewnętrzny formularz Cal.com. Dostawca może otrzymać dane techniczne połączenia i&nbsp;korzystać z&nbsp;technologii niezbędnych do przeprowadzenia rezerwacji. Dane wpisane w&nbsp;formularzu są przetwarzane przy realizacji rezerwacji. Szczegóły: <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">Polityka prywatności Cal.com</a>. Rezerwacja jest również możliwa telefonicznie, bez korzystania z&nbsp;formularza.</p>
+    <p>Otworzenie mapy lub kalendarza jest dobrowolne. Nie zapisuję wyboru ich wyświetlenia w&nbsp;przeglądarce - przy kolejnym wejściu trzeba ponownie kliknąć. Samo otworzenie zewnętrznej usługi nie zastępuje zgód, które mogą być wymagane dla niekoniecznych technologii stosowanych przez dostawcę.</p>
+    <h2 class="ff-subtitle">Twoje prawa</h2>
+    <p>
+        Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia lub ograniczenia
+        przetwarzania, prawo do przenoszenia danych, prawo sprzeciwu wobec przetwarzania opartego
+        na prawnie uzasadnionym interesie oraz prawo do wycofania zgody w&nbsp;dowolnym momencie -
+        wycofanie nie wpływa na zgodność z&nbsp;prawem przetwarzania sprzed jej wycofania.
+    </p>
+    <p>
+        Aby skorzystać z&nbsp;tych praw, napisz na <a href={`mailto:${businessEmail}`}>{businessEmail}</a>.
+        Przysługuje Ci również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych
+        (ul. Stawki 2, 00-193 Warszawa).
+    </p>
 
-        <h2>Twoje prawa</h2>
-        <p>
-            Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia lub ograniczenia
-            przetwarzania, prawo do przenoszenia danych, prawo sprzeciwu wobec przetwarzania opartego
-            na prawnie uzasadnionym interesie oraz prawo do wycofania zgody w&nbsp;dowolnym momencie —
-            wycofanie nie wpływa na zgodność z&nbsp;prawem przetwarzania sprzed jej wycofania.
-        </p>
-        <p>
-            Aby skorzystać z&nbsp;tych praw, napisz na <a href="mailto:fizjo.focus@gmail.com">fizjo.focus@gmail.com</a>.
-            Przysługuje Ci również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych
-            (ul. Stawki 2, 00-193 Warszawa).
-        </p>
-
-        <h2>Podanie danych</h2>
-        <p>
-            Podanie danych jest dobrowolne, ale bez danych kontaktowych nie umówię wizyty, a&nbsp;bez
-            informacji o&nbsp;stanie zdrowia nie mogę bezpiecznie prowadzić terapii.
-        </p>
-        <p class="legal_cta">
-            <a href="/#kontakt" class="btn-solid">Skontaktuj się ze mną!</a>
-        </p>
-       </div>
-      </div>
-    </section>
-
-    <script is:inline>
-        document.getElementById('reset-consent').addEventListener('click', function () {
-            try { localStorage.removeItem('ff-consent') } catch (e) {}
-            // Existing analytics cookies are dropped so withdrawal actually takes effect
-            document.cookie.split(';').forEach(function (c) {
-                var name = c.trim().split('=')[0]
-                if (name.indexOf('_ga') !== 0) return
-                var expire = '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'
-                document.cookie = name + expire
-                document.cookie = name + expire + ';domain=.' + location.hostname
-            })
-            location.reload()
-        })
-    </script>
+    <h2 class="ff-subtitle">Podanie danych</h2>
+    <p>
+        Podanie danych jest dobrowolne, ale bez danych kontaktowych nie umówię wizyty, a&nbsp;bez
+        informacji o&nbsp;stanie zdrowia nie mogę bezpiecznie prowadzić terapii.
+    </p>
+  </section>
 </Layout>

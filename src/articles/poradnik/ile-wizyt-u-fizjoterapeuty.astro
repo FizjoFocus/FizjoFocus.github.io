@@ -1,0 +1,128 @@
+---
+import { officeVisitPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/MethodLayout.astro';
+import { getPoradnikPost } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+const post = getPoradnikPost(Astro.url.pathname)!;
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout title={post.title} description={post.description}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow">Poradnik Fizjo&nbsp;Focus · {post.category}</p>
+      <h1 class="ff-page-title">{post.heading}</h1>
+      <p class="ff-guide__lead">Nie ma jednej liczby wizyt u&nbsp;fizjoterapeuty odpowiedniej dla każdego pacjenta. Innego postępowania wymaga krótkotrwała dolegliwość, innego rehabilitacja po operacji, a&nbsp;jeszcze innego ból utrzymujący się przez wiele miesięcy. Liczbę spotkań najlepiej ustalać na podstawie badania, celu i&nbsp;rzeczywistych postępów, zamiast z&nbsp;góry obiecywać konkretny rezultat po określonej liczbie wizyt.</p>
+      <div class="ff-guide__byline">
+        <a href="/o-mnie/" aria-label="Poznaj autora artykułu"><img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="54" height="72" loading="lazy" decoding="async" /></a>
+        <div>
+          <strong><a href="/o-mnie/">mgr Paweł Kozyra</a></strong>
+          <span>Fizjoterapeuta · PWZFz 66039</span>
+          <span>Opublikowano: <time datetime={post.published}>{formatDate(post.published)} r.</time> · ok. {post.minutes} min czytania</span>
+        </div>
+      </div>
+    </header>
+    <aside class="ff-guide__summary" aria-labelledby="skrot-title">
+      <h2 id="skrot-title" class="ff-content-title">W skrócie</h2>
+      <p><strong>Jedna konsultacja może wystarczyć do ustalenia planu i&nbsp;instruktażu, ale nie zawsze wystarcza do rozwiązania problemu.</strong></p>
+      <p>Jeśli postępy są niewystarczające, trzeba ponownie ocenić problem, dawkę ćwiczeń oraz potrzebę dodatkowej diagnostyki, a&nbsp;nie automatycznie zwiększać liczbę zabiegów.</p>
+    </aside>
+    <nav class="ff-guide__toc" aria-label="Spis treści">
+      <strong>W&nbsp;tym artykule:</strong>
+      <a href="#czynniki">Od czego zależy liczba wizyt?</a>
+      <a href="#jedna">Kiedy jedno spotkanie może być wystarczające?</a>
+      <a href="#regularnie">Kiedy potrzebne są regularne spotkania?</a>
+      <a href="#postep">Po czym poznać, że rehabilitacja przynosi efekt?</a>
+      <a href="#brak">Co zrobić, jeśli kolejne wizyty nie pomagają?</a>
+      <a href="#koszt">Jak zaplanować koszty wizyt?</a>
+      <a href="#faq">Najczęstsze pytania</a>
+    </nav>
+    <section id="czynniki" aria-labelledby="czynniki-title">
+      <h2 id="czynniki-title" class="ff-content-title">Od czego zależy liczba wizyt?</h2>
+      <ul>
+        <li>Rodzaj i&nbsp;czas trwania problemu: świeży uraz, stan pooperacyjny, dolegliwość przewlekła i&nbsp;nawracająca mogą wymagać różnego planu.</li>
+        <li>Cel: powrót do samodzielnego chodzenia, komfort pracy przy biurku lub powrót do sportu to różne wymagania.</li>
+        <li>Stan zdrowia i&nbsp;zalecenia medyczne, w&nbsp;tym ograniczenia obciążania po operacji.</li>
+        <li>Możliwość samodzielnego wykonywania ćwiczeń i&nbsp;dostęp do pomocy w&nbsp;domu.</li>
+        <li>Reakcja na postępowanie oraz zmiany obserwowane między spotkaniami.</li>
+      </ul>
+      <p>Nie zawsze większa liczba wizyt daje lepszy efekt. Ważne jest, do czego służy każda kolejna konsultacja.</p>
+    </section>
+    <section id="jedna" aria-labelledby="jedna-title">
+      <h2 id="jedna-title" class="ff-content-title">Kiedy jedno spotkanie może być wystarczające?</h2>
+      <p>Niektórzy pacjenci potrzebują przede wszystkim oceny, wyjaśnienia problemu i&nbsp;instruktażu samodzielnego postępowania. Jeżeli stan zdrowia na to pozwala, mogą później realizować uzgodniony plan bez częstych wizyt.</p>
+      <p>Dobrze jest ustalić kryteria ponownego kontaktu: np. brak oczekiwanej poprawy funkcji, trudność z&nbsp;progresją ćwiczeń lub nowe objawy. Jedno spotkanie nie oznacza obietnicy wyleczenia, a&nbsp;decyzja zależy od konkretnej sytuacji.</p>
+    </section>
+    <section id="regularnie" aria-labelledby="regularnie-title">
+      <h2 id="regularnie-title" class="ff-content-title">Kiedy potrzebne są regularne spotkania?</h2>
+      <p>Po operacji lub poważniejszym urazie cele zmieniają się w&nbsp;kolejnych etapach rehabilitacji. Początkowo może być potrzebna nauka bezpiecznych czynności, później poprawa siły, zakresu ruchu i&nbsp;tolerancji większych obciążeń. Częstotliwość kontroli zależy również od wytycznych operatora.</p>
+      <p>Przy bólu przewlekłym istotna bywa praca nad stopniowym odzyskiwaniem aktywności i&nbsp;radzeniem sobie z&nbsp;wahaniami objawów. Część pacjentów potrzebuje regularnego wsparcia, a&nbsp;część może pracować samodzielnie przez dłuższy czas między kontrolami.</p>
+    </section>
+    <section id="postep" aria-labelledby="postep-title">
+      <h2 id="postep-title" class="ff-content-title">Po czym poznać, że rehabilitacja przynosi efekt?</h2>
+      <p>Warto wybrać na początku jedno lub kilka mierzalnych zadań. Przykładem jest czas spaceru, liczba stopni pokonywanych bez pomocy, tolerancja siedzenia lub możliwość wykonania ruchu potrzebnego w&nbsp;pracy. Natężenie bólu jest ważne, lecz nie powinno być jedyną miarą postępu.</p>
+      <p>Jeżeli rezultat utrzymuje się także poza gabinetem, łatwiej zdecydować, czy zwiększyć trudność ćwiczeń, ograniczyć częstotliwość wizyt lub zakończyć regularną terapię. Krótkotrwała poprawa tuż po spotkaniu nie musi oznaczać trwałej zmiany.</p>
+    </section>
+    <section id="brak" aria-labelledby="brak-title">
+      <h2 id="brak-title" class="ff-content-title">Co zrobić, jeśli kolejne wizyty nie pomagają?</h2>
+      <p>Jeżeli mimo realizowania uzgodnionego planu nie osiągasz istotnej poprawy, omów to z&nbsp;fizjoterapeutą. Warto sprawdzić, czy nadal aktualne są założenia badania, czy ćwiczenia są odpowiednio dobrane i&nbsp;czy potrzebna jest konsultacja lekarska. Celem nie jest kontynuowanie tego samego postępowania bez końca.</p>
+      <p>Nowe lub nasilające się objawy neurologiczne, nagły silny ból i&nbsp;inne niepokojące zmiany wymagają odpowiedniej oceny medycznej.</p>
+    </section>
+    <section id="koszt" aria-labelledby="koszt-title">
+      <h2 id="koszt-title" class="ff-content-title">Jak zaplanować koszty wizyt?</h2>
+      <p>W&nbsp;Fizjo&nbsp;Focus każda wizyta gabinetowa kosztuje {officeVisitPrice}&nbsp;zł za 60 minut. Dla orientacji trzy spotkania kosztują {officeVisitPrice * 3} zł, a pięć – {officeVisitPrice * 5} zł. To przykłady budżetu, a nie zalecana liczba wizyt.</p>
+      <p>Na pierwszej konsultacji warto zapytać o&nbsp;proponowany plan, cele najbliższego etapu i&nbsp;warunki jego modyfikacji. W&nbsp;ten sposób łatwiej dopasować rehabilitację także do możliwości czasowych i&nbsp;finansowych.</p>
+    </section>
+    <section class="faq ff-guide__faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="ff-section-title">Najczęstsze pytania</h2>
+      <div class="faq_container" id="faq-title-container">
+        <div class="faq_container-item">
+          <h3>Czy trzeba chodzić do fizjoterapeuty co tydzień?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy trzeba chodzić do fizjoterapeuty co tydzień?" aria-expanded="false" aria-controls="faq-title-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie zawsze. Odstępy między wizytami zależą od potrzeb, możliwości i&nbsp;etapu rehabilitacji.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy brak bólu oznacza koniec rehabilitacji?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy brak bólu oznacza koniec rehabilitacji?" aria-expanded="false" aria-controls="faq-title-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie w&nbsp;każdym przypadku. Po niektórych urazach ważne są także siła, sprawność i&nbsp;kryteria powrotu do aktywności.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy można zmienić plan po kilku spotkaniach?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy można zmienić plan po kilku spotkaniach?" aria-expanded="false" aria-controls="faq-title-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Tak. Ponowna ocena i&nbsp;dostosowanie planu to naturalny element fizjoterapii.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ff-guide__references" aria-labelledby="zrodla-title">
+      <h2 id="zrodla-title" class="ff-content-title">Źródła i&nbsp;sposób ich interpretacji</h2>
+      <ol>
+        <li><a href="https://www.nice.org.uk/guidance/NG197/chapter/recommendations" target="_blank" rel="noopener noreferrer">NICE NG197 – wspólne podejmowanie decyzji</a> – omawianie celów, możliwości leczenia i&nbsp;preferencji pacjenta.</li>
+        <li><a href="https://www.nice.org.uk/guidance/ng59/chapter/recommendations" target="_blank" rel="noopener noreferrer">NICE NG59 – ból krzyża i&nbsp;rwa kulszowa</a> – zalecenia dla osób z&nbsp;bólem krzyża lub rwą kulszową, nie dla każdego rodzaju bólu.</li>
+        <li><a href="https://www.who.int/news/item/07-12-2023-who-releases-guidelines-on-chronic-low-back-pain" target="_blank" rel="noopener noreferrer">WHO (2023) – przewlekły pierwotny ból krzyża</a> – zalecenia dla dorosłych z&nbsp;przewlekłym pierwotnym bólem krzyża, a&nbsp;nie wszystkich schorzeń.</li>
+      </ol>
+      <p class="ff-guide__disclaimer">Artykuł ma charakter edukacyjny, nie służy do samodzielnej diagnozy i&nbsp;nie zastępuje indywidualnej konsultacji medycznej. Informacje organizacyjne mogą ulec zmianie.</p>
+    </section>
+    <aside class="ff-guide__author" aria-label="Informacje o autorze">
+      <img src="/img/Zdjęcie_profilowe_small.webp" width="84" height="112" alt="mgr Paweł Kozyra – fizjoterapeuta" loading="lazy" decoding="async" />
+      <div><strong>mgr Paweł Kozyra</strong><p>Fizjoterapeuta, PWZFz 66039. Absolwent AWF we Wrocławiu. Zawodowo pracuję od 2018 roku, prowadząc fizjoterapię w&nbsp;gabinecie i&nbsp;podczas wizyt domowych.</p><a href="/o-mnie/">Więcej o&nbsp;moim wykształceniu i&nbsp;doświadczeniu</a></div>
+    </aside>
+    <nav class="ff-guide__bottom-links" aria-label="Powiązane strony">
+      <a href="/poradnik/dlaczego-bol-wraca-mimo-cwiczen-i-masazu/">Dlaczego ból wraca mimo ćwiczeń i&nbsp;masażu?</a>
+      {getPoradnikPost('/poradnik/jak-przygotowac-sie-do-fizjoterapeuty/') && <a href="/poradnik/jak-przygotowac-sie-do-fizjoterapeuty/">Jak przygotować się do pierwszej wizyty?</a>}
+      <a href="/cennik/">Cennik wizyt</a>
+      <a href="/umow-wizyte/">Umów wizytę w&nbsp;gabinecie</a>
+      <a href="/poradnik/">Wróć do poradnika</a>
+    </nav>
+  </article>
+</Layout>

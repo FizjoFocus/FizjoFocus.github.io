@@ -1,0 +1,20 @@
+---
+import { getPublishedPatientCases } from '../data/patientCases';
+const stories = getPublishedPatientCases();
+---
+{stories.length > 0 && (
+  <section aria-labelledby="ff-guide-cases-title">
+    <h2 id="ff-guide-cases-title" class="ff-content-title">Historie z&nbsp;praktyki fizjoterapeutycznej</h2>
+    <p>Opisy indywidualnych przypadków, opublikowane za zgodą pacjentów po usunięciu informacji pozwalających ich rozpoznać. Przebieg i&nbsp;reakcja na terapię mogą się różnić u&nbsp;innych osób.</p>
+    <div class="ff-guide__cards">
+      {stories.map(story => (
+        <article class="ff-guide__card">
+          <p class="ff-guide__category">Opis przypadku · fizjoterapia</p>
+          <h3><a href={`/poradnik/przypadki/${story.slug}/`}>{story.title}</a></h3>
+          <p>{story.excerpt}</p>
+          <a class="ff-guide__read ff-button ff-button--outline" href={`/poradnik/przypadki/${story.slug}/`}>Poznaj przebieg konsultacji <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

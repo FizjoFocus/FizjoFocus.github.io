@@ -8,7 +8,9 @@ if (track) {
 	const originalSlides = Array.from(track.children)
 
 	originalSlides.forEach((_, i) => {
-		const dot = document.createElement('span')
+		const dot = document.createElement('button')
+		dot.type = 'button'
+		dot.setAttribute('aria-label', `Przejdź do opinii ${i + 1} z ${originalSlides.length}`)
 		dot.className = 'carousel-dot' + (i === 0 ? ' active' : '')
 		dot.addEventListener('click', () => {
 			index = i + 1
@@ -30,10 +32,11 @@ if (track) {
 	let auto
 
 	const update = (animate = true) => {
-		track.style.transition = animate ? 'transform .6s ease' : 'none'
+		track.style.transition = animate ? 'transform 0.3s ease' : 'none'
 		track.style.transform = `translateX(-${index * 100}%)`
-		dots.forEach(d => d.classList.remove('active'))
+		dots.forEach(d => { d.classList.remove('active'); d.removeAttribute('aria-current') })
 		dots[index - 1]?.classList.add('active')
+		dots[index - 1]?.setAttribute('aria-current', 'true')
 	}
 
 	const next = () => {

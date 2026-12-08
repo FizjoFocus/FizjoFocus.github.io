@@ -1,0 +1,16 @@
+---
+import { getBreadcrumbItems } from '../lib/breadcrumbs';
+interface Props { title: string }
+const { title } = Astro.props;
+const crumbs = getBreadcrumbItems(Astro.url.pathname, title);
+---
+<nav class="ff-breadcrumbs" aria-label="Ścieżka nawigacji">
+  {crumbs.map((crumb, index) => (
+    <>
+      {index > 0 && <span aria-hidden="true">›</span>}
+      {index === crumbs.length - 1
+        ? <span aria-current="page">{crumb.name}</span>
+        : <a href={crumb.item}>{crumb.name}</a>}
+    </>
+  ))}
+</nav>

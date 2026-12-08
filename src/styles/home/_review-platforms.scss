@@ -1,0 +1,45 @@
+@use '../base/variables' as *;
+
+/* Poprawka 37: kafelki zewnętrznych profili opinii. */
+.ff-reviews-platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 760px);
+  margin: 22px auto 28px;
+}
+.ff-review-platform {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 18px;
+  border: 1px solid #c8deeb;
+  border-radius: 16px;
+  background: #f9fcfe;
+  text-align: center;
+  min-width: 0;
+}
+.ff-review-platform__brand {display:flex;align-items:center;justify-content:center;gap:10px;}
+.ff-review-platform__brand h3 {margin:0;font-size:1.12rem;color:#173f5e;}
+.ff-review-platform__logo {display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid #d6e1eb;font-weight:800;}
+.ff-review-platform__logo--google {color:#4285f4;font-size:1.45rem;}
+.ff-review-platform__logo--znany {color:#1664a0;font-size:.84rem;}
+.ff-review-platform__score {margin:4px 0 0;font-size:2.3rem;line-height:1.1;font-weight:700;color:#12456c;}
+.ff-review-platform__score span {font-size:1rem;color:#476477;font-weight:500;}
+.ff-review-platform__stars {color:#99710e;letter-spacing:1px;font-size:1.1rem;}
+.ff-review-platform__count {margin:1px 0 3px;font-size:.9rem;color:#4d6273;}
+.ff-review-platform > a,
+.reviews .ff-review-source a {color:#07588e;text-decoration:underline;text-underline-offset:3px;}
+.ff-review-platform > a {font-size:.9rem;font-weight:700;line-height:1.45;}
+.ff-review-platform > a:focus-visible,
+.reviews .ff-review-source a:focus-visible {outline:3px solid #d39b18;outline-offset:3px;}
+.ff-reviews-voices-title {color:#173f5e;font-size:1.15rem;text-align:center;margin:0 0 12px;}
+.reviews .carousel-container .carousel-slide .ff-review-source {font-size:.82rem;line-height:1.45;margin:8px auto 2px;max-width:34ch;color:#3f5261;}
+.reviews .carousel-container .carousel-dot:focus-visible {outline:3px solid #d39b18;outline-offset:4px;}
+.reviews .carousel-container .carousel-dot {border:none;padding:0;}
+@media(max-width:620px) {
+  .ff-reviews-platforms {grid-template-columns:1fr;gap:12px;max-width:420px;}
+  .ff-review-platform {padding:16px 14px;}
+  .ff-review-platform__score {font-size:2rem;}
+}

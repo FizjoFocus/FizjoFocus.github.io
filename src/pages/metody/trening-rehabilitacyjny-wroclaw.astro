@@ -1,164 +1,237 @@
 ---
-import Layout from '../../layouts/methodslauout.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/trening-rehabilitacyjny-wroclaw/';
+const description = "Trening rehabilitacyjny we Wrocławiu: jak dobiera się ćwiczenia po urazie, podczas rekonwalescencji i przy bólu? Plan ćwiczeń, dawkowanie obciążeń i kontrola postępów.";
+const schema = makeMethodServiceSchema(path, { title: "Trening rehabilitacyjny Wrocław – ćwiczenia podczas rehabilitacji", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-  title="Trening Rehabilitacyjny Wrocław – Fizjo Focus Paweł Kozyra"
-  description="Profesjonalny trening rehabilitacyjny i medyczny we Wrocławiu. Bezpieczny powrót do aktywności fizycznej po urazach, budowanie siły, stabilizacji i zapobieganie kontuzjom."
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "ManipulativeTherapy"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/trening-rehabilitacyjny-wroclaw/#therapy",
-      "name": "Trening Rehabilitacyjny Wrocław",
-      "description": "Profesjonalny trening medyczny i rehabilitacyjny we Wrocławiu. Indywidualnie dobrane ćwiczenia wzmacniające, poprawiające stabilizację i przywracające pełną sprawność po urazach i operacjach.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/trening-rehabilitacyjny-wroclaw/"
-      },
-      "aspect": [
-        "trening rehabilitacyjny",
-        "trening medyczny",
-        "ćwiczenia korygujące",
-        "stabilizacja centralna (core)",
-        "rehabilitacja pourazowa",
-        "motoryka"
-      ],
-      "indication": [
-        "Stany po operacjach ortopedycznych",
-        "Powrót do sportu po kontuzji",
-        "Przewlekłe bóle wynikające z osłabienia mięśni",
-        "Wady postawy i asymetrie ciała",
-        "Niestabilność stawów i nawracające mikrourazy",
-        "Brak siły i wytrzymałości mięśniowej po unieruchomieniu",
-        "Prehabilitacja (przygotowanie do zabiegów operacyjnych)"
-      ]
-    }
-  ]
-}'
->
-
+<Layout title="Ćwiczenia rehabilitacyjne Wrocław – plan i progresja | Fizjo Focus" description={description} schema={schema}>
 <section class="methods-page-detail">
     <div class="container">
 
         <header class="methods-page-header">
 
             <img src="/icons/methods-icons/training-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-            <h1>Trening Rehabilitacyjny (Medyczny)</h1>
-            <p class="subheader-detail">Zbuduj siłę, stabilność i&nbsp;wróć do pełnej sprawności</p>
+            <h1 class="ff-page-title">Trening rehabilitacyjny Wrocław – ćwiczenia podczas rehabilitacji</h1>
+                    <p class="subheader-detail">Dobór ćwiczeń w&nbsp;trakcie rehabilitacji, krok po kroku</p>
         </header>
 
+        <div class="methods-text-main method-article-lead">
+          <p>Trening rehabilitacyjny to zaplanowane ćwiczenia stosowane w&nbsp;trakcie fizjoterapii, np. po urazie, operacji, unieruchomieniu lub przy przewlekłych dolegliwościach narządu ruchu. Służą odzyskiwaniu podstawowych możliwości: zakresu ruchu, siły, równowagi, kontroli ruchu i&nbsp;sprawności w&nbsp;codziennych czynnościach.</p>
+          <p>Na tej stronie wyjaśniam, jak dobieram i&nbsp;modyfikuję ćwiczenia na kolejnych etapach rehabilitacji. Nie jest to oferta tego samego rodzaju zajęć co trening medyczny, skoncentrowany na późniejszym powrocie do większych obciążeń i&nbsp;sportu. Innego programu potrzebuje pacjent we wczesnym etapie po operacji, a&nbsp;innego osoba z&nbsp;przewlekłym bólem pleców.</p>
+        </div>
+
+        <div class="methods-content">
+          <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+            <section aria-labelledby="trening-rehabilitacyjny-zasady">
+              <h2 class="small-header ff-content-title" id="trening-rehabilitacyjny-zasady">Na czym polega ta metoda?</h2>
+              <p>Ćwiczenia podczas rehabilitacji powinny uwzględniać proces gojenia, aktualne objawy, przeciwwskazania i&nbsp;zalecenia pooperacyjne. Zbyt mały bodziec może ograniczać postęp, a&nbsp;zbyt intensywny może nasilać objawy lub przeciążać gojące się tkanki. Dlatego wprowadzam ruch etapami i&nbsp;regularnie oceniam reakcję pacjenta.</p>
+              <p>Znaczenie mają m.in. zakres ruchu, liczba powtórzeń, tempo, objętość, częstotliwość i&nbsp;odpoczynek. Nie wymagam od każdego idealnej symetrii ani jednej „poprawnej” postawy. Na początku priorytetem mogą być samodzielne wstawanie, chodzenie czy kontrolowane wchodzenie po schodach; bardziej wymagające zadania wprowadza się później.</p>
+            </section>
+
+            <section aria-labelledby="trening-rehabilitacyjny-problemy">
+              <h2 class="small-header ff-content-title" id="trening-rehabilitacyjny-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+              <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+              <ul>
+                <li><a href="/dolegliwosci/rehabilitacja-kolana-wroclaw/">Rehabilitacja po urazie kolana</a> – w&nbsp;tym odbudowa siły i&nbsp;przygotowanie do stopniowego powrotu do aktywności.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-stopy-i-podudzia-wroclaw/">Powrót po urazie stopy lub kostki</a> – gdy potrzebne są ćwiczenia podporu, równowagi i&nbsp;chodu.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Ból pleców przy obciążeniu</a> – gdy celem jest zwiększenie pewności i&nbsp;wydolności w&nbsp;codziennym ruchu.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">Problemy z&nbsp;barkiem i&nbsp;ręką</a> – gdy należy stopniowo budować sprawność podczas sięgania i&nbsp;podnoszenia.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="trening-rehabilitacyjny-wizyta">
+              <h2 class="small-header ff-content-title" id="trening-rehabilitacyjny-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+              <ol class="ff-process-steps">
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Wywiad i&nbsp;cele</h3>
+                    <span class="ff-process-steps__description">Ustalamy etap urazu, dokumentację, ograniczenia lekarskie, obecny poziom aktywności i&nbsp;zadania, do których chcesz wrócić.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Testy funkcjonalne</h3>
+                    <span class="ff-process-steps__description">Sprawdzam zakres ruchu, siłę, równowagę i&nbsp;wybrane zadania. Testy są dostosowane do bezpieczeństwa i&nbsp;etapu gojenia.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Plan ćwiczeń w&nbsp;rehabilitacji</h3>
+                    <span class="ff-process-steps__description">Dobieram ruch do etapu gojenia i&nbsp;codziennych ograniczeń. Uczę bezpiecznej techniki oraz ustalam, kiedy ćwiczenie ułatwić, utrudnić lub czasowo zmienić.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Ocena postępu</h3>
+                    <span class="ff-process-steps__description">Porównujemy funkcję w&nbsp;tych samych zadaniach, np. przy chodzeniu, wstawaniu lub poruszaniu kończyną. Zmieniamy ćwiczenia zgodnie z&nbsp;reakcją na obciążenie i&nbsp;zaleceniami medycznymi.</span>
+                  </div>
+                </li>
+              </ol>
+              <div class="method-visit-panel">
+                <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                <div class="ff-contact-cta__actions">
+                  <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                  <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="trening-rehabilitacyjny-informacje">
+              <h2 class="small-header ff-content-title" id="trening-rehabilitacyjny-informacje">
+                Przygotowanie, przebieg i&nbsp;bezpieczeństwo wizyty
+              </h2>
+              <div class="faq_container" id="faq-trening-rehabilitacyjny-informacje">
+                <div class="faq_container-item" id="trening-rehabilitacyjny-przygotowanie">
+                  <h3>Jak przygotować się do wizyty?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-informacje-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-informacje-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Zabierz zalecenia lekarskie, wypis ze szpitala lub protokół pooperacyjny, jeśli dotyczą aktualnego problemu. Wygodny strój ułatwia ocenę ruchu i&nbsp;naukę ćwiczeń.</p>
+                    <p>Jeżeli masz dotychczasowy zestaw ćwiczeń, pokaż go na wizycie. Sprawdzimy, które elementy są nadal odpowiednie, co warto zmienić i&nbsp;co można bezpiecznie wykonywać samodzielnie między spotkaniami.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="trening-rehabilitacyjny-praktyka">
+                  <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-informacje-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-informacje-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Ćwiczenia rehabilitacyjne powinny mieć określony punkt wyjścia i&nbsp;mierzalny cel. Może nim być zakres ruchu kolana, samodzielne pokonanie schodów, czas chodzenia, siła chwytu lub możliwość bezpiecznego wykonania czynności domowej. Dzięki temu łatwiej odróżnić realny postęp od jednorazowego dobrego samopoczucia po sesji.</p>
+                    <p>Gdy pacjent odzyskuje podstawową sprawność, zwiększam stopniowo trudność, liczbę powtórzeń lub obciążenie. Jeśli pojawi się niepokojąca reakcja, wracamy do oceny i&nbsp;modyfikujemy program. Przygotowanie do biegania, skoków i&nbsp;sportu opisuję osobno na stronie treningu medycznego.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="trening-rehabilitacyjny-efekty">
+                  <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-informacje-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-informacje-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Na początku postęp może oznaczać łatwiejsze wstawanie z&nbsp;krzesła, większy zakres ruchu lub bardziej pewny chód. Z&nbsp;czasem cele ćwiczeń zmieniają się wraz z&nbsp;etapem rehabilitacji. Nie zawsze chodzi o&nbsp;brak bólu po jednej wizycie; ważne jest odzyskiwanie funkcji i&nbsp;tolerowanie kolejnych codziennych obciążeń.</p>
+                    <p>Czas prowadzenia ćwiczeń zależy od rozpoznania, rodzaju zabiegu, gojenia i&nbsp;regularności pracy. Przejście do intensywniejszych ćwiczeń powinno wynikać z&nbsp;oceny postępu, a&nbsp;nie z samej liczby tygodni. Gdy podstawowe cele rehabilitacji są osiągnięte, kolejnym etapem bywa trening medyczny ukierunkowany na sport i&nbsp;większą intensywność.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="trening-rehabilitacyjny-bezpieczenstwo">
+                  <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-informacje-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-informacje-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Po operacjach i&nbsp;złamaniach obowiązują określone ograniczenia ruchu i&nbsp;obciążania. Nie wolno ich pomijać w&nbsp;imię szybszego progresu. Nagłe zwiększenie obrzęku, silny ból, gorączka lub objawy sugerujące zakrzepicę wymagają kontaktu z&nbsp;lekarzem.</p>
+                    <p>W&nbsp;przypadku chorób sercowo-naczyniowych i&nbsp;innych istotnych chorób współistniejących ćwiczenia trzeba dostosować do stanu ogólnego. Narastający niedowład lub nowe objawy neurologiczne nie powinny być wyjaśniane wyłącznie „brakiem siły” bez diagnostyki.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section aria-labelledby="trening-rehabilitacyjny-szkolenia">
+              <h2 class="small-header ff-content-title" id="trening-rehabilitacyjny-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+              <p>Jestem magistrem fizjoterapii i&nbsp;wykorzystuję doświadczenie w&nbsp;rehabilitacji ortopedycznej oraz neurologicznej. W&nbsp;planie treningowym łączę zasady progresji obciążeń z&nbsp;oceną funkcjonalną.</p>
+
+              <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="trening-rehabilitacyjny-faq">
+              <h2 class="small-header ff-section-title" id="trening-rehabilitacyjny-faq">Najczęstsze pytania pacjentów</h2>
+              <div class="faq_container" id="faq-trening-rehabilitacyjny-pacjenci">
+                <div class="faq_container-item">
+                  <h3>Kiedy zacząć trening po operacji?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy zacząć trening po operacji?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-pacjenci-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-pacjenci-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>To zależy od rodzaju zabiegu i&nbsp;zaleceń lekarza. Niektóre ćwiczenia wprowadza się wcześnie, inne dopiero po odpowiednim etapie gojenia.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy mogę ćwiczyć mimo bólu?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę ćwiczyć mimo bólu?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-pacjenci-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-pacjenci-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>W&nbsp;niektórych problemach niewielki, kontrolowany dyskomfort może być dopuszczalny, ale nie jest to regułą. O&nbsp;bezpieczeństwie decyduje rozpoznanie, reakcja na obciążenie i&nbsp;ewentualne ograniczenia.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Jak często trzeba ćwiczyć w&nbsp;domu?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak często trzeba ćwiczyć w domu?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-pacjenci-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-pacjenci-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Częstotliwość zależy od celu, możliwości regeneracji i&nbsp;planu treningowego. Ważniejsza od jednorazowo bardzo dużego wysiłku jest regularna, dobrze dobrana praca.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czym trening rehabilitacyjny różni się od treningu medycznego?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czym trening rehabilitacyjny różni się od treningu medycznego?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-pacjenci-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-pacjenci-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Trening rehabilitacyjny opisuje ćwiczenia prowadzone podczas odzyskiwania podstawowej funkcji po urazie, operacji lub przy dolegliwościach. Trening medyczny może być kolejnym etapem, nastawionym na większe obciążenia, trening rekreacyjny i&nbsp;sport.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Skąd wiem, że mogę przejść do trudniejszych ćwiczeń?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Skąd wiem, że mogę przejść do trudniejszych ćwiczeń?" aria-expanded="false" aria-controls="faq-trening-rehabilitacyjny-pacjenci-5">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-trening-rehabilitacyjny-pacjenci-5" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Sprawdzamy kontrolę ruchu, możliwości siłowe, reakcję na wcześniejsze obciążenie i&nbsp;ewentualne ograniczenia medyczne. Stopniowanie programu nie powinno opierać się wyłącznie na upływie czasu.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </article>
+        </div>
+
+
+
         <div class="methods-text-main">
-            <p>Trening rehabilitacyjny to naturalny i&nbsp;niezbędny krok będący pomostem między tradycyjną 
-                terapią na leżance, a&nbsp;bezpiecznym powrotem do sportu czy codziennych obciążeń fizycznych. 
-                Opiera się na indywidualnie dobranych ćwiczeniach ruchowych, które mają na celu odbudowę 
-                utraconej siły mięśniowej, poprawę koordynacji oraz skorygowanie nieprawidłowych wzorców. 
-                To świadoma i&nbsp;kontrolowana praca z&nbsp;ciałem, dostosowana w&nbsp;100% do Twoich 
-                aktualnych możliwości i&nbsp;historii urazów.
-            </p>
+            <p>Jeżeli podstawowy etap rehabilitacji jest już zakończony i chcesz przygotować się do biegania, siłowni lub sportu, sprawdź także <a href="/terapie/trening-medyczny-wroclaw/">trening medyczny we Wrocławiu</a>.</p>
         </div>
 
-        <div class="methods-text-content">
-            <h2 class="small-header">👉 Zastosowanie treningu rehabilitacyjnego:</h2>
-            <ul>
-                <li>powrót do sprawności i&nbsp;sportu po kontuzjach (np. naderwania mięśni, skręcenia stawów, uszkodzenia łąkotek) oraz zabiegach ortopedycznych (np. rekonstrukcja więzadła krzyżowego ACL)</li>
-                <li>przewlekłe zespoły bólowe kręgosłupa wynikające z&nbsp;osłabienia gorsetu mięśniowego (tzw. stabilizacji centralnej / core)</li>
-                <li>niestabilność stawów, nadruchomość (hipermobilność) i&nbsp;nawracające urazy przeciążeniowe</li>
-                <li>korygowanie wad postawy, niwelowanie asymetrii i&nbsp;dysproporcji siłowych w&nbsp;ciele</li>
-                <li>przygotowanie motoryczne pacjenta przed planowanymi zabiegami ortopedycznymi (tzw. prehabilitacja)</li>
-                <li>bezpieczne i&nbsp;stopniowe wprowadzanie aktywności fizycznej u&nbsp;osób po długim okresie unieruchomienia lub prowadzących wybitnie siedzący tryb życia</li>
-            </ul>
 
-            <h2 class="small-header">👉 Główne efekty i&nbsp;korzyści:</h2>
-            <ul>
-                <li>Odbudowa optymalnej siły, wytrzymałości i&nbsp;masy mięśniowej</li>
-                <li>Poprawa czucia głębokiego (propriocepcji), równowagi i&nbsp;koordynacji ruchowej</li>
-                <li>Zwiększenie stabilności stawów i&nbsp;kręgosłupa</li>
-                <li>Wypracowanie prawidłowych, ergonomicznych i&nbsp;bezpiecznych wzorców ruchowych</li>
-                <li>Znaczne zmniejszenie ryzyka wystąpienia ponownych kontuzji (profilaktyka)</li>
-                <li>Odzyskanie pewności siebie i&nbsp;zaufania do własnego ciała w&nbsp;ruchu</li>
-            </ul>
-        </div>
 
         <div class="cta-block">
             <div class="cta-block_container">
-                <h2 class="cta-block_title">Chcesz bezpiecznie wrócić do aktywności?</h2>
-                <p class="cta-block_text">
-                    Nie pozwól, aby strach przed ruchem lub odnowieniem kontuzji Cię ograniczał. 
-                    Stwórzmy razem plan treningowy, który zbuduje Twoją siłę i&nbsp;przygotuje ciało 
-                    na wszelkie codzienne wyzwania.
-                </p>
+                <h2 class="cta-block_title">Potrzebujesz ćwiczeń dopasowanych do etapu rehabilitacji?</h2>
+                <p class="cta-block_text">Podczas wizyty ocenię możliwości ruchowe i pomogę dobrać bezpieczny plan ćwiczeń.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
 
                     <div class="other-methods">
-              <h2 class="other-methods_title">Bezpieczny ruch wymaga mocnych fundamentów. Zobacz metody, które przygotują Twój układ nerwowy na bezbólowy trening:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                 <a href="/metody/dns-wroclaw/" class="methods-item" id="D-N-S">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/dns-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/dns-blue.svg" alt="" aria-hidden="true">
                         <h3 class="dns-header">DNS</h3>
                     </div>
                     <p class="methods-item-description">Odzyskaj kontrolę ruchu</p>
@@ -166,7 +239,7 @@ import Layout from '../../layouts/methodslauout.astro';
 
                 <a href="/metody/pnf-wroclaw/" class="methods-item" id="P-N-F">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/pnf-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/pnf-blue.svg" alt="" aria-hidden="true">
                         <h3 class="pnf-header">PNF</h3>
                     </div>
                     <p class="methods-item-description">Toruj prawidłowe wzorce</p>
@@ -176,7 +249,7 @@ import Layout from '../../layouts/methodslauout.astro';
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
     </div>

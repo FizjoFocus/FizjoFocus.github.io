@@ -1,0 +1,138 @@
+---
+import { homeVisitPrice, householdVisitPrice, officeVisitPrice, travelPrice } from '../lib/siteIdentity';
+import Layout from '../layouts/MethodLayout.astro';
+import '../styles/components/price-table.css';
+---
+<Layout
+  title="Cennik fizjoterapii i rehabilitacji Wrocław | Fizjo Focus"
+  description={`Cennik prywatnej fizjoterapii we Wrocławiu: 60 minut w gabinecie za ${officeVisitPrice} zł, 60 minut w domu za ${homeVisitPrice} zł. Przebieg pierwszej wizyty i formy płatności.`}
+>
+  <section class="ff-simple-page ff-price-page">
+    <header class="ff-price-hero">
+
+      <h1 class="ff-page-title">Cennik fizjoterapii i&nbsp;rehabilitacji we Wrocławiu</h1>
+      <p class="ff-price-lead">Sprawdź ceny wizyt w&nbsp;gabinecie i&nbsp;wizyt domowych oraz dowiedz się, jak wygląda pierwsze spotkanie.</p>
+    </header>
+
+    <section class="ff-price-section" aria-labelledby="cennik-wizyt">
+      <h2 id="cennik-wizyt" class="ff-content-title">Ile kosztuje fizjoterapia?</h2>
+      <p class="ff-price-table-intro">Podane ceny dotyczą indywidualnych wizyt. Pierwsza i&nbsp;kolejna wizyta w&nbsp;gabinecie kosztują tyle samo.</p>
+      <div class="ff-price-table-wrap">
+        <table class="ff-price-table">
+          <caption>Usługi fizjoterapeutyczne, czas i&nbsp;ceny w Fizjo&nbsp;Focus</caption>
+          <thead>
+            <tr><th scope="col">Rodzaj wizyty</th><th scope="col">Czas</th><th scope="col">Cena</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Pierwsza wizyta w&nbsp;gabinecie <span>Wywiad, badanie i&nbsp;rozpoczęcie postępowania</span></th>
+              <td class="ff-price-time">60 minut</td>
+              <td class="ff-price-cost"><strong>{officeVisitPrice}&nbsp;zł</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Kolejna wizyta w&nbsp;gabinecie <span>Ocena postępów i&nbsp;kontynuacja terapii</span></th>
+              <td class="ff-price-time">60 minut</td>
+              <td class="ff-price-cost"><strong>{officeVisitPrice}&nbsp;zł</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Wizyta domowa <span>Fizjoterapia {officeVisitPrice}&nbsp;zł + dojazd {travelPrice}&nbsp;zł</span></th>
+              <td class="ff-price-time">60 minut</td>
+              <td class="ff-price-cost"><strong>{homeVisitPrice}&nbsp;zł</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Kolejny domownik <span>Oddzielna wizyta pod tym samym adresem w&nbsp;ramach jednego dojazdu</span></th>
+              <td class="ff-price-time">60 minut</td>
+              <td class="ff-price-cost"><strong>{householdVisitPrice}&nbsp;zł</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ff-price-footnote">Czas 60 minut oznacza czas zarezerwowany na wizytę gabinetową w&nbsp;kalendarzu. Obejmuje także wywiad, badanie i&nbsp;omówienie zaleceń - nie jest to wyłącznie czas terapii manualnej. Wizyta domowa trwa 60 minut; dokładny zakres spotkania dobieram do potrzeb pacjenta. Termin i&nbsp;adres dojazdu potwierdzam telefonicznie.</p>
+      <p class="ff-price-travel-note">Przy kilku wizytach w&nbsp;pobliskich lokalizacjach można indywidualnie ustalić podział kosztu dojazdu. <a href="/wizyty-domowe-wroclaw/">Zobacz szczegóły wizyt domowych i&nbsp;obszar dojazdu</a>.</p>
+    </section>
+
+    <section class="ff-price-section" aria-labelledby="pierwsza-wizyta">
+      <h2 id="pierwsza-wizyta" class="ff-content-title">Jak wygląda pierwsza wizyta?</h2>
+      <p class="ff-price-process-intro">Nie zaczynam od gotowego zestawu zabiegów. Najpierw staram się zrozumieć problem i&nbsp;sprawdzić, jakie postępowanie będzie odpowiednie w danej sytuacji.</p>
+      <ol class="ff-process-steps">
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Wywiad</h3>
+            <span class="ff-process-steps__description">Rozmawiamy o&nbsp;objawach, ich początku, wcześniejszym leczeniu, urazach i&nbsp;codziennej aktywności.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Badanie funkcjonalne</h3>
+            <span class="ff-process-steps__description">W&nbsp;zależności od problemu oceniam między innymi ruch, siłę, kontrolę motoryczną i&nbsp;reakcję na wybrane testy.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Omówienie ustaleń</h3>
+            <span class="ff-process-steps__description">Wyjaśniam, co wynika z&nbsp;badania, jakie mogą być mechanizmy dolegliwości i&nbsp;jaki proponuję plan działania.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Terapia i&nbsp;zalecenia</h3>
+            <span class="ff-process-steps__description">Jeśli jest to odpowiednie, już podczas pierwszego spotkania rozpoczynamy terapię lub ćwiczenia. Otrzymujesz również wskazówki do samodzielnej pracy.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="ff-price-note">
+        <h3>A czym różni się kolejna wizyta?</h3>
+        <p>Na kolejnych spotkaniach sprawdzamy, co zmieniło się od poprzedniej wizyty, oceniamy reakcję na zalecenia i&nbsp;dopasowujemy dalszą terapię. Nie ma stałej liczby wizyt dla każdego problemu - zależy ona od rozpoznania, przebiegu dolegliwości i&nbsp;postępów.</p>
+      </div>
+    </section>
+
+    <section class="ff-price-section ff-price-info-grid" aria-label="Informacje organizacyjne">
+      <div class="ff-price-info">
+        <h2>Formy płatności</h2>
+        <p>Za wizytę możesz zapłacić <strong>gotówką lub przelewem BLIK na telefon</strong>. Jeżeli potrzebujesz innej formy rozliczenia, ustal ją przed terminem.</p>
+      </div>
+      <div class="ff-price-info">
+        <h2>Co zabrać na wizytę?</h2>
+        <p>Warto zabrać posiadaną dokumentację medyczną i&nbsp;wyniki badań dotyczące problemu oraz założyć wygodny strój, który pozwoli swobodnie się poruszać.</p>
+      </div>
+    </section>
+
+  </section>
+</Layout>
+
+<style>
+  .ff-price-page { max-width: var(--ff-layout-max); }
+  .ff-price-hero { padding: 0; margin-bottom: 32px; }
+  .ff-price-lead { color: #263d51; font-size: clamp(1.08rem, 2vw, 1.22rem); line-height: 1.65; }
+  .ff-price-section { margin: 36px 0; }
+  .ff-price-section h2:not(.ff-content-title) { color: #123f5f; font-size: clamp(1.32rem, 2.8vw, 1.65rem); margin: 0 0 12px; }
+  .ff-price-footnote { color: #4c6574; font-size: .9rem; }
+  .ff-price-note { border-left: 4px solid #147cac; background: #eef7fc; border-radius: 0 11px 11px 0; padding: 18px 20px; }
+  .ff-price-note h3 { font-size: 1.15rem; margin-bottom: 8px; color: #123f5f; }
+  .ff-price-note p { margin-bottom: 0; }
+  .ff-price-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .ff-price-info { border: 1px solid #d5e5ee; border-radius: 13px; padding: 20px 22px; }
+  .ff-price-info h2 { font-size: 1.21rem; }
+  .ff-price-info p { margin-bottom: 0; }
+  /* Wcięcia zwykłych akapitów – bez wpływu na tabelę, etykietę i kafelki etapów. */
+  .ff-price-lead,
+  .ff-price-section > p,
+  .ff-price-note > p,
+  .ff-price-info > p { text-indent: 2em; }
+  @media (min-width: 776px) {
+    .ff-price-section > .ff-price-table-intro { text-indent: 0; }
+  }
+  @media (min-width: 830px) {
+    .ff-price-lead { text-indent: 0; }
+  }
+  @media (min-width: 1137px) {
+    .ff-price-section > .ff-price-travel-note { text-indent: 0; }
+  }
+  @media (min-width: 1173px) {
+    .ff-price-section > .ff-price-process-intro { text-indent: 0; }
+  }
+  @media (max-width: 680px) {
+    .ff-price-info-grid { grid-template-columns: 1fr; }
+  }
+
+</style>

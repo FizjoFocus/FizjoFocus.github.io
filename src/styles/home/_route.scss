@@ -1,0 +1,10 @@
+@use '../base/variables' as *;
+
+/* POPRAWKA 30: konkretne informacje i krótsza droga do rezerwacji */
+.ff-home-route a:focus-visible {outline:3px solid #d49b1b;outline-offset:3px;}
+.ff-home-route {width:100%;flex:1 1 100%;padding:16px 20px;border:1px solid #d5e7ef;border-radius:12px;background:#f8fcfe;color:#25495c;line-height:1.55;}
+.ff-home-route h3 {margin:0 0 9px;color:#174669;font-size:1.2rem;}
+.ff-home-route p {margin:0 0 10px;font-size:.94rem;}
+.ff-home-route__hours {margin-top:8px;font-weight:500;}
+.ff-home-route a {color:#075b90;text-decoration:underline;text-underline-offset:2px;}
+@media(max-width:560px){.ff-home-route{padding:14px 13px;}}

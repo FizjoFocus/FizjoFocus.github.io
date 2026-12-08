@@ -1,0 +1,170 @@
+@use '../base/variables' as *;
+
+// HEADER
+
+.header {
+    height: auto;
+    max-height: 820px;
+    margin-top: 60px;
+    // Kliknięcie w logo ma wracać na sam początek, nie pod pasek nawigacji
+    scroll-margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+
+    &_bg {
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at top right, rgba($color-primary, 0.35), transparent 60%),
+            linear-gradient(180deg, #0c3f5f, $color-primary);
+        z-index: 1;
+    }
+
+    &_shadow {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.25) 40%, rgba(0, 0, 0, 0.1));
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    &_triangle-top-left,
+    &_triangle-bottom-right {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border: 100px transparent;
+        z-index: 4;
+    }
+
+    &_triangle-top-left {
+        top: 0;
+        left: 0;
+        border-bottom: 16vw solid transparent;
+        border-top: 0;
+        border-left: 32vw solid $color-light;
+    }
+
+    &_triangle-bottom-right {
+        bottom: 0;
+        right: 0;
+        border-top: 16vw solid transparent;
+        border-bottom: 0;
+        border-right: 32vw solid $color-light;
+    }
+
+    &_hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        max-width: 480px;
+        min-height: 0;
+        margin: 0 auto;
+        padding: 0 16px;
+        z-index: 3;
+
+        &-title {
+            padding: 24px 0 24px;
+            text-align: center;
+
+            h1 {
+                font-weight: 700;
+                color: $color-light;
+                font-size: clamp(2rem, 5vw, 3.6rem);
+                letter-spacing: 0.04em;
+            }
+
+            span {
+                display: block;
+                white-space: nowrap;
+                font-size: 1rem;
+                opacity: 0.9;
+                color: rgba(255, 255, 255, 0.85);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                padding-top: 16px;
+            }
+        }
+
+        &-logo {
+            img {
+                width: 100%;
+                max-width: 360px;
+                height: auto;
+                object-fit: contain;
+                filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.35));
+                opacity: 0.95;
+            }
+        }
+
+        &-motto {
+            text-align: center;
+            padding: 24px 0;
+
+            p {
+                letter-spacing: 0.3px;
+                font-weight: 500;
+                color: $color-light;
+                font-size: 1.1rem;
+                opacity: 0.9;
+            }
+        }
+
+        &-btns {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 32px;
+
+            a {
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 48px;
+                background-color: $color-light;
+                color: $color-primary;
+                border: none;
+                border-radius: 14px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+                text-decoration: none;
+                transition:
+                    transform 0.3s ease,
+                    box-shadow 0.3s ease,
+                    color 0.3s,
+                    background-color 0.3s;
+                padding: 14px 32px;
+                margin: 12px 0;
+            }
+
+            a:hover {
+                color: $color-light;
+                background-color: $color-primary;
+            }
+
+            .header_hero-text-btns-methods {
+                background: transparent;
+                border: 2px solid rgba(255, 255, 255, 0.8);
+                color: $color-light;
+            }
+
+            .header_hero-text-btns-contact {
+                background: linear-gradient(135deg, #0f6fb1, $color-primary);
+                color: $color-light;
+                font-weight: 700;
+                box-shadow:
+                    0 8px 20px rgba(0, 0, 0, 0.25),
+                    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+                text-decoration: none;
+            }
+
+            .header_hero-text-btns-contact:hover {
+                transform: translateY(-3px);
+            }
+        }
+    }
+}

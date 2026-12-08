@@ -1,0 +1,41 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Nav from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import GalleryLightbox from '../components/GalleryLightbox.astro';
+import MobileContact from '../components/MobileContact.astro';
+import Header from '../components/Header.astro';
+
+const { title, description, schema } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <BaseHead title={title} description={description} schema={schema} />
+    <noscript><style is:inline>body main .methods-item, body main .scope-of-therapy-item { opacity: 1 !important; transform: none !important; }</style></noscript>
+  </head>
+  <body class="ff-home">
+    <a class="ff-skip-link" href="#main-content">Przejdź do treści</a>
+    <Nav />
+    <Header />
+
+    <main id="main-content" tabindex="-1">
+      <slot /> </main>
+
+    <Footer />
+    <GalleryLightbox />
+    <MobileContact />
+
+    <script>
+      import '../scripts/navigation'
+      import '../scripts/site-ui'
+      import '../scripts/conditions'
+      import '../scripts/scope-of-therapy'
+      import '../scripts/methods'
+      import '../scripts/faq'
+      import '../scripts/gallery'
+      import '../scripts/reviews'
+    </script>
+  </body>
+</html>

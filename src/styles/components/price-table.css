@@ -1,0 +1,36 @@
+/* Wspólna tabela cen: cennik i wizyty domowe. */
+  .ff-price-table-wrap { border: 1px solid #d5e5ee; border-radius: 14px; overflow: hidden; margin: 20px 0 13px; }
+  .ff-price-table { border-collapse: collapse; width: 100%; background: #fff; }
+  /* Opis tabeli pozostaje dostępny dla czytników ekranu, nie powiela nagłówka sekcji. */
+  .ff-price-table caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .ff-price-table thead { background: #103f60; color: #fff; }
+  .ff-price-table th, .ff-price-table td { padding: 17px 16px; text-align: left; vertical-align: middle; line-height: 1.45; }
+  .ff-price-table thead th:last-child { text-align: left; }
+  .ff-price-cost { text-align: right; }
+  .ff-price-table tbody tr { border-top: 1px solid #e1edf3; }
+  .ff-price-table tbody tr:nth-child(odd) { background: #f7fbfd; }
+  .ff-price-table tbody th { font-weight: 700; color: #163e56; }
+  .ff-price-table tbody th span { display: block; font-weight: 400; font-size: .86rem; margin-top: 4px; color: #4b6272; }
+  .ff-price-time { color: #163e56; font-weight: 700; white-space: nowrap; }
+  .ff-price-cost strong { color: #075f92; font-size: 1rem; white-space: nowrap; }
+  @media (max-width: 680px) {
+    /* Zachowujemy prawdziwe trzy kolumny oraz widoczny thead na telefonach. */
+    .ff-price-table { table-layout: fixed; }
+    .ff-price-table thead th:first-child { width: 53%; }
+    .ff-price-table thead th:nth-child(2) { width: 22%; }
+    .ff-price-table thead th:last-child { width: 25%; }
+    .ff-price-table th, .ff-price-table td { padding: 13px 7px; vertical-align: middle; }
+    .ff-price-table thead th { font-size: .78rem; line-height: 1.35; }
+    .ff-price-table tbody th { font-size: .92rem; overflow-wrap: break-word; }
+    .ff-price-table tbody th span { font-size: .78rem; line-height: 1.4; }
+    .ff-price-time { font-size: .92rem; white-space: nowrap; }
+    .ff-price-cost strong { font-size: .92rem; }
+  }
+  @media (max-width: 360px) {
+    .ff-price-table th, .ff-price-table td { padding: 12px 5px; }
+    .ff-price-table thead th { font-size: .72rem; }
+    .ff-price-table tbody th { font-size: .86rem; }
+    .ff-price-table tbody th span { font-size: .75rem; }
+    .ff-price-time { font-size: .86rem; }
+    .ff-price-cost strong { font-size: .86rem; }
+  }

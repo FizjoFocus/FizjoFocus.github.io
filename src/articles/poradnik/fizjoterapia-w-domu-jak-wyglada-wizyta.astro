@@ -1,0 +1,121 @@
+---
+import { businessPhone, businessPhoneLocal, homeVisitPrice, householdVisitPrice, officeVisitPrice, travelPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/MethodLayout.astro';
+import { getPoradnikPost } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+const post = getPoradnikPost(Astro.url.pathname)!;
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout title={post.title} description={post.description}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow">Poradnik Fizjo&nbsp;Focus · {post.category}</p>
+      <h1 class="ff-page-title">{post.heading}</h1>
+      <p class="ff-guide__lead">Wizyta domowa to indywidualne spotkanie z&nbsp;fizjoterapeutą w&nbsp;miejscu zamieszkania pacjenta. W&nbsp;Fizjo&nbsp;Focus trwa 60 minut i&nbsp;kosztuje {homeVisitPrice}&nbsp;zł z&nbsp;dojazdem. Nie musisz kupować specjalistycznego sprzętu przed spotkaniem. Najbardziej przydają się dokumentacja medyczna, bezpieczna przestrzeń i&nbsp;informacja o&nbsp;tym, czego nie możesz obecnie zrobić samodzielnie.</p>
+      <div class="ff-guide__byline">
+        <a href="/o-mnie/" aria-label="Poznaj autora artykułu"><img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="54" height="72" loading="lazy" decoding="async" /></a>
+        <div>
+          <strong><a href="/o-mnie/">mgr Paweł Kozyra</a></strong>
+          <span>Fizjoterapeuta · PWZFz 66039</span>
+          <span>Opublikowano: <time datetime={post.published}>{formatDate(post.published)} r.</time> · ok. {post.minutes} min czytania</span>
+        </div>
+      </div>
+    </header>
+    <aside class="ff-guide__summary" aria-labelledby="skrot-title">
+      <h2 id="skrot-title" class="ff-content-title">W&nbsp;skrócie</h2>
+      <p><strong>60 minut terapii w&nbsp;domu – {homeVisitPrice}&nbsp;zł z&nbsp;dojazdem.</strong> Czas dojazdu nie jest wliczony w godzinę spotkania.</p>
+      <p>Przed wizytą przygotuj wypis, zalecenia dotyczące obciążania i&nbsp;sprzęt, z&nbsp;którego korzystasz na co dzień. Termin oraz adres ustalamy telefonicznie.</p>
+    </aside>
+    <nav class="ff-guide__toc" aria-label="Spis treści">
+      <strong>W&nbsp;tym artykule:</strong>
+      <a href="#wybor">Kiedy wizyta w&nbsp;domu ma więcej sensu niż gabinet?</a>
+      <a href="#przygotowanie">Jak przygotować mieszkanie i dokumenty?</a>
+      <a href="#przebieg">Co robimy podczas pierwszego spotkania?</a>
+      <a href="#koszt">Ile kosztuje fizjoterapeuta z&nbsp;dojazdem?</a>
+      <a href="#bezpieczenstwo">Kiedy wizyta domowa nie jest wystarczająca?</a>
+      <a href="#faq">Najczęstsze pytania</a>
+    </nav>
+    <section id="wybor" aria-labelledby="wybor-title">
+      <h2 id="wybor-title" class="ff-content-title">Kiedy wizyta w&nbsp;domu ma więcej sensu niż gabinet?</h2>
+      <p>Po operacji lub urazie sama podróż może być dużym obciążeniem. W&nbsp;domu można ocenić zadania, które pacjent naprawdę wykonuje: dojście do toalety, wstawanie z&nbsp;łóżka czy korzystanie ze schodów. Takie warunki bywają też przydatne, gdy opiekun potrzebuje instruktażu.</p>
+      <p>Gabinet może być lepszym wyborem, gdy potrzebne jest wyposażenie niedostępne w&nbsp;mieszkaniu lub warunki do bardziej złożonych ćwiczeń. W&nbsp;miarę odzyskiwania sprawności można rozważyć zmianę miejsca prowadzenia rehabilitacji.</p>
+    </section>
+    <section id="przygotowanie" aria-labelledby="przygotowanie-title">
+      <h2 id="przygotowanie-title" class="ff-content-title">Jak przygotować mieszkanie i&nbsp;dokumenty?</h2>
+      <ul>
+        <li>Zostaw wolne przejście między łóżkiem, krzesłem i&nbsp;miejscem do ćwiczeń. Usuń luźne dywaniki, jeśli utrudniają poruszanie się.</li>
+        <li>Przygotuj stabilne krzesło i&nbsp;sprzęt pomocniczy, którego używasz: kule, balkonik, ortezę lub but ortopedyczny.</li>
+        <li>Zbierz wypisy, wyniki badań, zalecenia pooperacyjne i&nbsp;listę leków. Nie wykonuj dodatkowych badań tylko na potrzeby wizyty bez wskazania.</li>
+        <li>Ustal, czy podczas spotkania potrzebna będzie obecność osoby pomagającej na co dzień.</li>
+      </ul>
+      <p>Nie trzeba sprzątać całego mieszkania ani kupować stołu rehabilitacyjnego. Jeżeli miejsce jest ograniczone, warto powiedzieć o&nbsp;tym przed wizytą.</p>
+    </section>
+    <section id="przebieg" aria-labelledby="przebieg-title">
+      <h2 id="przebieg-title" class="ff-content-title">Co robimy podczas pierwszego spotkania?</h2>
+      <p>Zaczynamy od wywiadu i&nbsp;ustalenia celu. Dla jednej osoby będzie nim bezpieczne dojście do kuchni, dla innej powrót do samodzielnego ubierania się. Następnie oceniam wybrane ruchy, możliwości obciążania, sprawność oraz sposób korzystania ze sprzętu.</p>
+      <p>W&nbsp;zależności od wyniku badania spotkanie może obejmować naukę ruchu, ćwiczenia, elementy terapii manualnej i&nbsp;edukację. Na koniec ustalamy zadania do samodzielnej pracy oraz sposób kontroli postępów.</p>
+      <p>Po operacji nie zwiększamy obciążenia ani zakresu ruchu wbrew zaleceniom operatora. Jeżeli nie są jasne, przed zmianą programu może być potrzebne ich doprecyzowanie.</p>
+    </section>
+    <section id="koszt" aria-labelledby="koszt-title">
+      <h2 id="koszt-title" class="ff-content-title">Ile kosztuje fizjoterapeuta z&nbsp;dojazdem?</h2>
+      <p>W&nbsp;Fizjo&nbsp;Focus cena pierwszej osoby to {homeVisitPrice}&nbsp;zł: {officeVisitPrice}&nbsp;zł za wizytę oraz {travelPrice}&nbsp;zł za dojazd. Każdy kolejny domownik pod tym samym adresem podczas jednego dojazdu płaci {householdVisitPrice}&nbsp;zł za własne 60 minut. Przy dwóch osobach łączny koszt wynosi więc {homeVisitPrice + householdVisitPrice} zł.</p>
+      <p>Płatność jest możliwa gotówką lub BLIK-iem na telefon. Aktualny obszar dojazdu i&nbsp;zasady znajdziesz na stronie <a href="/wizyty-domowe-wroclaw/">wizyt domowych we Wrocławiu</a>. Przy kilku pobliskich adresach podział opłaty za dojazd wymaga wcześniejszego uzgodnienia.</p>
+    </section>
+    <section class="ff-guide__safety" id="bezpieczenstwo" aria-labelledby="bezpieczenstwo-title">
+      <h2 id="bezpieczenstwo-title" class="ff-content-title">Kiedy wizyta domowa nie jest wystarczająca?</h2>
+      <p>Nowa duszność, ból w klatce piersiowej, nagłe objawy neurologiczne albo ciężki uraz wymagają pilnej pomocy medycznej, a&nbsp;nie oczekiwania na fizjoterapeutę. Po operacji gorączka, narastające zaczerwienienie rany lub nowy bolesny obrzęk łydki wymagają pilnej oceny lekarskiej.</p>
+    </section>
+    <section class="faq ff-guide__faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="ff-section-title">Najczęstsze pytania</h2>
+      <div class="faq_container" id="faq-title-container">
+        <div class="faq_container-item">
+          <h3>Czy mogę umówić wizytę dla bliskiej osoby?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę umówić wizytę dla bliskiej osoby?" aria-expanded="false" aria-controls="faq-title-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Tak, termin można ustalić z&nbsp;pomocą bliskiego, z&nbsp;poszanowaniem zgody i&nbsp;potrzeb pacjenta.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy mogę zarezerwować wizytę domową przez kalendarz?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę zarezerwować wizytę domową przez kalendarz?" aria-expanded="false" aria-controls="faq-title-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Wizyty z&nbsp;dojazdem ustalam telefonicznie: <a href={`tel:${businessPhone}`}>{businessPhoneLocal}</a>. Kalendarz służy głównie do zapisów w&nbsp;gabinecie.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy prywatna wizyta domowa wymaga skierowania?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy prywatna wizyta domowa wymaga skierowania?" aria-expanded="false" aria-controls="faq-title-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Warto jednak przygotować zalecenia lekarza, szczególnie po zabiegu lub przy poważnych chorobach.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ff-guide__references" aria-labelledby="zrodla-title">
+      <h2 id="zrodla-title" class="ff-content-title">Źródła i&nbsp;sposób ich interpretacji</h2>
+      <ol>
+        <li><a href="https://www.nhs.uk/tests-and-treatments/physiotherapy/" target="_blank" rel="noopener noreferrer">NHS – Physiotherapy</a> – ogólny opis konsultacji i&nbsp;rodzajów fizjoterapii.</li>
+        <li><a href="https://pacjent.gov.pl/artykul/rehabilitacja-lecznicza" target="_blank" rel="noopener noreferrer">Pacjent.gov.pl – wszystko o&nbsp;rehabilitacji</a> – rodzaje rehabilitacji finansowanej ze środków publicznych.</li>
+        <li><a href="https://pacjent.gov.pl/co-robic-w-sytuacji-naglego-zagrozenia" target="_blank" rel="noopener noreferrer">Pacjent.gov.pl – nagłe zagrożenie</a> – zasady korzystania z&nbsp;pomocy ratunkowej.</li>
+      </ol>
+      <p class="ff-guide__disclaimer">Artykuł ma charakter edukacyjny, nie służy do samodzielnej diagnozy i&nbsp;nie zastępuje indywidualnej konsultacji medycznej. Informacje organizacyjne mogą ulec zmianie.</p>
+    </section>
+    <aside class="ff-guide__author" aria-label="Informacje o autorze">
+      <img src="/img/Zdjęcie_profilowe_small.webp" width="84" height="112" alt="mgr Paweł Kozyra – fizjoterapeuta" loading="lazy" decoding="async" />
+      <div><strong>mgr Paweł Kozyra</strong><p>Fizjoterapeuta, PWZFz 66039. Absolwent AWF we Wrocławiu. Zawodowo pracuję od 2018 roku, prowadząc fizjoterapię w&nbsp;gabinecie i&nbsp;podczas wizyt domowych.</p><a href="/o-mnie/">Więcej o&nbsp;moim wykształceniu i&nbsp;doświadczeniu</a></div>
+    </aside>
+    <nav class="ff-guide__bottom-links" aria-label="Powiązane strony">
+      <a href="/wizyty-domowe-wroclaw/">Wizyty domowe – obszar dojazdu i&nbsp;kontakt</a>
+      {getPoradnikPost('/poradnik/jak-przygotowac-sie-do-fizjoterapeuty/') && <a href="/poradnik/jak-przygotowac-sie-do-fizjoterapeuty/">Jak przygotować się do pierwszej wizyty?</a>}
+      <a href="/cennik/">Cennik wizyt</a>
+      <a href="/umow-wizyte/">Umów wizytę w&nbsp;gabinecie</a>
+      <a href="/poradnik/">Wróć do poradnika</a>
+    </nav>
+  </article>
+</Layout>

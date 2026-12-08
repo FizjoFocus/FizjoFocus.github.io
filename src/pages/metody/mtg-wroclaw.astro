@@ -1,185 +1,257 @@
 ---
-    import Layout from '../../layouts/methodslauout.astro';
+import CertificateDialog from '../../components/CertificateDialog.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/mtg-wroclaw/';
+const description = `Masaż tkanek głębokich (MTG) we Wrocławiu: przebieg, możliwe efekty, przeciwwskazania i badania. Wizyta fizjoterapeutyczna ${officeVisitPrice} zł/60 min.`;
+const schema = makeMethodServiceSchema(path, { title: "Masaż tkanek głębokich (MTG) Wrocław – kiedy warto go rozważyć?", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-title="Masaż Tkanek Głębokich Wrocław – Fizjo Focus Paweł Kozyra"
-  description="Skuteczny masaż tkanek głębokich (MTG) oraz masaż powięziowy we Wrocławiu. Pozbądź się przewlekłego bólu, napięć mięśniowych i odzyskaj pełną sprawność."
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "ManipulativeTherapy"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/mtg-wroclaw/#therapy",
-      "name": "Masaż Tkanek Głębokich (MTG) Wrocław",
-      "description": "Specjalistyczny masaż tkanek głębokich (MTG) oraz masaż powięziowy we Wrocławiu. Skuteczna metoda likwidacji przewlekłego bólu mięśni, uwalniania napięć skumulowanych w głębokich warstwach powięzi i przywracania mobilności.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/mtg-wroclaw/"
-      },
-      "aspect": [
-        "masaż tkanek głębokich",
-        "masaż powięziowy",
-        "rozluźnianie głębokich warstw mięśniowych",
-        "terapia manualna",
-        "praca z bliznami i zrostami"
-      ],
-      "indication": [
-        "Bóle pleców",
-        "Napięciowe bóle głowy",
-        "Bóle karku, barków i ramion",
-        "Napięciowe dysfunkcje mięśniowo-powięziowe",
-        "Skutki siedzącego trybu życia i pracy przy komputerze",
-        "Urazy mięśni i stawów",
-        "Blizny i zrosty pooperacyjne",
-        "Ograniczenia ruchomości stawów",
-        "Przewlekły stres i napięcie psychiczne"
-      ]
-    }
-  ]
-}'
->
-
+<Layout title="Masaż tkanek głębokich Wrocław – MTG | Fizjo Focus" description={description} schema={schema}>
 <section class="methods-page-detail">
             <div class="container">
 
                 <header class="methods-page-header">
                     <img src="/icons/methods-icons/mtg-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-                    <h1>Masaż Tkanek Głębokich (MTG)</h1>
-                    <p class="subheader-detail">Uwolnij głębokie napięcia</p>
+                    <h1 class="ff-page-title">Masaż tkanek głębokich (MTG) Wrocław – kiedy warto go rozważyć?</h1>
+                    <p class="subheader-detail">Praca z&nbsp;tkankami dopasowana do tolerancji pacjenta</p>
                 </header>
 
-                <div class="methods-text-main">
-                    <p>MTG, czyli Masaż Tkanek Głębokich, to specjalistyczna metoda masażu, która skupia się na
-                        pracy z&nbsp;głębszymi warstwami mięśni, powięzi oraz tkanek łącznych. Jest szczególnie
-                        skuteczna
-                        w&nbsp;łagodziwaniu przewlekłych napięć, redukcji bólu oraz poprawie ruchomości stawów. Ta
-                        technika jest polecana osobom zmagającym się z&nbsp;wszelkimi bólami (egzystencjalny też się
-                        liczy) czy ograniczeniami w&nbsp;zakresie ruchu.
-                    </p>
+                <div class="methods-text-main method-article-lead">
+                  <p>Masaż tkanek głębokich (MTG) to grupa technik manualnych ukierunkowanych na mięśnie i&nbsp;otaczające je tkanki. W&nbsp;odróżnieniu od potocznego skojarzenia z&nbsp;„bardzo mocnym masażem”, nie musi oznaczać silnego ucisku. Istotne są tempo pracy, kierunek kontaktu, odpowiedź pacjenta i&nbsp;cel konkretnego zabiegu.</p>
+                  <p>W&nbsp;Fizjo&nbsp;Focus we Wrocławiu wykorzystuję MTG jako uzupełnienie fizjoterapii, szczególnie wtedy, gdy ból lub uczucie sztywności utrudniają podjęcie ruchu. Sam masaż nie zastępuje ćwiczeń, oceny przyczyny dolegliwości ani stopniowego powrotu do aktywności. Nie każda osoba z&nbsp;napiętymi mięśniami potrzebuje głębokich technik manualnych.</p>
                 </div>
 
-                <div class="methods-text-content">
-                    <h2 class="small-header">👉 Zastosowanie masażu tkanek głęgobkich w&nbsp;fizjoterapii:</h2>
-                    <ul>
-                        <li>bóle pleców, napięciowe bóle głowy, bóle karku, barków i&nbsp;ramion, bóle kończyn dolnych
+                <div class="methods-content">
+                  <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+                    <section aria-labelledby="mtg-zasady">
+                      <h2 class="small-header ff-content-title" id="mtg-zasady">Na czym polega ta metoda?</h2>
+                      <p>Podczas MTG terapeuta może pracować dłonią, przedramieniem lub palcami na wybranych obszarach, zmieniając kierunek i&nbsp;tempo ucisku. Uczucie „głębokiej pracy” nie oznacza, że dosłownie rozrywa się zrosty albo przywraca jedyne prawidłowe ułożenie powięzi.</p>
+                      <p>Celem jest poprawa komfortu i&nbsp;tolerancji ruchu; niekiedy po pracy manualnej łatwiej wykonać ćwiczenie. Wtedy ważne jest wykorzystanie tego momentu do pracy aktywnej, a&nbsp;nie opieranie całego planu na kolejnych masażach. Odpowiedź na dotyk jest zróżnicowana i&nbsp;wymaga indywidualnej oceny.</p>
+                    </section>
+
+                    <section aria-labelledby="mtg-problemy">
+                      <h2 class="small-header ff-content-title" id="mtg-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+                      <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+                      <ul>
+                        <li><a href="/dolegliwosci/rehabilitacja-glowy-i-karku-wroclaw/">Sztywność karku i&nbsp;obręczy barkowej</a> – po ocenie, czy objawy wynikają z&nbsp;problemu narządu ruchu.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Dolegliwości pleców</a> – gdy praca z&nbsp;tkankami ma ułatwić tolerowanie aktywności.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">Przeciążenia okolicy barku</a> – gdy pacjent odczuwa ból i&nbsp;ograniczenie ruchu.</li>
+                        <li><a href="/metody/trening-rehabilitacyjny-wroclaw/">Powrót do sportu i&nbsp;obciążeń</a> – jako dodatek do odpowiednio dawkowanego treningu.</li>
+                      </ul>
+                    </section>
+
+                    <section aria-labelledby="mtg-wizyta">
+                      <h2 class="small-header ff-content-title" id="mtg-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+                      <ol class="ff-process-steps">
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Rozmowa i&nbsp;badanie</h3>
+                            <span class="ff-process-steps__description">Ustalam, gdzie odczuwasz problem, co go wywołuje i&nbsp;jak wpływa na funkcjonowanie. Sprawdzam istotne ruchy i&nbsp;reakcję na obciążenie.</span>
+                          </div>
                         </li>
-                        <li>napięciowe dysfunkcje mięśniowo-powięziowe (siedzący tryb życia, nieprawidłowa postawa
-                            ciała, przeciążenia mięśniowe, praca w&nbsp;statycznych pozycjach, np. przy komputerze)</li>
-                        <li>urazy mięśni i&nbsp;stawów, operacje (np. blizny, zrosty), skręcenia i&nbsp;nadwyrężenia,
-                            stany zapalne tkanek miękkich (np. zapalenie ścięgna Achillesa)</li>
-                        <li>przygotowanie i&nbsp;regeneracja u&nbsp;sportowców (poprawa elastyczności mięśni,
-                            wspomaganie regeneracji po intensywnym wysiłku, zmniejszenie ryzyka kontuzji, przywracanie
-                            równowagi napięć mięśniowych)</li>
-                        <li>zwiększenie ruchomości stawów, poprawa sprawności fizycznej</li>
-                        <li>stany chronicznego profesjonalnego stresu, zaburzenia snu</li>
-                    </ul>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Ustalenie celu</h3>
+                            <span class="ff-process-steps__description">Określamy, co ma się zmienić po sesji, np. komfort obrotu głowy lub ruchu ramienia.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Praca manualna</h3>
+                            <span class="ff-process-steps__description">Dobieram obszar, tempo i&nbsp;siłę kontaktu. Informujesz na bieżąco o&nbsp;odczuciach; silny ból nie jest wymagany.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Weryfikacja i&nbsp;ruch</h3>
+                            <span class="ff-process-steps__description">Powtarzamy wybrane zadanie i, gdy to zasadne, przechodzimy do ćwiczenia lub zaleceń dotyczących aktywności.</span>
+                          </div>
+                        </li>
+                      </ol>
+                      <div class="method-visit-panel">
+                        <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                        <div class="ff-contact-cta__actions">
+                          <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                          <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                        </div>
+                      </div>
+                    </section>
 
-                    <h2 class="small-header">👉 Główne efekty i&nbsp;korzyści:</h2>
-                    <ul>
-                        <li>Redukcja przewlekłego bólu mięśni i&nbsp;stawów</li>
-                        <li>Leczenie napięciowych dysfunkcji mięśniowo-powięziowych</li>
-                        <li>Rehabilitacja po urazach i&nbsp;kontuzjach</li>
-                        <li>Zwiększenie zakresu ruchu</li>
-                        <li>Redukcja stresu i&nbsp;napięcia psychicznego</li>
-                        <li>Praca z&nbsp;bliznami i&nbsp;zrostami</li>
-                    </ul>
+                    <section class="faq method-accordion-faq" aria-labelledby="mtg-informacje">
+                      <h2 class="small-header ff-content-title" id="mtg-informacje">
+                        Przygotowanie, przebieg i&nbsp;bezpieczeństwo wizyty
+                      </h2>
+                      <div class="faq_container" id="faq-mtg-informacje">
+                        <div class="faq_container-item" id="mtg-przygotowanie">
+                          <h3>Jak przygotować się do wizyty?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-mtg-informacje-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-informacje-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Na wizytę załóż strój, który pozwala wygodnie odsłonić badany obszar, i&nbsp;poinformuj o&nbsp;nowych urazach, chorobach skóry, lekach przeciwkrzepliwych oraz wcześniejszych reakcjach na masaż.</p>
+                            <p>Wizyta może obejmować zarówno badanie, jak i&nbsp;pracę manualną oraz ćwiczenia. Dlatego nie zawsze cały umówiony czas jest przeznaczony na uciskanie tkanek. Zasadne techniki ustalamy po poznaniu Twojego problemu.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="mtg-praktyka">
+                          <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-mtg-informacje-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-informacje-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Gdy pacjent zgłasza uczucie bardzo napiętych pleców po wielu godzinach siedzenia, nie zakładam, że trzeba „rozbić” określoną tkankę. Sprawdzam, czy objaw zmienia się po ruchu, odpoczynku lub zmodyfikowaniu obciążenia. Dzięki temu można dobrać masaż jako wsparcie, a&nbsp;nie zastępować nim każdą inną formę leczenia.</p>
+                            <p>Jeżeli MTG pomaga Ci poruszać się swobodniej, wykorzystujemy ten efekt do aktywności: spokojnych ćwiczeń zakresu ruchu, prostych zadań wzmacniających lub treningu funkcjonalnego. W&nbsp;ten sposób można lepiej ocenić, jakie znaczenie ma zabieg w&nbsp;całościowym planie.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="mtg-efekty">
+                          <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-mtg-informacje-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-informacje-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Po zabiegu możesz odczuwać chwilową poprawę komfortu, czasem przejściową tkliwość. Nie jest prawdą, że siniaki i&nbsp;mocny ból są konieczne dla skuteczności MTG. Jeżeli objawy wyraźnie się nasilają, trzeba zmienić intensywność i&nbsp;rozważyć inne podejście.</p>
+                            <p>Liczba spotkań zależy od celu, reakcji na leczenie i&nbsp;tego, czy wprowadzono odpowiednie ćwiczenia. Przy dolegliwościach nawracających szukamy również czynników związanych z&nbsp;obciążeniem, snem, regeneracją i&nbsp;aktywnością. Sam masaż nie „usuwa przyczyny” każdego bólu.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="mtg-bezpieczenstwo">
+                          <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-mtg-informacje-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-informacje-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Przy podejrzeniu zakrzepicy, ostrym zakażeniu, gorączce, świeżym urazie z&nbsp;podejrzeniem złamania, aktywnym zapaleniu skóry lub niewyjaśnionym silnym bólu nie wykonuje się rutynowego intensywnego masażu bez wcześniejszej oceny medycznej.</p>
+                            <p>Ostrożność jest potrzebna także przy leczeniu przeciwkrzepliwym, zaburzeniach krzepnięcia, zaburzeniach czucia oraz kruchości tkanek. W&nbsp;tych sytuacjach intensywne techniki mogą być nieodpowiednie. Można wybrać ćwiczenia lub inną formę pracy.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section aria-labelledby="mtg-szkolenia">
+                      <h2 class="small-header ff-content-title" id="mtg-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+                      <p>Ukończyłem szkolenie z&nbsp;masażu tkanek głębokich.</p>
+                      <div class="method-certificate-wrap">
+                        <div class="method-certificate-list">
+                          <a class="method-certificate" href="/img/Kursy_w_WebP/Masaż_Tkanek_Głębokich_page-0001.webp" data-certificate-title="Masaż tkanek głębokich – certyfikat" aria-label="Powiększ certyfikat szkolenia: Masaż tkanek głębokich – certyfikat">
+                            <img src="/img/Kursy_w_WebP_miniatury/Masaż_Tkanek_Głębokich_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: Masaż tkanek głębokich – certyfikat" />
+                            <span>Otwórz certyfikat: Masaż tkanek głębokich – certyfikat</span>
+                          </a>
+                        </div>
+                      </div>
+                      <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+                    </section>
+
+                    <section class="faq method-accordion-faq" aria-labelledby="mtg-faq">
+                      <h2 class="small-header ff-section-title" id="mtg-faq">Najczęstsze pytania pacjentów</h2>
+                      <div class="faq_container" id="faq-mtg-pacjenci">
+                        <div class="faq_container-item">
+                          <h3>Czy masaż tkanek głębokich musi boleć?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy masaż tkanek głębokich musi boleć?" aria-expanded="false" aria-controls="faq-mtg-pacjenci-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-pacjenci-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie. Bardzo silny ucisk nie jest warunkiem skuteczności, a&nbsp;nadmierny ból może utrudniać rozluźnienie i&nbsp;ruch.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy MTG rozbija zrosty i&nbsp;blizny?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy MTG rozbija zrosty i blizny?" aria-expanded="false" aria-controls="faq-mtg-pacjenci-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-pacjenci-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie należy tego obiecywać. Techniki manualne mogą zmieniać odczucia i&nbsp;tolerancję ruchu, ale nie ma podstaw, by twierdzić, że mechanicznie „rozbijają” wszystkie zrosty.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy po masażu mogę trenować?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy po masażu mogę trenować?" aria-expanded="false" aria-controls="faq-mtg-pacjenci-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-pacjenci-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Zwykle zależy to od samopoczucia i&nbsp;intensywności treningu. Jeśli po sesji pojawi się tkliwość, warto czasowo dostosować obciążenie.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy masaż pomoże na przewlekły ból pleców?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy masaż pomoże na przewlekły ból pleców?" aria-expanded="false" aria-controls="faq-mtg-pacjenci-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-pacjenci-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Może być jednym z&nbsp;elementów postępowania i&nbsp;przynieść krótkotrwałą ulgę, ale zwykle warto połączyć go z&nbsp;ćwiczeniami i&nbsp;oceną czynników podtrzymujących objawy.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Ile wizyt MTG potrzebuję?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile wizyt MTG potrzebuję?" aria-expanded="false" aria-controls="faq-mtg-pacjenci-5">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-mtg-pacjenci-5" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie ma ustalonej liczby dla wszystkich. Po pierwszej wizycie ustalamy cel i&nbsp;sposób oceny postępu.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                  </article>
                 </div>
+
+                <CertificateDialog />
+
+
 
                 <div class="cta-block">
                     <div class="cta-block_container">
-                        <h2 class="cta-block_title">Czujesz, że Twoje ciało jest spięte?</h2>
-                        <p class="cta-block_text">
-                            Zredukujmy przewlekły ból, uwolnijmy napięcia skumulowane w&nbsp;głębokich warstwach
-                            powięzi, i&nbsp;przywróćmy Twojemu ciału upragnioną lekkość.
-                        </p>
+                        <h2 class="cta-block_title">Chcesz omówić swój problem podczas wizyty?</h2>
+                        <p class="cta-block_text">Najpierw sprawdzimy objawy i&nbsp;funkcję, a&nbsp;następnie dobierzemy postępowanie do Twoich potrzeb.</p>
                         <div class="cta-block_actions">
-                            <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                            <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                         </div>
                     </div>
                 </div>
 
                                     <div class="other-methods">
-              <h2 class="other-methods_title">Głęboka praca z&nbsp;mięśniami to ulga dla ciała, ale czasem ból ukryty jest w&nbsp;samych stawach. Sprawdź, jak jeszcze mogę uśmierzyć Twój ból:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W&nbsp;zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                  <a href="/metody/masaz-wroclaw/" class="methods-item" id="massage">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/massage-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/massage-blue.svg" alt="" aria-hidden="true">
                         <h3 class="tm-header">Masaż</h3>
                     </div>
                     <p class="methods-item-description">Rozluźnienie i&nbsp;ulga w&nbsp;bólu</p>
                 </a>
-    
+
                 <a href="/metody/terapia-manualna-wroclaw/" class="methods-item" id="terapia-manualna">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/tm-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/tm-blue.svg" alt="" aria-hidden="true">
                         <h3 class="tm-header">Terapia&nbsp;Manualna</h3>
                     </div>
-                    <p class="methods-item-description">Przywróć naturalną ruchomość</p>
+                    <p class="methods-item-description">Praca nad ruchomością</p>
                 </a>
                 </div>
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
             </div>

@@ -1,0 +1,216 @@
+@use '../base/variables' as *;
+
+main {
+    // KONTAKT
+
+    .contact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        &-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            background: $color-light;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+
+            &_side {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+
+            &_booking {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                padding: 20px;
+                border-top: 1px solid #ddd;
+
+                &-title {
+                    font-size: 1.15rem;
+                    text-align: center;
+                    color: $color-dark;
+                }
+
+                &-note {
+                    margin: 6px 0 16px;
+                    font-size: 0.95rem;
+                    text-align: center;
+                    opacity: 0.85;
+                }
+
+                &-frame {
+                    position: relative;
+                    // Rezerwujemy wysokość z góry, żeby strona nie skakała przy wczytaniu.
+                    // Bez max-height — na kroku z formularzem cal.com rośnie i nie chcemy go uciąć.
+                    min-height: 560px;
+
+                    #cal-inline {
+                        width: 100%;
+                        min-height: 560px;
+                    }
+                }
+
+                &-status {
+                    position: absolute;
+                    inset: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    padding: 0 20px;
+                    font-size: 0.95rem;
+                    color: #6b7887;
+                    background: $color-light;
+
+                    &[hidden] {
+                        display: none;
+                    }
+
+                    a {
+                        color: #0f6ca0;
+                        text-decoration: underline;
+                    }
+                }
+            }
+
+            &_contact-links {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                min-width: 320px;
+                width: 50%;
+                max-width: 500px;
+                padding: 20px;
+
+                .contact-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    padding: 14px 18px;
+                    border-radius: 16px;
+                    background: #f7f9fb;
+                    text-decoration: none;
+                    color: $color-dark;
+                    cursor: pointer;
+
+                    transition:
+                        transform 0.3s ease,
+                        box-shadow 0.3s ease,
+                        color 0.3s ease;
+
+                    &:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 6px 16px rgba($color-primary, 0.2);
+                        color: $color-primary;
+                    }
+
+                    &.phone {
+                        border: 1px solid rgba($color-primary, 0.25);
+                        background: linear-gradient(to right, rgba($color-primary, 0.06), #f7f9fb);
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 0;
+                    }
+                }
+
+                // phone text row
+                .phone-text {
+                    display: flex;
+                    width: 100%;
+                    flex-direction: row;
+                    justify-content: flex-start;
+                    gap: 12px;
+                    align-items: center;
+                }
+
+                img {
+                    width: 32px;
+                    height: 42px;
+                    opacity: 0.85;
+                    padding: 10px 5px;
+                    transition: filter 0.3s;
+                    filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.25));
+                }
+
+                span {
+                    font-size: 1.1rem;
+                    font-weight: 500;
+                }
+
+                .contact-note {
+                    font-size: 0.85rem;
+                    margin-top: 4px;
+                    color: $color-primary;
+                    opacity: 0.85;
+                    letter-spacing: 0.2px;
+                    margin-left: 44px;
+                }
+            }
+
+            &_places {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px;
+                border-top: 1px solid #ddd;
+
+                hr {
+                    border: none;
+                    height: 1px;
+                    width: 80%;
+                    margin: 24px auto;
+                    background: linear-gradient(to right, transparent, rgba($color-primary, 0.4), transparent);
+                }
+
+                &_drive,
+                &_gabinet {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    width: 100%;
+                    gap: 10px;
+                }
+
+                &_gabinet {
+                    &-adress {
+                        font-size: 0.95rem;
+                        opacity: 0.85;
+                        padding: 0 10px;
+                    }
+                }
+
+                img {
+                    width: 36px;
+                    height: 36px;
+                }
+
+                p {
+                    font-size: 1rem;
+                    color: $color-dark;
+                }
+            }
+
+            &_map {
+                width: 80%;
+                max-width: 800px;
+                margin: 10px 0 24px;
+                overflow: hidden;
+
+                iframe {
+                    border-radius: 16px;
+                    width: 100%;
+                    height: 220px;
+                    border: none;
+                }
+            }
+        }
+    }
+}

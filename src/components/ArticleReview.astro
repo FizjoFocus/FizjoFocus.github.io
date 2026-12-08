@@ -1,0 +1,37 @@
+---
+import { getClinicalReferences, isMedicalArticle } from '../data/articleMetadata';
+
+const path = Astro.url.pathname;
+const active = isMedicalArticle(path);
+const references = getClinicalReferences(path);
+---
+{active && (
+  <aside class="ff-article-review" aria-label="Autor i źródła artykułu">
+    <div class="ff-article-review__inside">
+      {references.length > 0 && (
+        <section class="ff-article-review__references" aria-labelledby="ff-article-references-heading">
+          <h2 id="ff-article-references-heading" class="ff-content-title">Źródła i&nbsp;wytyczne</h2>
+          <p>Wybrane materiały dotyczą opisanych na tej stronie problemów zdrowotnych. Nie stanowią potwierdzenia skuteczności każdej wymienionej metody i&nbsp;nie zastępują indywidualnej oceny.</p>
+          <ol>
+            {references.map((reference) => (
+              <li>
+                <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.title}</a>
+                <span>{reference.scope}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <div class="ff-article-review__author">
+        <a class="ff-article-review__avatar" href="/o-mnie/" aria-label="Informacje o autorze: Paweł Kozyra">
+          <img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="88" height="117" loading="lazy" decoding="async" />
+        </a>
+        <div class="ff-article-review__author-text">
+          <p class="ff-article-review__eyebrow">Autor treści</p>
+          <p class="ff-article-review__name"><a href="/o-mnie/">mgr Paweł Kozyra</a> - fizjoterapeuta, PWZFz 66039</p>
+          <p>Pracuję jako fizjoterapeuta od 2018 roku. <a href="/o-mnie/">Sprawdź moje wykształcenie i&nbsp;szkolenia</a>.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+)}

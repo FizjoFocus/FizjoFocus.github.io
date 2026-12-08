@@ -1,171 +1,253 @@
 ---
-import Layout from '../../layouts/methodslauout.astro';
+import CertificateDialog from '../../components/CertificateDialog.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/terapia-miesniowo-powieziowa-wroclaw/';
+const description = "Terapia mięśniowo-powięziowa we Wrocławiu: badanie tkanek miękkich, techniki manualne, przeciwwskazania i możliwe efekty. Sprawdź, jak pracuję z pacjentami.";
+const schema = makeMethodServiceSchema(path, { title: "Terapia mięśniowo-powięziowa Wrocław – na czym polega?", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-  title="Terapia Mięśniowo-Powięziowa Wrocław – Fizjo Focus Paweł Kozyra"
-  description="Skuteczna terapia mięśniowo-powięziowa we Wrocławiu. Uwolnij się od bólu, przywróć elastyczność powięzi, zlikwiduj punkty spustowe i odzyskaj swobodę ruchu."
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "ManipulativeTherapy"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/terapia-miesniowo-powieziowa-wroclaw/#therapy",
-      "name": "Terapia Mięśniowo-Powięziowa Wrocław",
-      "description": "Profesjonalna terapia mięśniowo-powięziowa we Wrocławiu. Uwalnianie restrykcji powięziowych, leczenie punktów spustowych, redukcja sztywności i bólu przewlekłego.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/terapia-miesniowo-powieziowa-wroclaw/"
-      },
-      "aspect": [
-        "terapia mięśniowo-powięziowa",
-        "rozluźnianie powięzi",
-        "terapia punktów spustowych",
-        "leczenie bólu przewlekłego",
-        "poprawa mobilności"
-      ],
-      "indication": [
-        "Przewlekłe bóle mięśniowe i stawowe",
-        "Bóle rzutowane (punkty spustowe)",
-        "Sztywność poranna i ograniczenia ruchomości",
-        "Stany pourazowe, skręcenia i naderwania",
-        "Fibromialgia i napięcia stresogenne",
-        "Wady postawy i asymetrie ciała",
-        "Zaburzenia wzorców ruchowych"
-      ]
-    }
-  ]
-}'
->
-
+<Layout title="Terapia mięśniowo-powięziowa Wrocław | Fizjo Focus" description={description} schema={schema}>
 <section class="methods-page-detail">
     <div class="container">
 
         <header class="methods-page-header">
             <!-- Upewnij się, że ikona fascial-therapy-blue.svg istnieje w Twoim folderze -->
             <img src="/icons/methods-icons/myofascial-therapy-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-            <h1>Terapia Mięśniowo-Powięziowa</h1>
-            <p class="subheader-detail">Odzyskaj elastyczność i&nbsp;harmonię w&nbsp;ciele</p>
+            <h1 class="ff-page-title">Terapia mięśniowo-powięziowa Wrocław – na czym polega?</h1>
+                    <p class="subheader-detail">Komfort ruchu zamiast obietnic „uwalniania powięzi”</p>
         </header>
 
-        <div class="methods-text-main">
-            <p>Terapia mięśniowo-powięziowa to precyzyjne podejście do leczenia bólu i&nbsp;zaburzeń narządu ruchu, 
-                które skupia się na systemie powięziowym – trójwymiarowej sieci tkanki łącznej otaczającej mięśnie, 
-                kości, nerwy i&nbsp;narządy. Kiedy powięź ulega sklejeniu, usztywnieniu lub odwodnieniu 
-                (np. w&nbsp;wyniku urazu, przewlekłego stresu czy złej postawy), powoduje ból i&nbsp;ogranicza ruch. 
-                Terapia ta ma na celu zlokalizowanie i&nbsp;rozluźnienie tych restrykcji, przywracając tkankom 
-                odpowiedni ślizg i&nbsp;elastyczność.
-            </p>
+        <div class="methods-text-main method-article-lead">
+          <p>Terapia mięśniowo-powięziowa to określenie technik pracy z&nbsp;mięśniami, powięzią i&nbsp;innymi tkankami miękkimi. Może obejmować ucisk, rozciąganie, ruch czynny z&nbsp;kontaktem manualnym oraz pracę w&nbsp;określonych pozycjach. Powięź jest rzeczywistą tkanką anatomiczną, ale nie każdy ból oznacza jej „sklejenie”.</p>
+          <p>W&nbsp;Fizjo&nbsp;Focus wykorzystuję wybrane techniki mięśniowo-powięziowe jako element kompleksowej fizjoterapii. Najpierw staram się ustalić, co ogranicza funkcjonowanie: ruch, siła, obciążenie, drażliwość tkanek czy inne czynniki. Manualna praca może być pomocna, ale nie zastępuje planu aktywności i&nbsp;nie jest obowiązkowa dla każdego pacjenta.</p>
         </div>
 
-        <div class="methods-text-content">
-            <h2 class="small-header">👉 Zastosowanie terapii mięśniowo-powięziowej:</h2>
-            <ul>
-                <li>leczenie przewlekłych i&nbsp;ostrych zespołów bólowych (w tym bólów o&nbsp;niejasnym, trudnym do zdiagnozowania pochodzeniu)</li>
-                <li>terapia punktów spustowych (Trigger Points) wywołujących promieniujący, rzutowany ból w&nbsp;innych częściach ciała</li>
-                <li>uczucie chronicznej sztywności, tzw. "napięciowy pancerz" i&nbsp;problemy z&nbsp;porannym rozruchem</li>
-                <li>rehabilitacja po urazach sportowych, skręceniach, naderwaniach mięśni oraz zabiegach operacyjnych</li>
-                <li>wspomaganie korygowania wad postawy, skolioz i&nbsp;asymetrii napięciowych ciała</li>
-                <li>pomoc w&nbsp;przypadku fibromialgii i&nbsp;innych dolegliwości o&nbsp;podłożu stresogennym i&nbsp;napięciowym</li>
-                <li>wsparcie dla sportowców chcących poprawić wydolność, jakość ruchu i&nbsp;przyspieszyć regenerację tkanek</li>
-            </ul>
+        <div class="methods-content">
+          <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+            <section aria-labelledby="terapia-miesniowo-powieziowa-zasady">
+              <h2 class="small-header ff-content-title" id="terapia-miesniowo-powieziowa-zasady">Na czym polega ta metoda?</h2>
+              <p>Kontakt manualny z&nbsp;tkankami może wpływać na odczuwanie napięcia, bólu i&nbsp;tolerancję ruchu. Część osób opisuje to jako „rozluźnienie”, choć nie musi dochodzić do trwałej zmiany struktury powięzi w&nbsp;sensie mechanicznym.</p>
+              <p>W&nbsp;pracy stosuje się różne formy nacisku i&nbsp;ruchu, czasami z&nbsp;aktywnym udziałem pacjenta. Po każdej technice warto sprawdzić, czy zmieniło się konkretne zadanie: podniesienie ręki, skłon, przysiad czy chodzenie. Dzięki temu terapia nie sprowadza się do szukania i&nbsp;„usuwania” bolesnych punktów za wszelką cenę.</p>
+            </section>
 
-            <h2 class="small-header">👉 Główne efekty i&nbsp;korzyści:</h2>
-            <ul>
-                <li>Znaczna redukcja lub całkowite ustąpienie opornego bólu mięśniowego</li>
-                <li>Poprawa elastyczności, uwodnienia i&nbsp;ślizgu między tkankami</li>
-                <li>Zwiększenie zakresu ruchu i&nbsp;odzyskanie płynności wzorców ruchowych</li>
-                <li>Dezaktywacja bolesnych punktów spustowych i&nbsp;likwidacja bólu rzutowanego</li>
-                <li>Poprawa ukrwienia, dotlenienia i&nbsp;odżywienia tkanek miękkich</li>
-                <li>Głębokie rozluźnienie psychofizyczne i&nbsp;regulacja układu nerwowego</li>
-            </ul>
+            <section aria-labelledby="terapia-miesniowo-powieziowa-problemy">
+              <h2 class="small-header ff-content-title" id="terapia-miesniowo-powieziowa-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+              <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+              <ul>
+                <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Ból i sztywność kręgosłupa</a> – gdy techniki manualne mogą pomóc w&nbsp;rozpoczęciu ruchu.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">Ograniczona swoboda ruchu barku</a> – w&nbsp;połączeniu z&nbsp;ćwiczeniami dobranymi do badania.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-biodra-i-miednicy-wroclaw/">Dolegliwości biodra i&nbsp;miednicy</a> – gdy praca z&nbsp;tkankami jest jednym z możliwych elementów terapii.</li>
+                <li><a href="/metody/trening-rehabilitacyjny-wroclaw/">Powrót do obciążeń po urazie</a> – jako wsparcie stopniowego treningu, nie jego zamiennik.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="terapia-miesniowo-powieziowa-wizyta">
+              <h2 class="small-header ff-content-title" id="terapia-miesniowo-powieziowa-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+              <ol class="ff-process-steps">
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Wywiad</h3>
+                    <span class="ff-process-steps__description">Ustalam, jakie są objawy, jakie ruchy je nasilają i&nbsp;czy istnieją okoliczności wymagające konsultacji lekarskiej.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Badanie funkcji</h3>
+                    <span class="ff-process-steps__description">Oceniam dostępny zakres ruchu, siłę, tolerancję obciążenia i&nbsp;zadania istotne dla pacjenta.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Dobór pracy z&nbsp;tkankami</h3>
+                    <span class="ff-process-steps__description">Jeśli to uzasadnione, stosuję wybrane techniki mięśniowo-powięziowe w&nbsp;tolerowanej intensywności.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Ocena i&nbsp;zalecenia</h3>
+                    <span class="ff-process-steps__description">Wracamy do wybranego ruchu oraz dobieramy ćwiczenia i&nbsp;sposób zwiększania aktywności w&nbsp;kolejnych dniach.</span>
+                  </div>
+                </li>
+              </ol>
+              <div class="method-visit-panel">
+                <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                <div class="ff-contact-cta__actions">
+                  <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                  <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="terapia-miesniowo-powieziowa-informacje">
+              <h2 class="small-header ff-content-title" id="terapia-miesniowo-powieziowa-informacje">
+                Przygotowanie, przebieg i&nbsp;bezpieczeństwo wizyty
+              </h2>
+              <div class="faq_container" id="faq-terapia-miesniowo-powieziowa-informacje">
+                <div class="faq_container-item" id="terapia-miesniowo-powieziowa-przygotowanie">
+                  <h3>Jak przygotować się do wizyty?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-informacje-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-informacje-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Załóż wygodny strój i&nbsp;przygotuj informacje o&nbsp;chorobach przewlekłych, lekach, świeżych zabiegach oraz ewentualnych zmianach skórnych w&nbsp;okolicy zabiegu.</p>
+                    <p>Techniki nie powinny wymagać wytrzymywania bardzo silnego bólu. Jeśli ucisk nasila objawy, zmieniam jego siłę lub wybieram inną formę pracy. To szczególnie ważne przy dużej nadwrażliwości oraz w&nbsp;przewlekłym bólu, który często ma wiele nakładających się przyczyn.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="terapia-miesniowo-powieziowa-praktyka">
+                  <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-informacje-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-informacje-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>W&nbsp;praktyce uczucie sztywności nie zawsze idzie w&nbsp;parze z&nbsp;obiektywnie ograniczonym zakresem ruchu. Jedna osoba odczuwa napięcie przy dużej ruchomości, inna ma ograniczenie po urazie lub zabiegu. Dlatego przed pracą z&nbsp;tkankami sprawdzam konkretne ruchy oraz czynniki nasilające dolegliwości.</p>
+                    <p>Jeśli manualna technika przynosi ulgę, ważne jest dobranie aktywności, która pozwala wykorzystać ten efekt. Mogą to być ćwiczenia siłowe, nauka tolerowania obciążenia lub stopniowy powrót do sportu. Nie zakładam, że wszystkie objawy wynikają z&nbsp;jednej „taśmy powięziowej” lub że potrzebna jest seria identycznych zabiegów.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="terapia-miesniowo-powieziowa-efekty">
+                  <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-informacje-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-informacje-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Możesz odczuwać mniejszą sztywność i&nbsp;łatwiejszy ruch, ale efekt bywa przejściowy. Nie każda poprawa odczuwalna na leżance przekłada się od razu na codzienną aktywność, dlatego sprawdzamy ruch w&nbsp;warunkach bardziej zbliżonych do Twojego celu.</p>
+                    <p>Nie da się wiarygodnie przewidzieć liczby spotkań na podstawie lokalizacji napięcia czy liczby punktów spustowych. Jeśli objawy nawracają, szukamy także wpływu obciążenia, snu, aktywności i&nbsp;innych czynników. Długofalowe postępowanie zwykle zawiera elementy aktywne.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="terapia-miesniowo-powieziowa-bezpieczenstwo">
+                  <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-informacje-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-informacje-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Nie stosuje się intensywnych technik na obszarze świeżego urazu, podejrzenia zakrzepicy, zakażenia skóry, niewyjaśnionego guza lub silnego stanu zapalnego bez odpowiedniej kwalifikacji.</p>
+                    <p>Przy zaburzeniach krzepnięcia, lekach przeciwzakrzepowych, osteoporozie lub znacznym zaburzeniu czucia ostrożność jest szczególnie ważna. Narastające osłabienie kończyn, zaburzenia kontroli zwieraczy czy gorączka z&nbsp;silnym bólem wymagają diagnostyki, a&nbsp;nie kolejnych masaży.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section aria-labelledby="terapia-miesniowo-powieziowa-szkolenia">
+              <h2 class="small-header ff-content-title" id="terapia-miesniowo-powieziowa-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+              <p>Ukończyłem szkolenia dotyczące rozluźniania mięśniowo-powięziowego oraz technik aktywnego rozluźniania.</p>
+              <div class="method-certificate-wrap">
+                <div class="method-certificate-list">
+                  <a class="method-certificate" href="/img/Kursy_w_WebP/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Mięśniowo-powięziowe_rozluźnianie_page-0001.webp" data-certificate-title="Rozluźnianie mięśniowo-powięziowe – certyfikat" aria-label="Powiększ certyfikat szkolenia: Rozluźnianie mięśniowo-powięziowe – certyfikat">
+                    <img src="/img/Kursy_w_WebP_miniatury/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Mięśniowo-powięziowe_rozluźnianie_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: Rozluźnianie mięśniowo-powięziowe – certyfikat" />
+                    <span>Otwórz certyfikat: Rozluźnianie mięśniowo-powięziowe – certyfikat</span>
+                  </a>
+                  <a class="method-certificate" href="/img/Kursy_w_WebP/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Techniki_Aktywnego_Rozluźniania_page-0001.webp" data-certificate-title="Techniki Aktywnego Rozluźniania – certyfikat" aria-label="Powiększ certyfikat szkolenia: Techniki Aktywnego Rozluźniania – certyfikat">
+                    <img src="/img/Kursy_w_WebP_miniatury/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Techniki_Aktywnego_Rozluźniania_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: Techniki Aktywnego Rozluźniania – certyfikat" />
+                    <span>Otwórz certyfikat: Techniki Aktywnego Rozluźniania – certyfikat</span>
+                  </a>
+                </div>
+              </div>
+              <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="terapia-miesniowo-powieziowa-faq">
+              <h2 class="small-header ff-section-title" id="terapia-miesniowo-powieziowa-faq">Najczęstsze pytania pacjentów</h2>
+              <div class="faq_container" id="faq-terapia-miesniowo-powieziowa-pacjenci">
+                <div class="faq_container-item">
+                  <h3>Czy powięź naprawdę może boleć?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy powięź naprawdę może boleć?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-pacjenci-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-pacjenci-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Tkanki miękkie mogą współuczestniczyć w&nbsp;dolegliwościach, ale sam ból nie wskazuje jednej prostej przyczyny ani konkretnej „blokady powięzi”.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy terapia mięśniowo-powięziowa usuwa punkty spustowe?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy terapia mięśniowo-powięziowa usuwa punkty spustowe?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-pacjenci-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-pacjenci-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Może zmieniać bolesność i&nbsp;komfort ruchu, jednak rozpoznawanie punktów spustowych oraz ich znaczenie kliniczne mają ograniczenia. Nie warto obiecywać trwałego „wyłączenia” punktu.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy to to samo co masaż tkanek głębokich?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy to to samo co masaż tkanek głębokich?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-pacjenci-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-pacjenci-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Techniki mogą się częściowo pokrywać, ale terapia mięśniowo-powięziowa jest szerszym określeniem pracy z&nbsp;tkankami miękkimi.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy po terapii mogę ćwiczyć?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy po terapii mogę ćwiczyć?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-pacjenci-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-pacjenci-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Najczęściej tak, z&nbsp;dostosowaniem obciążenia do samopoczucia i&nbsp;zaleceń związanych z&nbsp;konkretnym urazem.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Ile zabiegów potrzeba?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile zabiegów potrzeba?" aria-expanded="false" aria-controls="faq-terapia-miesniowo-powieziowa-pacjenci-5">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-miesniowo-powieziowa-pacjenci-5" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Zależy od problemu, celu i&nbsp;reakcji na leczenie. Czasem większą rolę niż kolejne zabiegi odgrywają ćwiczenia i&nbsp;zmiana obciążeń.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </article>
         </div>
+
+        <CertificateDialog />
+
+
 
         <div class="cta-block">
             <div class="cta-block_container">
-                <h2 class="cta-block_title">Czujesz, że Twoje ciało jest zesztywniałe?</h2>
-                <p class="cta-block_text">
-                    Uwolnijmy zablokowaną powięź, zlikwidujmy napięcia i&nbsp;przywróćmy 
-                    Twoim ruchom dawną swobodę. Pozwól swojemu ciału znów poczuć się lekko.
-                </p>
+                <h2 class="cta-block_title">Chcesz omówić swój problem podczas wizyty?</h2>
+                <p class="cta-block_text">Najpierw sprawdzimy objawy i&nbsp;funkcję, a&nbsp;następnie dobierzemy postępowanie do Twoich potrzeb.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
 
                     <div class="other-methods">
-              <h2 class="other-methods_title">Uwolnienie restrykcji w&nbsp;powięzi doskonale uzupełnia się z&nbsp;precyzyjnym masażem. A&nbsp;kiedy odzyskasz zakres ruchu, musimy go odpowiednio ustabilizować:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W&nbsp;zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                 <a href="/metody/mtg-wroclaw/" class="methods-item" id="M-T-G">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/mtg-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/mtg-blue.svg" alt="" aria-hidden="true">
                         <h3 class="mtg-header">MTG</h3>
                     </div>
-                    <p class="methods-item-description">Uwolnij głębokie napięcia</p>
+                    <p class="methods-item-description">Praca z&nbsp;tkankami</p>
                 </a>
-    
+
                 <a href="/metody/dns-wroclaw/" class="methods-item" id="D-N-S">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/dns-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/dns-blue.svg" alt="" aria-hidden="true">
                         <h3 class="dns-header">DNS</h3>
                     </div>
                     <p class="methods-item-description">Odzyskaj kontrolę ruchu</p>
@@ -174,7 +256,7 @@ import Layout from '../../layouts/methodslauout.astro';
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
     </div>

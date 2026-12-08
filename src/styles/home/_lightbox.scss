@@ -1,0 +1,91 @@
+@use '../base/variables' as *;
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 99999999999999;
+    padding: 16px;
+    transition: opacity 0.3s ease;
+
+    &.is-open {
+        display: flex;
+        opacity: 1;
+    }
+
+    .lightbox__stage {
+        max-height: 90vh;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .lightbox__img {
+        max-height: 90vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        border-radius: 6px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        transition: transform 0.3s ease;
+        user-select: none;
+        -webkit-user-drag: none;
+        object-fit: contain;
+    }
+
+    .lightbox__close,
+    .lightbox__nav {
+        position: absolute;
+        background: transparent;
+        border: none;
+        color: $color-light;
+        font-size: 26px;
+        cursor: pointer;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease;
+        opacity: 0.95;
+    }
+
+    .lightbox__close {
+        top: 18px;
+        right: 18px;
+        font-size: 28px;
+        background: rgba(0, 0, 0, 0.35);
+        border-radius: 10px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .lightbox__nav--prev {
+        left: 10px;
+    }
+    .lightbox__nav--next {
+        right: 10px;
+    }
+
+    .lightbox__nav {
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 28px;
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox__nav:hover {
+        background: rgba(0, 0, 0, 0.5);
+        transform: translateY(-50%) scale(1.1);
+    }
+}

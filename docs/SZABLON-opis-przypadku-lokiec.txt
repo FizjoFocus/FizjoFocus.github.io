@@ -1,0 +1,39 @@
+SZABLON REDAKCYJNY – NIE PUBLIKOWAĆ W TEJ POSTACI
+Temat audytu: Nawracający ból łokcia u osoby grającej w koszykówkę.
+
+Użyj tego tematu tylko, jeżeli rzeczywiście prowadziłeś taki przypadek. W przeciwnym razie wybierz inną autentyczną historię. Nie uzupełniaj danych na podstawie domysłów. Nie wpisuj imienia, nazwiska, PESEL, adresu, nazwy drużyny, dokładnego wieku ani dat leczenia, jeżeli mogą ułatwić identyfikację. Nie przesyłaj dokumentacji lub zgód do repozytorium.
+
+1. Z czym pacjent zgłosił się na wizytę? (startingPoint)
+   [Opis objawów, czasu trwania, ograniczeń, sytuacji nasilających ból i celu pacjenta.]
+2. Co wykazało badanie? (assessment – lista)
+   [Rzeczywiste wyniki badania: zakres ruchu, tolerancja obciążenia, testy, ewentualne rozpoznanie lub wskazanie do konsultacji.]
+3. Jak wyglądało postępowanie? (treatment – lista)
+   [Zastosowane techniki, ćwiczenia i zalecenia; nie przypisuj efektów pojedynczej metodzie bez podstaw.]
+4. Przebieg i liczba wizyt (course)
+   [Udokumentowana liczba spotkań, reakcje pacjenta i zmiany w planie.]
+5. Co zmieniło się u pacjenta? (result)
+   [Porównanie tych samych zadań przed i po, jeżeli były mierzone; relację pacjenta oznacz jako relację. Podaj także brak poprawy lub pogorszenie, jeśli wystąpiło.]
+6. Ograniczenia (limitations)
+   [Inne leczenie, zmiany aktywności, brak obserwacji długoterminowej lub inne rzeczywiste czynniki ograniczające interpretację.]
+
+DODANIE DO PROJEKTU
+Otwórz src/data/patientCases.ts. W istniejącej tablicy patientCases umieść obiekt zgodny z typem PatientCase. Poniżej przykład struktury, nie rzeczywisty opis:
+
+{
+  slug: 'nawracajacy-bol-lokcia-koszykowka',
+  title: 'Nawracający ból łokcia u osoby grającej w koszykówkę',
+  excerpt: '[krótki opis prawdziwego przypadku]',
+  datePublished: '',
+  dateModified: '',
+  startingPoint: '[uzupełnij]',
+  assessment: ['[uzupełnij]'],
+  treatment: ['[uzupełnij]'],
+  course: '[uzupełnij]',
+  result: '[uzupełnij]',
+  limitations: '[uzupełnij]',
+  consentConfirmed: false,
+  clinicallyVerified: false,
+  publish: false
+}
+
+Dopiero po uzyskaniu odpowiedniej udokumentowanej zgody na konkretną publikację, ocenie ryzyka identyfikacji i sprawdzeniu wszystkich faktów ustaw prawdziwe daty YYYY-MM-DD i przełącz wszystkie trzy flagi na true. Nie publikuj pustego szablonu. Istniejący mechanizm getPublishedPatientCases utworzy stronę i kartę poradnika automatycznie. Sprawdź adres /poradnik/przypadki/nawracajacy-bol-lokcia-koszykowka/ lokalnie przed wdrożeniem.

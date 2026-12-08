@@ -1,0 +1,25 @@
+@use '../base/variables' as *;
+
+/* Justowanie zwykłej treści na wszystkich szerokościach.
+   Bez zmiany wyrównania nagłówków, menu, cen, przycisków i podpisów. */
+.ff-simple-page :where(p:not([class*="eyebrow"], [class*="category"], [class*="caption"], [class*="updated"], .ff-about-page__license, .ff-booking-page .contact-box_booking-note), section li) {
+  text-align: justify;
+}
+/* FAQ – wspólne wyrównanie pytań i odpowiedzi na wszystkich ekranach.
+   Obejmuje akordeony, pytania na stronach lokalnych oraz poradnik. */
+main .faq_container-item h3,
+main .ff-simple-page :is(section[aria-labelledby*="faq"], .ff-guide__faq) :is(h3, summary) {
+  text-align: left;
+}
+
+main .faq_container-item-text :is(p, li),
+main .ff-simple-page :is(section[aria-labelledby*="faq"], .ff-guide__faq) :is(p, li) {
+  text-align: justify;
+}
+
+/* Wcięcie pierwszego wiersza odpowiedzi FAQ na wszystkich ekranach.
+   Nagłówki, śródtytuły i listy pozostają bez zmian. */
+main .faq_container-item-text .scroll-container p:not(.small-header),
+main .ff-simple-page :is(section[aria-labelledby*="faq"], .ff-guide__faq) p:not(.small-header) {
+  text-indent: 2em;
+}

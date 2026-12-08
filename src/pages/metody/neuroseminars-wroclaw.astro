@@ -1,233 +1,248 @@
 ---
-    import Layout from '../../layouts/methodslauout.astro';
+import CertificateDialog from '../../components/CertificateDialog.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/neuroseminars-wroclaw/';
+const description = "Neurologia funkcjonalna (NeuroSeminars) we Wrocławiu: ocena równowagi i kontroli ruchu, ograniczenia metody i wskazania do konsultacji lekarskiej.";
+const schema = makeMethodServiceSchema(path, { title: "Neurologia funkcjonalna Wrocław – podejście NeuroSeminars", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-title="Neurologia Funkcjonalna Wrocław – NeuroSeminars | Fizjo Focus"
-  description="Skuteczna neurologia funkcjonalna we Wrocławiu. Diagnoza i terapia zawrotów głowy, zaburzeń równowagi oraz przewlekłego bólu metodą NeuroSeminars."
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "Neurology"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/neuroseminars-wroclaw/#therapy",
-      "name": "NeuroSeminars – Neurologia Funkcjonalna Wrocław",
-      "description": "Specjalistyczna diagnoza i terapia zawrotów głowy, zaburzeń równowagi oraz przewlekłego bólu metodą NeuroSeminars we Wrocławiu. Poprawa funkcji mózgu i kontroli układu nerwowego.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/neuroseminars-wroclaw/"
-      },
-      "aspect": [
-        "badanie ruchu gałek ocznych",
-        "trening równowagi",
-        "stymulacja obszarów mózgu",
-        "terapie sensoryczne",
-        "regulacja autonomicznego układu nerwowego"
-      ],
-      "indication": [
-        "Zawroty głowy",
-        "Zaburzenia równowagi",
-        "Łagodny napadowy zawrót głowy (BPPV)",
-        "Zawroty szyjnopochodne",
-        "Zaburzenia przedsionkowe",
-        "Przewlekły ból",
-        "Migreny",
-        "Ból neuropatyczny",
-        "Ból spowodowany zaburzeniami napięcia mięśniowego",
-        "Choroba Parkinsona",
-        "Stwardnienie rozsiane (SM)",
-        "Rehabilitacja po udarze mózgu",
-        "ADHD u dzieci",
-        "Autyzm u dzieci",
-        "Dysleksja",
-        "Opóźnienia w rozwoju motorycznym",
-        "Wstrząśnienie mózgu",
-        "Urazy rdzenia kręgowego",
-        "Stany lękowe",
-        "Depresja",
-        "Zaburzenia integracji informacji sensorycznych",
-        "Zaburzenia kontroli motorycznej",
-        "Zaburzenia pracy stawów skroniowo-żuchwowych (TMJ)"
-      ]
-    }
-  ]
-}'
->
-
+<Layout title="NeuroSeminars Wrocław – neurologia funkcjonalna | Fizjo Focus" description={description} schema={schema}>
 <section class="methods-page-detail">
             <div class="container">
 
                 <header class="methods-page-header">
                     <img src="/icons/methods-icons/neuroseminars-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-                    <h1>NeuroSeminars</h1>
-                    <p class="subheader-detail">Popraw funkcje mózgu <span>(Neurologia Funkcjonalna)</span></p>
+                    <h1 class="ff-page-title">Neurologia funkcjonalna Wrocław – podejście NeuroSeminars</h1>
+                    <p class="subheader-detail">Ocena kontroli ruchu i&nbsp;funkcji czuciowo-ruchowych</p>
                 </header>
 
-                <div class="methods-text-main">
-                    <p>Neurologia funkcjonalna to podejście do diagnozy i&nbsp;terapii, które koncentruje się na
-                        funkcjonowaniu układu nerwowego, szczególnie w&nbsp;kontekście interakcji między mózgiem
-                        i&nbsp;innymi układami ciała. Zamiast skupiać się jedynie na strukturalnych uszkodzeniach,
-                        jak w&nbsp;tradycyjnej neurologii, neurologia funkcjonalna bada zaburzenia funkcji, które mogą
-                        być odpowiedzialne za objawy pacjenta. Wykorzystuje ona zaawansowane testy neurologiczne, które
-                        mogą obejmować badanie ruchu gałek ocznych, równowagi, napięcia mięśniowego czy reakcji
-                        odruchowych.
-                        Na podstawie tych wyników stosuje się techniki terapeutyczne, takie jak:
-                    </p>
+                <div class="methods-text-main method-article-lead">
+                  <p>NeuroSeminars to program szkoleń dla specjalistów, dotyczący wykorzystania wybranych elementów neurofizjologii i&nbsp;badania układu nerwowego w&nbsp;praktyce ruchowej. Termin „neurologia funkcjonalna” bywa używany w&nbsp;różnych znaczeniach; nie jest nazwą jednej, jednolicie zweryfikowanej metody leczenia. W&nbsp;moim gabinecie oznacza rozszerzenie oceny funkcjonalnej o&nbsp;elementy koordynacji, równowagi i&nbsp;kontroli ruchu.</p>
+                  <p>Badanie ma pomóc odpowiedzieć, jakie zadania sprawiają trudność, jakie bodźce są dobrze tolerowane i&nbsp;czy można zaplanować ćwiczenia dopasowane do danej osoby. Nie polega na stawianiu rozpoznań takich jak choroba Parkinsona, stwardnienie rozsiane, migrena czy zaburzenia psychiczne na podstawie samych testów ruchowych. Takie diagnozy należą do właściwych specjalistów.</p>
                 </div>
 
-                <div class="methods-text-content">
-                    <ul>
-                        <li>ćwiczenia stymulujące określone obszary mózgu</li>
-                        <li>manipulacje i&nbsp;terapię manualną</li>
-                        <li>terapie sensoryczne i&nbsp;trening równowagi</li>
-                    </ul>
+                <div class="methods-content">
+                  <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+                    <section aria-labelledby="neuroseminars-zasady">
+                      <h2 class="small-header ff-content-title" id="neuroseminars-zasady">Na czym polega ta metoda?</h2>
+                      <p>Układ nerwowy stale łączy informacje ze wzroku, narządu przedsionkowego, receptorów czucia i&nbsp;narządu ruchu. Dzięki temu możemy utrzymywać równowagę, kierować wzrok na cel i&nbsp;wykonywać złożone ruchy. W&nbsp;rehabilitacji warto ocenić konkretne funkcje, zamiast ograniczać się do lokalizacji bólu.</p>
+                      <p>Nie każdy test neurologii funkcjonalnej używany podczas szkoleń NeuroSeminars ma jednak taką samą trafność diagnostyczną. Wybieram proste, bezpieczne zadania, które można powtórzyć i&nbsp;odnieść do codziennego celu pacjenta. Jeżeli potrzebne są badania vestibularne, okulistyczne czy neurologiczne, kieruję do odpowiedniego specjalisty, zamiast próbować zastąpić je domowymi testami.</p>
+                    </section>
 
-                    <h2 class="small-header">👉 Zastosowanie neurologii funkcjonalnej:</h2>
+                    <section aria-labelledby="neuroseminars-problemy">
+                      <h2 class="small-header ff-content-title" id="neuroseminars-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+                      <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+                      <ul>
+                        <li><a href="/dolegliwosci/rehabilitacja-glowy-i-karku-wroclaw/">Trudności z&nbsp;równowagą podczas ruchu</a> – po wykluczeniu przyczyn wymagających pilnej oceny medycznej.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-glowy-i-karku-wroclaw/">Ból karku i&nbsp;ograniczenie ruchu szyi</a> – gdy obok ruchomości warto ocenić kontrolę ruchu głowy i&nbsp;tułowia.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-reki-wroclaw/">Trudności w&nbsp;koordynacji po urazie</a> – gdy podstawowym celem jest odzyskanie precyzji i&nbsp;pewności codziennych ruchów.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Powrót do aktywności po przeciążeniu</a> – gdy potrzebne jest bezpieczne stopniowanie zadań i&nbsp;obciążeń.</li>
+                      </ul>
+                    </section>
 
-                    <div class="table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th scope="col">Problem</th>
-                                    <th scope="col">Diagnoza / Przyczyna</th>
-                                    <th scope="col">Cel terapii</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <th scope="row">Zawroty głowy, zaburzenia równowagi</th>
-                                    <td>Łagodny napadowy zawrót głowy (BPPV), zawroty szyjnopochodne, zaburzenia
-                                        przedsionkowe.</td>
-                                    <td>Problemy pochodzące z&nbsp;układu przedsionkowego lub ocznych.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Zaburzenia bólowe</th>
-                                    <td>Leczenie przewlekłego bólu, w&nbsp;tym migreny, bólu neuropatycznego, bólu
-                                        spowodowanego zaburzeniami napięcia mięśniowego.</td>
-                                    <td>Poprawa mechanizmów modulacji bólu w&nbsp;układzie nerwowym, w&nbsp;kontekście
-                                        nadwrażliwości na bodźce (np. allodynia).</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Choroby neurologiczne</th>
-                                    <td colspan="2">Choroba Parkinsona, stwardnienie rozsiane (SM), udar mózgu.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Problemy rozwojowe u&nbsp;dzieci</th>
-                                    <td>ADHD, autyzm, dysleksja, opóźnienia w&nbsp;rozwoju motorycznym.</td>
-                                    <td>Ćwiczenia wspierające integrację sensoryczną i&nbsp;koordynację.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Rehabilitacja pourazowa</th>
-                                    <td>Wstrząśnienie mózgu, urazy rdzenia kręgowego, inne urazy neurologiczne.</td>
-                                    <td>Terapie dostosowane do przywracania równowagi i&nbsp;zmniejszania dysfunkcji
-                                        ruchowych.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Stany lękowe i&nbsp;depresja</th>
-                                    <td colspan="2">Regulacja autonomicznego układu nerwowego w&nbsp;celu zmniejszenia
-                                        nadmiernej aktywacji układu współczulnego, co sprzyja redukcji objawów lęku
-                                        i&nbsp;poprawia jakość snu.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Brak poprawy podczas fizjoterapii</th>
-                                    <td colspan="2">Zaburzenia integracji informacji sensorycznych i&nbsp;kontroli
-                                        motorycznej.</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" colspan="3">Zaburzenia pracy stawów skroniowo-żuchwowych (TMJ)</th>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <section aria-labelledby="neuroseminars-wizyta">
+                      <h2 class="small-header ff-content-title" id="neuroseminars-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+                      <ol class="ff-process-steps">
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Wywiad i&nbsp;rozpoznanie ryzyka</h3>
+                            <span class="ff-process-steps__description">Pytam o&nbsp;początek objawów, leki, zaburzenia słuchu lub widzenia, zawroty, upadki, bóle głowy i&nbsp;dotychczasową diagnostykę.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Dobór zadań</h3>
+                            <span class="ff-process-steps__description">Zależnie od celu sprawdzam równowagę, koordynację, kontrolę postawy i&nbsp;wybrane ruchy głowy lub oczu. Dobieram tylko testy bezpieczne dla danej osoby.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Ćwiczenia i&nbsp;edukacja</h3>
+                            <span class="ff-process-steps__description">Mogą to być zadania równoważne, ruchy z&nbsp;kontrolą wzrokową, ćwiczenia koordynacji lub stopniowy trening ruchowy. Nie stosuję jednego protokołu dla wszystkich.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Ocena odpowiedzi</h3>
+                            <span class="ff-process-steps__description">Sprawdzamy tolerancję ćwiczeń, nasilenie objawów i&nbsp;funkcję. W&nbsp;razie potrzeby modyfikujemy obciążenie lub kierujemy na dalszą diagnostykę.</span>
+                          </div>
+                        </li>
+                      </ol>
+                      <div class="method-visit-panel">
+                        <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                        <div class="ff-contact-cta__actions">
+                          <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                          <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="faq method-accordion-faq" aria-labelledby="neuroseminars-informacje">
+                      <h2 class="small-header ff-content-title" id="neuroseminars-informacje">
+                        Przygotowanie, przebieg i&nbsp;bezpieczeństwo wizyty
+                      </h2>
+                      <div class="faq_container" id="faq-neuroseminars-informacje">
+                        <div class="faq_container-item" id="neuroseminars-przygotowanie">
+                          <h3>Jak przygotować się do wizyty?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-neuroseminars-informacje-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-informacje-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Przygotuj opis objawów: kiedy pojawiają się zawroty, uczucie niestabilności lub trudności w&nbsp;ruchu i&nbsp;jak długo trwają. Zabierz wyniki konsultacji neurologicznej, laryngologicznej, okulistycznej albo badań vestibularnych, jeżeli je masz.</p>
+                            <p>Podczas ćwiczeń powinieneś móc zgłosić dyskomfort lub przerwać zadanie. W&nbsp;przypadku zawrotów głowy nie zaczyna się od przypadkowej „stymulacji mózgu”; najpierw trzeba ustalić prawdopodobne źródło problemu i&nbsp;sprawdzić, czy potrzebne jest leczenie inne niż fizjoterapia.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="neuroseminars-praktyka">
+                          <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-neuroseminars-informacje-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-informacje-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Jeśli zgłaszasz trudności z&nbsp;utrzymaniem równowagi, istotne jest zrozumienie, kiedy się pojawiają: przy wstawaniu, szybkim skręcie głowy, w&nbsp;ciemności czy na nierównym podłożu. Każda z&nbsp;tych sytuacji może mieć inne podłoże i&nbsp;wymagać innego rodzaju badania. Samo wykonanie testu równowagi nie wystarcza do rozpoznania przyczyny.</p>
+                            <p>Po ocenie dobieram zadania związane z&nbsp;codziennymi celami pacjenta, np. obracaniem się, wchodzeniem po schodach lub bezpiecznym chodzeniem po bardziej wymagającej nawierzchni. Ćwiczenia powinny być na tyle trudne, by rozwijać sprawność, ale nie mogą stwarzać nieakceptowalnego ryzyka upadku.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="neuroseminars-efekty">
+                          <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-neuroseminars-informacje-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-informacje-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Celem może być pewniejszy chód, lepsza stabilność w&nbsp;określonej pozycji lub łatwiejsze wykonywanie ruchów wymagających koordynacji. Zmiany wyników testów w&nbsp;trakcie sesji nie świadczą automatycznie o&nbsp;przebudowie określonej struktury mózgu. Sprawdzamy przede wszystkim funkcję i&nbsp;tolerancję zadań w&nbsp;codziennym życiu.</p>
+                            <p>Liczba spotkań zależy od przyczyny objawów. Inaczej wygląda postępowanie w&nbsp;przypadku prostego deficytu kontroli ruchu, a&nbsp;inaczej przy rozpoznanej chorobie neurologicznej lub przedsionkowej. Jeżeli objawy się nasilają lub nie pasują do obrazu funkcjonalnego, plan rehabilitacji należy zmienić i&nbsp;ewentualnie poszerzyć diagnostykę.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="neuroseminars-bezpieczenstwo">
+                          <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-neuroseminars-informacje-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-informacje-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nagły, silny zawrót głowy z&nbsp;niedowładem, zaburzeniami mowy, podwójnym widzeniem, nowym silnym bólem głowy albo trudnością w&nbsp;chodzeniu wymaga pilnej pomocy medycznej. Sam zawrót głowy nie oznacza automatycznie „problemu od kręgosłupa”.</p>
+                            <p>U&nbsp;osób z&nbsp;padaczką, niestabilną chorobą neurologiczną, ostrymi zaburzeniami wzroku lub świeżym urazem głowy dobór ćwiczeń i&nbsp;bodźców wymaga szczególnej ostrożności i&nbsp;współpracy z&nbsp;lekarzem. Ćwiczenia nie powinny prowokować niebezpiecznych upadków ani gwałtownych objawów.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section aria-labelledby="neuroseminars-szkolenia">
+                      <h2 class="small-header ff-content-title" id="neuroseminars-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+                      <p>W&nbsp;2023 roku uczestniczyłem w&nbsp;czterech modułach NeuroSeminars: I (5–8 maja, 4 dni), II (27–30 lipca, 4 dni), III (13–15 października, 3 dni) i IV (1–4 grudnia, 4 dni). Łącznie program obejmował 15 dni szkoleniowych.</p>
+                      <div class="method-certificate-wrap">
+                        <div class="method-certificate-list">
+                          <a class="method-certificate" href="/img/Kursy_w_WebP/NeuroSeminars_page-0001.webp" data-certificate-title="NeuroSeminars – certyfikat" aria-label="Powiększ certyfikat szkolenia: NeuroSeminars – certyfikat">
+                            <img src="/img/Kursy_w_WebP_miniatury/NeuroSeminars_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: NeuroSeminars – certyfikat" />
+                            <span>Otwórz certyfikat: NeuroSeminars – certyfikat</span>
+                          </a>
+                        </div>
+                      </div>
+                      <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+                    </section>
+
+                    <section class="faq method-accordion-faq" aria-labelledby="neuroseminars-faq">
+                      <h2 class="small-header ff-section-title" id="neuroseminars-faq">Najczęstsze pytania pacjentów</h2>
+                      <div class="faq_container" id="faq-neuroseminars-pacjenci">
+                        <div class="faq_container-item">
+                          <h3>Czy neurologia funkcjonalna to konsultacja neurologiczna?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy neurologia funkcjonalna to konsultacja neurologiczna?" aria-expanded="false" aria-controls="faq-neuroseminars-pacjenci-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-pacjenci-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie. To określenie podejścia do oceny funkcji i&nbsp;ruchu w&nbsp;ramach fizjoterapii. Diagnozowaniem chorób neurologicznych i&nbsp;ustalaniem leczenia farmakologicznego zajmuje się lekarz.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy pomoże przy zawrotach głowy?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy pomoże przy zawrotach głowy?" aria-expanded="false" aria-controls="faq-neuroseminars-pacjenci-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-pacjenci-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>To zależy od przyczyny. Najpierw trzeba określić charakter zawrotów i&nbsp;ocenić potrzebę diagnostyki. Nie każde zawroty da się leczyć ćwiczeniami.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy podczas wizyty wykonuje się ćwiczenia oczu?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy podczas wizyty wykonuje się ćwiczenia oczu?" aria-expanded="false" aria-controls="faq-neuroseminars-pacjenci-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-pacjenci-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Mogą zostać wykorzystane wybrane zadania wzrokowo-ruchowe, jeżeli wynik badania uzasadnia ich zastosowanie i&nbsp;są bezpieczne. Nie są obowiązkową częścią każdej wizyty.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy NeuroSeminars leczy migrenę lub stwardnienie rozsiane?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy NeuroSeminars leczy migrenę lub stwardnienie rozsiane?" aria-expanded="false" aria-controls="faq-neuroseminars-pacjenci-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-pacjenci-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie ma podstaw do takiej obietnicy. Fizjoterapia może wspierać funkcjonowanie w&nbsp;wybranych problemach, ale nie zastępuje leczenia danej choroby.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Jak przygotować się do pierwszej wizyty?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do pierwszej wizyty?" aria-expanded="false" aria-controls="faq-neuroseminars-pacjenci-5">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-neuroseminars-pacjenci-5" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Zabierz ważne wyniki badań i&nbsp;opisz, kiedy pojawiają się objawy. Wygodny strój ułatwi ocenę równowagi, chodu i&nbsp;koordynacji.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                  </article>
                 </div>
+
+                <CertificateDialog />
+
+
 
                 <div class="cta-block">
                     <div class="cta-block_container">
-                        <h2 class="cta-block_title">Chcesz trwale poprawić funkcjonowanie swojego mózgu i&nbsp;ciała?
-                        </h2>
-                        <p class="cta-block_text">
-                            Wykorzystajmy neurologię funkcjonalną, aby odnaleźć zaburzenia w&nbsp;komunikacji między
-                            Twoim
-                            mózgiem a&nbsp;mięśniami. Przywróćmy pełną równowagę Twojego układu nerwowego.
-                        </p>
+                        <h2 class="cta-block_title">Chcesz omówić swój problem podczas wizyty?</h2>
+                        <p class="cta-block_text">Najpierw sprawdzimy objawy i&nbsp;funkcję, a&nbsp;następnie dobierzemy postępowanie do Twoich potrzeb.</p>
                         <div class="cta-block_actions">
-                            <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                            <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                         </div>
                     </div>
                 </div>
 
                                     <div class="other-methods">
-              <h2 class="other-methods_title">Gdy zrozumiemy, jak Twój mózg przetwarza ból, musimy nauczyć ciało prawidłowych wzorców na nowo. Sprawdź techniki, które to umożliwiają:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W&nbsp;zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                 <a href="/metody/pdtr-wroclaw/" class="methods-item" id="P-DTR">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/pdtr-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/pdtr-blue.svg" alt="" aria-hidden="true">
                         <h3 class="pdtr-header">P-DTR</h3>
                     </div>
-                    <p class="methods-item-description">Odblokuj układ nerwowy</p>
+                    <p class="methods-item-description">Badanie funkcjonalne</p>
                 </a>
-    
+
                 <a href="/metody/dns-wroclaw/" class="methods-item" id="D-N-S">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/dns-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/dns-blue.svg" alt="" aria-hidden="true">
                         <h3 class="dns-header">DNS</h3>
                     </div>
                     <p class="methods-item-description">Odzyskaj kontrolę ruchu</p>
@@ -236,7 +251,7 @@ title="Neurologia Funkcjonalna Wrocław – NeuroSeminars | Fizjo Focus"
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
             </div>

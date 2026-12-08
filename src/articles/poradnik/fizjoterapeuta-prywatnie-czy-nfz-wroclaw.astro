@@ -1,0 +1,121 @@
+---
+import { homeVisitPrice, officeVisitPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/MethodLayout.astro';
+import { getPoradnikPost } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+const post = getPoradnikPost(Astro.url.pathname)!;
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout title={post.title} description={post.description}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow">Poradnik Fizjo&nbsp;Focus · {post.category}</p>
+      <h1 class="ff-page-title">{post.heading}</h1>
+      <p class="ff-guide__lead">Na fizjoterapię można zgłosić się prywatnie albo skorzystać ze świadczeń finansowanych przez NFZ, jeżeli ma się odpowiednie uprawnienia i&nbsp;skierowanie. Różnice dotyczą przede wszystkim organizacji, dostępności i&nbsp;kosztów dla pacjenta. Sam sposób finansowania nie przesądza o&nbsp;jakości rehabilitacji.</p>
+      <div class="ff-guide__byline">
+        <a href="/o-mnie/" aria-label="Poznaj autora artykułu"><img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="54" height="72" loading="lazy" decoding="async" /></a>
+        <div>
+          <strong><a href="/o-mnie/">mgr Paweł Kozyra</a></strong>
+          <span>Fizjoterapeuta · PWZFz 66039</span>
+          <span>Opublikowano: <time datetime={post.published}>{formatDate(post.published)} r.</time> · ok. {post.minutes} min czytania</span>
+        </div>
+      </div>
+    </header>
+    <aside class="ff-guide__summary" aria-labelledby="skrot-title">
+      <h2 id="skrot-title" class="ff-content-title">W skrócie</h2>
+      <p><strong>NFZ:</strong> odpowiednie skierowanie, placówka z&nbsp;umową i&nbsp;dostępny termin. Skierowanie na fizjoterapię ambulatoryjną należy zarejestrować w&nbsp;ciągu 30 dni od wystawienia.</p>
+      <p><strong>Prywatnie:</strong> można umówić konsultację bez skierowania; w&nbsp;Fizjo&nbsp;Focus gabinet kosztuje {officeVisitPrice}&nbsp;zł za 60 minut, wizyta domowa {homeVisitPrice}&nbsp;zł.</p>
+    </aside>
+    <nav class="ff-guide__toc" aria-label="Spis treści">
+      <strong>W&nbsp;tym artykule:</strong>
+      <a href="#nfz">Jak rozpocząć fizjoterapię na NFZ?</a>
+      <a href="#terminy">Gdzie sprawdzić terminy rehabilitacji we Wrocławiu?</a>
+      <a href="#prywatnie">Jak wygląda prywatna konsultacja?</a>
+      <a href="#porownanie">Jak porównać oba rozwiązania?</a>
+      <a href="#decyzja">Czy można łączyć fizjoterapię prywatną i&nbsp;NFZ?</a>
+      <a href="#faq">Najczęstsze pytania</a>
+    </nav>
+    <section id="nfz" aria-labelledby="nfz-title">
+      <h2 id="nfz-title" class="ff-content-title">Jak rozpocząć fizjoterapię na NFZ?</h2>
+      <p>Jeżeli potrzebujesz rehabilitacji finansowanej ze środków publicznych, porozmawiaj z&nbsp;lekarzem udzielającym świadczeń w&nbsp;ramach NFZ. Rodzaj skierowania zależy od potrzeb zdrowotnych. Fizjoterapia ambulatoryjna, domowa i&nbsp;rehabilitacja w&nbsp;ośrodku dziennym mają odrębne zasady.</p>
+      <p>Po uzyskaniu skierowania sprawdź placówki posiadające umowę na właściwy rodzaj świadczenia. Rejestracja skierowania na fizjoterapię ambulatoryjną w&nbsp;ciągu 30 dni nie oznacza, że w&nbsp;tym czasie musi rozpocząć się terapia. Ustal termin z&nbsp;placówką.</p>
+    </section>
+    <section id="terminy" aria-labelledby="terminy-title">
+      <h2 id="terminy-title" class="ff-content-title">Gdzie sprawdzić terminy rehabilitacji we Wrocławiu?</h2>
+      <p>Skorzystaj z&nbsp;<a href="https://terminyleczenia.nfz.gov.pl/" target="_blank" rel="noopener noreferrer">Informatora o&nbsp;Terminach Leczenia NFZ</a>. Wybierz właściwe świadczenie, województwo dolnośląskie i&nbsp;miejscowość Wrocław. Warto porównać kilka placówek, również poza swoim osiedlem.</p>
+      <p>Termin wyświetlony w&nbsp;informatorze może się zmienić. Zadzwoń do wybranej placówki i&nbsp;potwierdź dostępność, dokumenty, organizację pierwszej konsultacji oraz to, czy zakres świadczeń odpowiada Twojej sytuacji. Nie podaję jednej średniej kolejki, ponieważ różni się ona między placówkami i&nbsp;rodzajami świadczeń.</p>
+    </section>
+    <section id="prywatnie" aria-labelledby="prywatnie-title">
+      <h2 id="prywatnie-title" class="ff-content-title">Jak wygląda prywatna konsultacja?</h2>
+      <p>Zapis odbywa się bez konieczności uzyskiwania skierowania. Pierwsze spotkanie obejmuje rozmowę, badanie i&nbsp;ustalenie postępowania. Płacisz za konkretną wizytę, a&nbsp;kolejne terminy ustalacie zależnie od potrzeb i&nbsp;reakcji na terapię.</p>
+      <p>Prywatna fizjoterapia nie oznacza, że badania lekarskie są zbędne. Jeżeli obraz objawów wymaga diagnostyki, fizjoterapeuta powinien uwzględnić to w&nbsp;planie dalszego postępowania.</p>
+    </section>
+    <section id="porownanie" aria-labelledby="porownanie-title">
+      <h2 id="porownanie-title" class="ff-content-title">Jak porównać oba rozwiązania?</h2>
+      <ul>
+        <li>Koszt: świadczenia objęte NFZ nie wymagają bezpośredniej zapłaty przez uprawnionego pacjenta; prywatne wizyty są płatne.</li>
+        <li>Termin: w&nbsp;obu przypadkach zależy od dostępności; w&nbsp;NFZ można korzystać z&nbsp;oficjalnego informatora.</li>
+        <li>Organizacja: zapytaj, kto prowadzi konsultację, jak ustalane są cele i&nbsp;jak wygląda kontrola efektów.</li>
+        <li>Dojazd: sprawdź dostępność placówki lub warunki kwalifikacji do rehabilitacji domowej.</li>
+      </ul>
+      <p>Warto też ustalić, czy otrzymasz plan samodzielnej pracy. Nie wybieraj wyłącznie na podstawie liczby zabiegów: ważne jest, czy odpowiadają one Twoim potrzebom.</p>
+    </section>
+    <section id="decyzja" aria-labelledby="decyzja-title">
+      <h2 id="decyzja-title" class="ff-content-title">Czy można łączyć fizjoterapię prywatną i&nbsp;NFZ?</h2>
+      <p>Można korzystać z&nbsp;prywatnej konsultacji podczas oczekiwania na świadczenie publiczne. Powiedz obu osobom prowadzącym terapię o&nbsp;aktualnych zaleceniach, aby uniknąć dublowania lub sprzecznych ćwiczeń. Rozważ też całkowity koszt, dojazdy i&nbsp;czas, który możesz poświęcić na samodzielną pracę.</p>
+      <p>Jeśli objawy są nagłe lub niepokojące, nie wybieraj między kolejką a&nbsp;wizytą prywatną wyłącznie według ceny. Najpierw skorzystaj z&nbsp;odpowiedniej pomocy medycznej.</p>
+    </section>
+    <section class="faq ff-guide__faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="ff-section-title">Najczęstsze pytania</h2>
+      <div class="faq_container" id="faq-title-container">
+        <div class="faq_container-item">
+          <h3>Czy potrzebuję skierowania do Fizjo&nbsp;Focus?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy potrzebuję skierowania do Fizjo Focus?" aria-expanded="false" aria-controls="faq-title-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie, konsultacje w&nbsp;Fizjo&nbsp;Focus są prywatne.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy pierwsza wizyta jest droższa od kolejnej?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy pierwsza wizyta jest droższa od kolejnej?" aria-expanded="false" aria-controls="faq-title-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Wizyta gabinetowa kosztuje {officeVisitPrice}&nbsp;zł za 60 minut niezależnie od tego, czy jest pierwsza, czy kolejna.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy rehabilitacja prywatna jest zawsze skuteczniejsza?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy rehabilitacja prywatna jest zawsze skuteczniejsza?" aria-expanded="false" aria-controls="faq-title-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Znaczenie ma odpowiednie rozpoznanie problemu, dobór terapii, współpraca z&nbsp;pacjentem i&nbsp;kontrola efektów, niezależnie od płatnika.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ff-guide__references" aria-labelledby="zrodla-title">
+      <h2 id="zrodla-title" class="ff-content-title">Źródła i&nbsp;sposób ich interpretacji</h2>
+      <ol>
+        <li><a href="https://pacjent.gov.pl/jak-skorzystac-z-rehabilitacji-w-warunkach-ambulatoryjnych" target="_blank" rel="noopener noreferrer">Pacjent.gov.pl – rehabilitacja ambulatoryjna</a> – zasady skierowania i&nbsp;realizacji świadczeń w&nbsp;ramach NFZ.</li>
+        <li><a href="https://pacjent.gov.pl/artykul/rehabilitacja-lecznicza" target="_blank" rel="noopener noreferrer">Pacjent.gov.pl – wszystko o&nbsp;rehabilitacji</a> – rodzaje rehabilitacji finansowanej ze środków publicznych.</li>
+        <li><a href="https://terminyleczenia.nfz.gov.pl/" target="_blank" rel="noopener noreferrer">NFZ – Informator o&nbsp;Terminach Leczenia</a> – wyszukiwarka placówek i&nbsp;terminów, nie gwarancja dostępności.</li>
+      </ol>
+      <p class="ff-guide__disclaimer">Artykuł ma charakter edukacyjny, nie służy do samodzielnej diagnozy i&nbsp;nie zastępuje indywidualnej konsultacji medycznej. Informacje organizacyjne mogą ulec zmianie.</p>
+    </section>
+    <aside class="ff-guide__author" aria-label="Informacje o autorze">
+      <img src="/img/Zdjęcie_profilowe_small.webp" width="84" height="112" alt="mgr Paweł Kozyra – fizjoterapeuta" loading="lazy" decoding="async" />
+      <div><strong>mgr Paweł Kozyra</strong><p>Fizjoterapeuta, PWZFz 66039. Absolwent AWF we Wrocławiu. Zawodowo pracuję od 2018 roku, prowadząc fizjoterapię w&nbsp;gabinecie i&nbsp;podczas wizyt domowych.</p><a href="/o-mnie/">Więcej o&nbsp;moim wykształceniu i&nbsp;doświadczeniu</a></div>
+    </aside>
+    <nav class="ff-guide__bottom-links" aria-label="Powiązane strony">
+      <a href="/terapie/fizjoterapia-wroclaw/">Fizjoterapia we Wrocławiu</a>
+      {getPoradnikPost('/poradnik/jak-przygotowac-sie-do-fizjoterapeuty/') && <a href="/poradnik/jak-przygotowac-sie-do-fizjoterapeuty/">Jak przygotować się do konsultacji?</a>}
+      <a href="/cennik/">Cennik wizyt</a>
+      <a href="/umow-wizyte/">Umów wizytę w&nbsp;gabinecie</a>
+      <a href="/poradnik/">Wróć do poradnika</a>
+    </nav>
+  </article>
+</Layout>

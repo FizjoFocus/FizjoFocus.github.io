@@ -1,0 +1,39 @@
+---
+// Adres mapy pozostaje wyłącznie w atrybucie data-* do czasu kliknięcia.
+// Dzięki temu przeglądarka nie wysyła żądania do Google Maps przy samym wejściu na stronę.
+const mapEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2505.2457809718!2d17.0862946!3d51.1039253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470fe938b7021b3d%3A0xe8415d05c8d16e53!2sFizjo%20Focus%20Fizjoterapia%20-%20Pawe%C5%82%20Kozyra!5e0!3m2!1spl!2spl!4v1783079271584!5m2!1spl!2spl';
+const mapPlaceUrl = 'https://www.google.com/maps/search/?api=1&query=Fizjo%20Focus%20Fizjoterapia%20-%20Pawe%C5%82%20Kozyra%2C%20Zygmunta%20Wr%C3%B3blewskiego%2025%2C%2051-627%20Wroc%C5%82aw%2C%20Polska&query_place_id=ChIJPRsCtzjpD0cRU27RyAVdQeg';
+---
+<div class="contact-box_map ff-map-on-demand" data-map-src={mapEmbedUrl}>
+    <div class="ff-embed-choice ff-embed-choice--map" data-map-gate>
+        <h3>Znajdź gabinet na mapie</h3>
+        <p>Dom Studencki T-22, ul. Zygmunta Wróblewskiego 25, Wrocław.</p>
+        <p>Mapa Google zostanie pobrana dopiero po kliknięciu. Wtedy przeglądarka połączy się z&nbsp;usługą Google, która może przetwarzać dane techniczne i&nbsp;stosować własne pliki cookie.</p>
+        <button type="button" class="ff-button ff-button--primary" data-map-load>Wyświetl mapę Google</button>
+        <p class="ff-embed-choice__alternative">
+            Możesz też <a href={mapPlaceUrl} target="_blank" rel="noopener noreferrer">otworzyć lokalizację w&nbsp;Google Maps</a>&nbsp;lub <a href="/polityka-prywatnosci/">przeczytać politykę prywatności</a>.
+        </p>
+    </div>
+    <div class="ff-map-on-demand__mount" data-map-mount></div>
+</div>
+
+<script>
+    document.querySelectorAll<HTMLElement>('.ff-map-on-demand').forEach((container) => {
+        const button = container.querySelector<HTMLButtonElement>('[data-map-load]');
+        const gate = container.querySelector<HTMLElement>('[data-map-gate]');
+        const mount = container.querySelector<HTMLElement>('[data-map-mount]');
+        if (!button || !gate || !mount || !container.dataset.mapSrc) return;
+
+        button.addEventListener('click', () => {
+            const frame = document.createElement('iframe');
+            frame.title = 'Lokalizacja gabinetu Fizjo Focus we Wrocławiu na mapie Google';
+            frame.setAttribute('loading', 'eager');
+            frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+            frame.setAttribute('allowfullscreen', '');
+            frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
+            frame.src = container.dataset.mapSrc!;
+            gate.hidden = true;
+            mount.appendChild(frame);
+        }, { once: true });
+    });
+</script>

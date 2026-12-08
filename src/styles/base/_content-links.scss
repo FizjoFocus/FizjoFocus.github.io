@@ -1,0 +1,45 @@
+@use '../base/variables' as *;
+
+/* Poprawka 96 — wspólny wygląd odnośników w treści, wzór: strona „Głowa i kark”.
+   Wyspecyfikowane warianty wygrywają z dawnymi stylami akapitów/FAQ/list,
+   ale nie obejmują przycisków, nawigacji, kafelków ani spisu treści. */
+  body main :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .faq_container-item-text .scroll-container :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .aliments-page-detail .container :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .aliments-page-detail .container .aliments-text-content .link-list :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .therapies-page-detail .container :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .therapies-page-detail .container .therapies-text-content .link-list :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .methods-page-detail .container .method-expanded :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .ff-simple-page :is(p, li) a:not(.ff-button):where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .ff-simple-page.ff-guide :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .ff-simple-page.ff-local :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .ff-article-review :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .ff-home-route :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)),
+  body main .reviews .ff-review-source a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)) {
+  color: #126b9d;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(22, 145, 215, 0.35);
+  transition: color 0.3s ease, border-bottom-color 0.3s ease;
+
+  &:hover {
+    color: #1178b5;
+    border-bottom-color: #1178b5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1691d7;
+    outline-offset: 3px;
+  }
+}
+
+/* Na podstronach stare style FAQ dodawały padding i display:inline-block
+   do każdego linku. Dla linków wewnątrz akapitu/listy należy je wyzerować. */
+body main .faq_container-item-text .scroll-container :is(p, li) a:where(:not(.ff-button, .a-methods, .method-certificate, .ff-related__card, .ff-about-page__certificate, .ff-breadcrumbs a, .ff-guide__toc a)) {
+  display: inline;
+  padding: 0;
+  text-align: inherit;
+  transform: none;
+
+  &:hover { transform: none; }
+}

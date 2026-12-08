@@ -1,0 +1,13 @@
+---
+import { businessPhone, businessPhoneDisplay } from '../lib/siteIdentity';
+import Layout from '../layouts/MethodLayout.astro';
+---
+<Layout title="Nie znaleziono strony (404) | Fizjo Focus"
+ description="Nie znaleziono strony. Wróć do Fizjo Focus i wybierz dolegliwości, metody terapii lub skontaktuj się z fizjoterapeutą.">
+  <section class="ff-simple-page">
+    <h1 class="ff-page-title">Nie znaleziono strony</h1>
+    <p>Ten adres może być nieaktualny lub zawierać literówkę. Skorzystaj z poniższych linków:</p>
+    <p><a href="/">Strona główna</a> · <a href="/#dolegliwosci">Dolegliwości</a> · <a href="/#metody">Metody</a> · <a href="/umow-wizyte/">Umów wizytę</a></p>
+    <p>Możesz też zadzwonić: <a href={`tel:${businessPhone}`}>{businessPhoneDisplay}</a>.</p>
+  </section>
+</Layout>

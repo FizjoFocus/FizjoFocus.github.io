@@ -1,176 +1,251 @@
 ---
-    import Layout from '../../layouts/methodslauout.astro';
+import CertificateDialog from '../../components/CertificateDialog.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/dns-wroclaw/';
+const description = `DNS we Wrocławiu: ćwiczenia kontroli tułowia i oddechu według Pavla Kolářa, przebieg wizyty i ograniczenia badań. Wizyta ${officeVisitPrice} zł/60 min.`;
+const schema = makeMethodServiceSchema(path, { title: "Metoda DNS Wrocław – dynamiczna stabilizacja nerwowo-mięśniowa", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-title="Metoda DNS Wrocław – Rehabilitacja i Stabilizacja | Fizjo Focus"
-  description="Zredukuj ból kręgosłupa dzięki metodzie DNS we Wrocławiu. Poznaj Dynamiczną Stabilizację Nerwowo-Mięśniową u Pawła Kozyry. Umów wizytę!"
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "Neurology"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/dns-wroclaw/#therapy",
-      "name": "Metoda DNS (Dynamic Neuromuscular Stabilization – Dynamiczna Stabilizacja Nerwowo-Mięśniowa)",
-      "description": "Innowacyjna metoda rehabilitacji i stabilizacji kręgosłupa we Wrocławiu. Terapia oparta na naturalnych wzorcach ruchowych niemowląt, korygująca wady postawy oraz zaburzenia kontroli nerwowo-mięśniowej.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/dns-wroclaw/"
-      },
-      "aspect": [
-        "wzorce rozwojowe niemowląt",
-        "dynamiczna stabilizacja nerwowo-mięśniowa",
-        "korekcja nieprawidłowych wzorców ruchowych",
-        "stabilizacja kręgosłupa",
-        "kontrola nerwowo-mięśniowa"
-      ],
-      "indication": [
-        "Bóle kręgosłupa",
-        "Bóle stawów",
-        "Wady postawy",
-        "Zaburzenia stabilizacji ciała",
-        "Urazy",
-        "Przeciążenia",
-        "Skutki siedzącego trybu życia",
-        "Zaburzenia kontroli nerwowo-mięśniowej",
-        "Ograniczenia mobilności"
-      ]
-    }
-  ]
-}'
->
-
+<Layout title="DNS Wrocław – stabilizacja nerwowo-mięśniowa | Fizjo Focus" description={description} schema={schema}>
 <section class="methods-page-detail">
             <div class="container">
 
                 <header class="methods-page-header">
                     <img src="/icons/methods-icons/dns-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-                    <h1>Metoda DNS</h1>
-                    <p class="subheader-detail">Odzyskaj kontrolę ruchu</p>
+                    <h1 class="ff-page-title">Metoda DNS Wrocław – dynamiczna stabilizacja nerwowo-mięśniowa</h1>
+                    <p class="subheader-detail">Kontrola oddechu, tułowia i&nbsp;ruchu w praktyce</p>
                 </header>
 
-                <div class="methods-text-main">
-                    <p>DNS (Dynamic Neuromuscular Stabilization) – to innowacyjna metoda fizjoterapeutyczna, która
-                        skupia się na przywracaniu prawidłowej stabilizacji i&nbsp;kontroli nerwowo-mięśniowej ciała.
-                        Jej podstawą jest zrozumienie, jak nasze ciało rozwijało się w&nbsp;dzieciństwie i&nbsp;jak te
-                        wzorce ruchowe wpływają na funkcjonowanie dorosłego człowieka.
-                    </p>
+                <div class="methods-text-main method-article-lead">
+                  <p>DNS (Dynamic Neuromuscular Stabilization) to koncepcja badania i&nbsp;ćwiczeń oparta na kinezjologii rozwojowej, kojarzona z&nbsp;zespołem prof. Pavla Kolářa z&nbsp;Praskiej Szkoły Rehabilitacji. Zwraca uwagę na współpracę oddychania, stabilizacji tułowia, ustawienia stawów i&nbsp;kontroli ruchu. Nie polega na mechanicznym odtwarzaniu „idealnej postawy”.</p>
+                  <p>W&nbsp;Fizjo&nbsp;Focus wykorzystuję wybrane elementy DNS do dobierania ćwiczeń, gdy pacjent ma trudność z&nbsp;kontrolowaniem ruchu pod obciążeniem. Najważniejszy jest dla mnie cel funkcjonalny: łatwiejsze chodzenie, podnoszenie przedmiotów, praca lub powrót do sportu. Nie każdy pacjent z&nbsp;bólem pleców potrzebuje ćwiczeń DNS i&nbsp;nie ma jednego prawidłowego wzorca dla wszystkich osób.</p>
                 </div>
 
-                <div class="methods-text-content">
-                    <h2 class="small-header">🔹 Co wyróżnia metodę DNS w&nbsp;rehabilitacji?</h2>
-                    <p>Bazuje na naturalnych wzorcach ruchowych niemowląt – każdy ruch, który wykonuje dziecko,
-                        jest zaprogramowany tak, by rozwijać stabilność i&nbsp;mobilność.
-                    </p>
-                    <p>Koryguje nieprawidłowe wzorce ruchowe powstałe np. po urazach, przeciążeniach czy siedzącym
-                        trybie życia.
-                    </p>
-                    <p>Poprawia stabilność kręgosłupa, postawę i&nbsp;efektywność ruchu, co zmniejsza ryzyko kontuzji.
-                    </p>
+                <div class="methods-content">
+                  <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+                    <section aria-labelledby="dns-zasady">
+                      <h2 class="small-header ff-content-title" id="dns-zasady">Na czym polega ta metoda?</h2>
+                      <p>W&nbsp;DNS punktem odniesienia są etapy rozwoju motorycznego niemowląt, w&nbsp;których stopniowo kształtuje się kontrola tułowia i&nbsp;kończyn. Terapeuta obserwuje m.in. sposób oddychania, stabilność podczas przenoszenia ciężaru i&nbsp;możliwość wykonywania ruchu bez nadmiernego wysiłku.</p>
+                      <p>Ważne jest rozróżnienie między użytecznym modelem treningowym a&nbsp;tezą, że dana pozycja sama w&nbsp;sobie „naprawia” kręgosłup. Ćwiczenia dobiera się do wieku, możliwości i&nbsp;celu pacjenta; postęp może polegać zarówno na lepszej koordynacji, jak i&nbsp;na stopniowym zwiększaniu siły oraz wytrzymałości.</p>
+                    </section>
 
-                    <h2 class="small-header">👉 Zastosowanie metody DNS w&nbsp;fizjoterapii:</h2>
-                    <ul>
-                        <li>redukcja dolegliwości bólowych kręgosłupa i&nbsp;stawów</li>
-                        <li>poprawa postawy i&nbsp;stabilizacji ciała</li>
-                        <li>poprawa wydajności i&nbsp;zapobieganie kontuzjom u&nbsp;sportowców</li>
-                        <li>korekcja nieprawidłowych wzorców ruchowych po urazach</li>
-                        <li>poprawa mobilności i&nbsp;kontroli nerwowo-mięśniowej</li>
-                    </ul>
+                    <section aria-labelledby="dns-problemy">
+                      <h2 class="small-header ff-content-title" id="dns-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+                      <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+                      <ul>
+                        <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Ból kręgosłupa</a> – gdy badanie wskazuje, że warto poprawić tolerancję ruchu i&nbsp;kontrolę tułowia.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">Dolegliwości barku</a> – gdy przy ruchu ręki potrzebna jest lepsza współpraca tułowia i&nbsp;obręczy barkowej.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-kolana-wroclaw/">Powrót po urazie kolana</a> – jako element przygotowania do zadań wymagających równowagi i&nbsp;kontroli obciążenia.</li>
+                        <li><a href="/metody/trening-rehabilitacyjny-wroclaw/">Trening po okresie mniejszej aktywności</a> – jako wprowadzenie do trudniejszych ćwiczeń siłowych lub funkcjonalnych.</li>
+                      </ul>
+                    </section>
 
-                    <h2 class="small-header">👉 Główne korzyści z&nbsp;terapii metodą DNS:</h2>
-                    <ul>
-                        <li>lepsza kontrola i&nbsp;świadomość własnego ciała</li>
-                        <li>zmniejszenie dolegliwości bólowych</li>
-                        <li>poprawa stabilności, mobilności i&nbsp;jakości codziennych ruchów</li>
-                    </ul>
+                    <section aria-labelledby="dns-wizyta">
+                      <h2 class="small-header ff-content-title" id="dns-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+                      <ol class="ff-process-steps">
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Wywiad i&nbsp;ocena</h3>
+                            <span class="ff-process-steps__description">Ustalamy, przy jakim ruchu pojawia się problem i&nbsp;co ma się poprawić. Oceniam zakres ruchu, tolerancję obciążenia i&nbsp;dotychczasową aktywność.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Obserwacja oddechu i&nbsp;kontroli tułowia</h3>
+                            <span class="ff-process-steps__description">Sprawdzam, jak pracuje klatka piersiowa i&nbsp;tułów w&nbsp;prostych pozycjach. Test nie służy diagnozowaniu chorób narządów wewnętrznych.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Nauka ćwiczeń</h3>
+                            <span class="ff-process-steps__description">Dobieram pozycję i&nbsp; zadanie o&nbsp; odpowiednim stopniu trudności. Ważniejsza od perfekcyjnego wyglądu jest kontrola, komfort i&nbsp; możliwość powtórzenia ruchu.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Przeniesienie do funkcji</h3>
+                            <span class="ff-process-steps__description">Ćwiczenia stopniowo łączymy ze staniem, chodem, przysiadem lub konkretnym zadaniem potrzebnym w&nbsp; pracy czy sporcie.</span>
+                          </div>                        </li>
+                      </ol>
+                      <div class="method-visit-panel">
+                        <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                        <div class="ff-contact-cta__actions">
+                          <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                          <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="faq method-accordion-faq" aria-labelledby="dns-informacje">
+                      <h2 class="small-header ff-content-title" id="dns-informacje">
+                        Przygotowanie, przebieg i&nbsp;bezpieczeństwo wizyty
+                      </h2>
+                      <div class="faq_container" id="faq-dns-informacje">
+                        <div class="faq_container-item" id="dns-przygotowanie">
+                          <h3>Jak przygotować się do wizyty?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-dns-informacje-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-informacje-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Wygodne ubranie wystarczy. Jeśli ćwiczysz w&nbsp;domu lub na siłowni, warto powiedzieć, które zadania są dla Ciebie łatwe, a&nbsp;które prowokują objawy. Zabierz zalecenia pooperacyjne, jeżeli jesteś po zabiegu.</p>
+                            <p>Nie trzeba umieć wykonywać żadnej pozycji „z&nbsp;internetu”. Pierwsza wizyta służy ocenie możliwości i&nbsp;nauce bezpiecznej wersji ćwiczeń. Tempo, liczbę powtórzeń i&nbsp;poziom trudności dobieramy tak, żeby można było regularnie pracować także między spotkaniami.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="dns-praktyka">
+                          <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-dns-informacje-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-informacje-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Przy bólach pleców ćwiczenia DNS mogą być etapem nauki swobodnego oddychania i&nbsp;kontroli tułowia, ale nie są celem samym w&nbsp;sobie. Po opanowaniu prostszej pozycji stopniowo przechodzimy do sytuacji, w&nbsp;których pacjent faktycznie potrzebuje sprawności: noszenia dziecka, schylania się, pracy fizycznej czy treningu.</p>
+                            <p>Nie wymagam utrzymywania przez cały dzień jednego „idealnego” ustawienia brzucha lub miednicy. Ruch powinien być zróżnicowany, a&nbsp;ciało umieć reagować na zmianę sytuacji. W&nbsp;wielu przypadkach równolegle potrzebny jest trening siłowy i&nbsp;zwiększanie wydolności, a&nbsp;nie sama kontrola oddechu.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="dns-efekty">
+                          <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-dns-informacje-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-informacje-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Na początku możesz odczuwać, że mniej znane zadania wymagają skupienia; z&nbsp;czasem chodzi o&nbsp;to, by kontrola ruchu stawała się mniej wysiłkowa. Nie obiecuję, że jedna pozycja DNS zlikwiduje ból albo skoryguje wszystkie wady postawy.</p>
+                            <p>Liczba wizyt zależy od stopnia trudności ćwiczeń, regularności praktyki oraz celu. Jedna osoba potrzebuje kilku spotkań do nauki programu, inna dłuższej rehabilitacji po urazie. Postępy oceniamy przez konkretne zadania, a&nbsp;nie wyłącznie wygląd pozycji w&nbsp;lustrze.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="dns-bezpieczenstwo">
+                          <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-dns-informacje-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-informacje-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Po świeżym urazie lub operacji trzeba przestrzegać ograniczeń obciążania i&nbsp;gojenia. Ból w&nbsp;klatce piersiowej, duszność nieadekwatna do wysiłku, nowe objawy neurologiczne czy nasilający się ból wymagają przerwania ćwiczeń i&nbsp;właściwej oceny medycznej.</p>
+                            <p>Ćwiczenia z&nbsp;oddychaniem nie powinny wymuszać długotrwałego wstrzymywania oddechu ani prowokować zawrotów głowy. Przy schorzeniach układu krążenia i&nbsp;oddechowego dobór wysiłku wymaga dodatkowej ostrożności.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section aria-labelledby="dns-szkolenia">
+                      <h2 class="small-header ff-content-title" id="dns-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+                      <p>Ukończyłem szkolenia DNS&nbsp;A (grudzień 2025) i&nbsp;DNS&nbsp;B (luty 2026). Elementy poznane na szkoleniach łączę z&nbsp;oceną kliniczną i&nbsp;indywidualnym doborem ćwiczeń, a&nbsp;nie z&nbsp;gotowym protokołem dla wszystkich pacjentów.</p>
+                      <div class="method-certificate-wrap">
+                        <div class="method-certificate-list">
+                          <a class="method-certificate" href="/img/Kursy_w_WebP/DNS_A_page-0001.webp" data-certificate-title="DNS A – certyfikat szkolenia" aria-label="Powiększ certyfikat szkolenia: DNS A – certyfikat szkolenia">
+                            <img src="/img/Kursy_w_WebP_miniatury/DNS_A_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: DNS A – certyfikat szkolenia" />
+                            <span>Otwórz certyfikat: DNS&nbsp;A – certyfikat szkolenia</span>
+                          </a>
+                          <a class="method-certificate" href="/img/Kursy_w_WebP/DNS_B_page-0001.webp" data-certificate-title="DNS B – certyfikat szkolenia" aria-label="Powiększ certyfikat szkolenia: DNS B – certyfikat szkolenia">
+                            <img src="/img/Kursy_w_WebP_miniatury/DNS_B_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: DNS B – certyfikat szkolenia" />
+                            <span>Otwórz certyfikat: DNS&nbsp;B – certyfikat szkolenia</span>
+                          </a>
+                        </div>
+                      </div>
+                      <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+                    </section>
+
+                    <section class="faq method-accordion-faq" aria-labelledby="dns-faq">
+                      <h2 class="small-header ff-section-title" id="dns-faq">Najczęstsze pytania pacjentów</h2>
+                      <div class="faq_container" id="faq-dns-pacjenci">
+                        <div class="faq_container-item">
+                          <h3>Czy DNS to ćwiczenia tylko na kręgosłup?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy DNS to ćwiczenia tylko na kręgosłup?" aria-expanded="false" aria-controls="faq-dns-pacjenci-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-pacjenci-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie. Choć często stosuje się je w&nbsp;pracy nad tułowiem, koncepcja obejmuje współpracę oddechu, kończyn i&nbsp;kontroli ruchu w&nbsp;różnych zadaniach.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy DNS polega na oddychaniu przeponą?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy DNS polega na oddychaniu przeponą?" aria-expanded="false" aria-controls="faq-dns-pacjenci-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-pacjenci-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Oddech jest ważnym elementem, ale sam trening nie sprowadza się do jednej techniki oddechowej. Ćwiczenia obejmują także stabilizację i&nbsp;pracę kończyn.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy mogę wykonywać DNS samodzielnie w&nbsp;domu?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę wykonywać DNS samodzielnie w domu?" aria-expanded="false" aria-controls="faq-dns-pacjenci-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-pacjenci-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Tak, po dobraniu odpowiednich ćwiczeń i&nbsp;sprawdzeniu ich wykonania. Regularność oraz stopniowe zwiększanie trudności są zwykle ważniejsze niż duża liczba pozycji.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy ćwiczenia DNS są odpowiednie po operacji?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy ćwiczenia DNS są odpowiednie po operacji?" aria-expanded="false" aria-controls="faq-dns-pacjenci-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-pacjenci-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Czasem tak, ale tylko z&nbsp;uwzględnieniem zaleceń operacyjnych, etapu gojenia i&nbsp;dopuszczalnego obciążenia.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Ile spotkań potrzeba, żeby nauczyć się DNS?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile spotkań potrzeba, żeby nauczyć się DNS?" aria-expanded="false" aria-controls="faq-dns-pacjenci-5">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-dns-pacjenci-5" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>To zależy od możliwości i&nbsp;celu. Podczas pierwszej konsultacji można ocenić, jak rozbudowany program będzie potrzebny.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                  </article>
                 </div>
+
+                <CertificateDialog />
+
+
 
                 <div class="cta-block">
                     <div class="cta-block_container">
-                        <h2 class="cta-block_title">Chcesz odbudować stabilność i&nbsp;poruszać się bez bólu?</h2>
-                        <p class="cta-block_text">
-                            Wykorzystajmy naturalne, zaprogramowane w&nbsp;dzieciństwie wzorce ruchowe, aby naprawić
-                            błędy
-                            postawy i&nbsp;przywrócić Twojemu ciału idealną kontrolę nerwowo-mięśniową.
-                        </p>
+                        <h2 class="cta-block_title">Chcesz omówić swój problem podczas wizyty?</h2>
+                        <p class="cta-block_text">Najpierw sprawdzimy objawy i&nbsp;funkcję, a&nbsp;następnie dobierzemy postępowanie do Twoich potrzeb.</p>
                         <div class="cta-block_actions">
-                            <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                            <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                         </div>
                     </div>
                 </div>
 
             <div class="other-methods">
-              <h2 class="other-methods_title">Gdy odzyskasz naturalną stabilizację tułowia i&nbsp;prawidłowy oddech, przychodzi czas na budowanie siły. Zobacz kolejne kroki w&nbsp;terapii:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W&nbsp;zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                 <a href="/metody/pnf-wroclaw/" class="methods-item" id="P-N-F">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/pnf-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/pnf-blue.svg" alt="" aria-hidden="true">
                         <h3 class="pnf-header">PNF</h3>
                     </div>
                     <p class="methods-item-description">Toruj prawidłowe wzorce</p>
                 </a>
-    
+
                 <a href="/metody/trening-rehabilitacyjny-wroclaw/" class="methods-item" id="medical-training">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/training-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/training-blue.svg" alt="" aria-hidden="true">
                         <h3 class="tm-header">Trening rehabilitacyjny</h3>
                     </div>
                     <p class="methods-item-description">Zbuduj siłę i&nbsp;sprawność</p>
@@ -179,7 +254,7 @@ title="Metoda DNS Wrocław – Rehabilitacja i Stabilizacja | Fizjo Focus"
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
             </div>

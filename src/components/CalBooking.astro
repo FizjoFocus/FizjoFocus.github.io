@@ -1,32 +1,41 @@
 ---
-// Link z cal.com: Event Types → wybrany typ → Copy link (część po cal.com/)
-const CAL_LINK = 'fizjofocus/fizjoterapia'
-const CAL_BRAND = '#127cb8'
-
-const configured = !CAL_LINK.startsWith('DO-UZUPELNIENIA')
+import { businessPhone, businessPhoneDisplay } from '../lib/siteIdentity';
+// Link z Cal.com: Event Types → wybrany typ → Copy link.
+// Skrypt i osadzony kalendarz są pobierane wyłącznie po kliknięciu przycisku.
+const CAL_LINK = 'fizjofocus/fizjoterapia';
+const CAL_BRAND = '#127cb8';
+const configured = !CAL_LINK.startsWith('DO-UZUPELNIENIA');
 ---
 
 <div class="contact-box_booking">
-    <h3 class="contact-box_booking-title">Umów wizytę online</h3>
-    <p class="contact-box_booking-note">Wybierz wolny termin — potwierdzenie przyjdzie na e-mail.</p>
+    <h2 class="contact-box_booking-title">Umów wizytę online</h2>
+    <p class="contact-box_booking-note">Sprawdź wolne terminy w&nbsp;kalendarzu rezerwacji.</p>
 
-    <div class="contact-box_booking-frame">
-        <div id="cal-inline" data-cal-link={CAL_LINK} data-cal-brand={CAL_BRAND}></div>
-
-        <p class="contact-box_booking-status" id="cal-status">
+    <div class="contact-box_booking-frame" id="cal-booking-frame">
+        <div class="ff-embed-choice ff-embed-choice--cal" id="cal-gate">
+            <p>Po kliknięciu załadujesz kalendarz z&nbsp;serwisu Cal.com. Twoja przeglądarka nawiąże wtedy połączenie z&nbsp;tym dostawcą, który może przetwarzać dane techniczne i&nbsp;korzystać z&nbsp;własnych plików cookie.</p>
             {configured
-                ? 'Ładowanie kalendarza…'
-                : 'Kalendarz nie jest jeszcze skonfigurowany.'}
-        </p>
+                ? <button type="button" class="ff-button ff-button--primary" id="cal-load">Wyświetl dostępne terminy</button>
+                : <p>Kalendarz nie jest jeszcze skonfigurowany.</p>
+            }
+            <p class="ff-embed-choice__alternative">Możesz również <a href="https://cal.com/fizjofocus/fizjoterapia" target="_blank" rel="noopener noreferrer">przejść bezpośrednio do Cal.com</a>,
+                <a href="/polityka-prywatnosci/">przeczytać politykę prywatności</a> lub zadzwonić: <a href={`tel:${businessPhone}`}>{businessPhoneDisplay}</a>.</p>
+        </div>
+
+        <div id="cal-inline" data-cal-link={CAL_LINK} data-cal-brand={CAL_BRAND} data-contact-phone={businessPhone} data-contact-phone-display={businessPhoneDisplay} hidden></div>
+        <p class="contact-box_booking-status" id="cal-status" role="status" aria-live="polite" hidden>Ładowanie kalendarza…</p>
     </div>
+    <noscript><p>Do wyświetlenia osadzonego kalendarza potrzebny jest JavaScript. <a href="https://cal.com/fizjofocus/fizjoterapia" target="_blank" rel="noopener noreferrer">Otwórz kalendarz na stronie Cal.com</a>.</p></noscript>
 </div>
 
 <script is:inline>
     (function () {
         var mount = document.getElementById('cal-inline')
+        var frame = document.getElementById('cal-booking-frame')
+        var gate = document.getElementById('cal-gate')
+        var button = document.getElementById('cal-load')
         var status = document.getElementById('cal-status')
-        if (!mount) return
-        // Bez prawdziwego linku nie ma po co ciągnąć skryptu
+        if (!mount || !frame || !gate || !button || !status) return
         if (mount.dataset.calLink.indexOf('DO-UZUPELNIENIA') === 0) return
 
         var settled = false
@@ -38,12 +47,12 @@ const configured = !CAL_LINK.startsWith('DO-UZUPELNIENIA')
         function showError() {
             if (settled) return
             settled = true
-            status.innerHTML =
-                'Nie udało się wczytać kalendarza. Zadzwoń: <a href="tel:+48661228200">+48 661 228 200</a>'
+            status.hidden = false
+            status.innerHTML = 'Nie udało się wczytać kalendarza. <a href="https://cal.com/fizjofocus/fizjoterapia" target="_blank" rel="noopener noreferrer">Otwórz go w Cal.com</a> lub zadzwoń: <a href="tel:' + mount.dataset.contactPhone + '">' + mount.dataset.contactPhoneDisplay + '</a>.'
         }
 
         function loadCal() {
-            // Oficjalny loader cal.com
+            // Oficjalny loader osadzenia Cal.com. Dopiero ta funkcja dodaje zewnętrzny skrypt.
             ;(function (C, A, L) {
                 let p = function (a, ar) { a.q.push(ar) }
                 let d = C.document
@@ -72,41 +81,32 @@ const configured = !CAL_LINK.startsWith('DO-UZUPELNIENIA')
             })(window, 'https://app.cal.com/embed/embed.js', 'init')
 
             Cal('init', 'wizyta', { origin: 'https://app.cal.com' })
-
             Cal.ns.wizyta('inline', {
                 elementOrSelector: '#cal-inline',
                 calLink: mount.dataset.calLink,
-                // theme także tutaj — trafia do adresu iframe i wygrywa
-                // z ustawieniem konta, które jest ciemne
                 config: { layout: 'month_view', theme: 'light' },
             })
-
             Cal.ns.wizyta('ui', {
-                theme: 'light', // strona nie ma trybu ciemnego
+                theme: 'light',
                 cssVarsPerTheme: { light: { 'cal-brand': mount.dataset.calBrand } },
-                // Zostawiamy: bez tego nie widać, na co właściwie się umawiasz
                 hideEventTypeDetails: false,
                 layout: 'month_view',
             })
-
             Cal.ns.wizyta('on', { action: 'linkReady', callback: hideStatus })
             Cal.ns.wizyta('on', { action: 'linkFailed', callback: showError })
-            setTimeout(hideStatus, 5000)
+            // Nie zasłaniaj widgetu w nieskończoność, jeśli Cal.com nie wyśle wydarzenia.
+            setTimeout(function () { if (!settled) {
+                status.innerHTML = 'Kalendarz nadal się ładuje. <a href="https://cal.com/fizjofocus/fizjoterapia" target="_blank" rel="noopener noreferrer">Otwórz go w Cal.com</a> lub zadzwoń: <a href="tel:' + mount.dataset.contactPhone + '">' + mount.dataset.contactPhoneDisplay + '</a>.'
+            } }, 6000)
         }
 
-        // Skrypt waży ~100 KB — ładujemy go dopiero gdy ktoś dotrze do kontaktu
-        if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(
-                function (entries) {
-                    if (!entries[0].isIntersecting) return
-                    io.disconnect()
-                    loadCal()
-                },
-                { rootMargin: '400px' }
-            )
-            io.observe(mount)
-        } else {
+        button.addEventListener('click', function () {
+            button.disabled = true
+            gate.hidden = true
+            frame.classList.add('is-active')
+            mount.hidden = false
+            status.hidden = false
             loadCal()
-        }
+        }, { once: true })
     })()
 </script>

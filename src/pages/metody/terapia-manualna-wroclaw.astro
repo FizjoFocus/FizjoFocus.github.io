@@ -1,179 +1,249 @@
 ---
-import Layout from '../../layouts/methodslauout.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/terapia-manualna-wroclaw/';
+const description = "Terapia manualna we Wrocławiu u mgr. Pawła Kozyry. Dowiedz się, kiedy stosuję mobilizacje i pracę z tkankami, jak wygląda wizyta i jakie są ograniczenia.";
+const schema = makeMethodServiceSchema(path, { title: "Terapia manualna Wrocław – badanie i praca z bólem narządu ruchu", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-  title="Terapia Manualna Wrocław – Fizjo Focus Paweł Kozyra"
-  description="Specjalistyczna terapia manualna we Wrocławiu. Diagnoza i leczenie zaburzeń narządu ruchu, redukcja bólu kręgosłupa, stawów i przywracanie sprawności."
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "ManipulativeTherapy"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/terapia-manualna-wroclaw/#therapy",
-      "name": "Terapia Manualna Wrocław",
-      "description": "Profesjonalna terapia manualna we Wrocławiu. Kompleksowe badanie i leczenie zaburzeń narządu ruchu, zmniejszanie dolegliwości bólowych kręgosłupa i stawów obwodowych oraz przywracanie prawidłowej biomechaniki ciała.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/terapia-manualna-wroclaw/"
-      },
-      "aspect": [
-        "terapia manualna",
-        "manipulacje stawowe",
-        "mobilizacje",
-        "diagnostyka funkcjonalna",
-        "leczenie bólu kręgosłupa"
-      ],
-      "indication": [
-        "Bóle kręgosłupa (odcinek szyjny, piersiowy, lędźwiowy)",
-        "Rwa kulszowa, rwa udowa, rwa barkowa",
-        "Dyskopatie i zmiany zwyrodnieniowe",
-        "Bóle stawów obwodowych (biodra, kolana, barki, łokcie)",
-        "Ograniczenia ruchomości w stawach",
-        "Napięciowe bóle głowy i zawroty głowy pochodzenia szyjnego",
-        "Stany pourazowe i pooperacyjne narządu ruchu",
-        "Zablokowania stawowe i uczucie sztywności"
-      ]
-    }
-  ]
-}'
->
-
+<Layout title="Terapia manualna Wrocław – fizjoterapia | Fizjo Focus" description={description} schema={schema}>
 <section class="methods-page-detail">
     <div class="container">
 
         <header class="methods-page-header">
             <img src="/icons/methods-icons/tm-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-            <h1>Terapia Manualna</h1>
-            <p class="subheader-detail">Przywróć naturalną ruchomość i&nbsp;pożegnaj ból</p>
+            <h1 class="ff-page-title">Terapia manualna Wrocław – badanie i&nbsp;praca z&nbsp;bólem narządu ruchu</h1>
+                    <p class="subheader-detail">Techniki manualne połączone z&nbsp;aktywną rehabilitacją</p>
         </header>
 
-        <div class="methods-text-main">
-            <p>Terapia manualna to specjalistyczna i&nbsp;precyzyjna dziedzina fizjoterapii, która opiera się na 
-                szczegółowym badaniu i&nbsp;leczeniu dysfunkcji nerwowo-mięśniowo-szkieletowych. Polega na 
-                wykorzystaniu odpowiednich technik rąk terapeuty (mobilizacji, manipulacji oraz pracy na tkankach miękkich) 
-                w&nbsp;celu zdiagnozowania i&nbsp;zlikwidowania przyczyny dolegliwości, a&nbsp;nie tylko jej objawów. 
-                Jest to niezwykle skuteczna metoda walki z&nbsp;ostrym i&nbsp;przewlekłym bólem oraz ograniczeniami ruchomości.
-            </p>
+        <div class="methods-text-main method-article-lead">
+          <p>Terapia manualna jest częścią fizjoterapii wykorzystującą ręczne badanie i&nbsp;techniki oddziaływania na stawy oraz tkanki miękkie. Może obejmować mobilizacje, łagodne techniki tkanek miękkich i&nbsp;inne działania dobierane do stanu pacjenta. Jej celem jest zwykle ułatwienie ruchu lub krótkoterminowe złagodzenie objawów, a&nbsp;nie „nastawianie” całego kręgosłupa.</p>
+          <p>W&nbsp;Fizjo&nbsp;Focus traktuję techniki manualne jako możliwy element większego planu. Jeżeli ból utrudnia ruch, czasami najpierw warto zmniejszyć jego nasilenie, a&nbsp;później wrócić do ćwiczeń i&nbsp;obciążeń. U&nbsp;innych osób skuteczniejszym pierwszym krokiem będzie od razu trening, edukacja albo zmiana sposobu dawkowania aktywności.</p>
         </div>
 
-        <div class="methods-text-content">
-            <h2 class="small-header">👉 Zastosowanie terapii manualnej:</h2>
-            <ul>
-                <li>bóle i&nbsp;schorzenia kręgosłupa (odcinek szyjny, piersiowy i&nbsp;lędźwiowy), dyskopatie, zmiany zwyrodnieniowe</li>
-                <li>zespoły korzeniowe, takie jak rwa kulszowa, rwa udowa, rwa barkowa</li>
-                <li>bóle i&nbsp;ograniczenia ruchomości w&nbsp;stawach obwodowych (barki, łokcie, nadgarstki, biodra, kolana, stopy)</li>
-                <li>napięciowe bóle głowy, migreny oraz zawroty głowy pochodzenia szyjnego (tzw. szyjnopochodny ból głowy)</li>
-                <li>zablokowania stawowe, uczucie porannej sztywności</li>
-                <li>dolegliwości bólowe wynikające z&nbsp;wad postawy, asymetrii ciała oraz przeciążeń zawodowych i&nbsp;sportowych</li>
-                <li>powrót do sprawności po urazach (skręcenia, zwichnięcia), wypadkach komunikacyjnych oraz zabiegach ortopedycznych</li>
-            </ul>
+        <div class="methods-content">
+          <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+            <section aria-labelledby="terapia-manualna-zasady">
+              <h2 class="small-header ff-content-title" id="terapia-manualna-zasady">Na czym polega ta metoda?</h2>
+              <p>Dotyk, bierne ruchy stawów i&nbsp;odpowiednio dobrana praca na tkankach mogą wpływać na odczuwanie bólu oraz komfort ruchu. Reakcja bywa przejściowa i&nbsp;nie dowodzi, że wcześniej „krąg był przemieszczony”, a&nbsp;potem został ustawiony na miejsce.</p>
+              <p>Dobór techniki zależy od wywiadu, oceny zakresu ruchu, objawów neurologicznych, przeciwwskazań i&nbsp;preferencji pacjenta. Nie wszystkie dolegliwości wymagają manipulacji, a&nbsp;w&nbsp;odcinku szyjnym szczególnie ważna jest ocena bezpieczeństwa przed jakąkolwiek procedurą.</p>
+            </section>
 
-            <h2 class="small-header">👉 Główne efekty i&nbsp;korzyści:</h2>
-            <ul>
-                <li>Szybka i&nbsp;skuteczna redukcja bólu (zarówno ostrego, jak i&nbsp;przewlekłego)</li>
-                <li>Przywrócenie prawidłowej mechaniki i&nbsp;pełnego zakresu ruchu w&nbsp;stawach</li>
-                <li>Odblokowanie zablokowanych segmentów ruchowych kręgosłupa</li>
-                <li>Usunięcie stanów zapalnych w&nbsp;obrębie uciśniętych struktur nerwowych</li>
-                <li>Poprawa postawy ciała i&nbsp;wyrównanie napięć mięśniowych</li>
-                <li>Zapobieganie nawrotom dolegliwości i&nbsp;zwyrodnieniom w&nbsp;przyszłości</li>
-            </ul>
+            <section aria-labelledby="terapia-manualna-problemy">
+              <h2 class="small-header ff-content-title" id="terapia-manualna-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+              <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+              <ul>
+                <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Ból kręgosłupa</a> – gdy pomaga odzyskać komfort potrzebny do ruchu i&nbsp;ćwiczeń.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">Sztywność barku i&nbsp;ograniczenie ruchu ręki</a> – jeśli badanie uzasadnia łagodną mobilizację.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-biodra-i-miednicy-wroclaw/">Dolegliwości biodra</a> – jako dodatek do ćwiczeń zwiększających tolerancję aktywności.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-stopy-i-podudzia-wroclaw/">Przeciążenia kończyn dolnych</a> – gdy dolegliwości ograniczają stopniowy powrót do obciążenia.</li>
+              </ul>
+            </section>
+
+            <section aria-labelledby="terapia-manualna-wizyta">
+              <h2 class="small-header ff-content-title" id="terapia-manualna-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+              <ol class="ff-process-steps">
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Wywiad i&nbsp;kwalifikacja</h3>
+                    <span class="ff-process-steps__description">Ustalam, kiedy pojawia się ból, czy są objawy neurologiczne i&nbsp;jakie badania albo leczenie zostały dotąd wykonane.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Badanie funkcjonalne</h3>
+                    <span class="ff-process-steps__description">Sprawdzam ruchy, siłę i&nbsp;zadania ważne dla pacjenta. Nie opieram decyzji o&nbsp;terapii jedynie na palpacyjnym „szukaniu blokad”.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Dobór techniki</h3>
+                    <span class="ff-process-steps__description">Jeśli jest wskazanie, stosuję techniki mobilizacyjne lub pracę z&nbsp;tkankami. Omawiam, co robię i&nbsp;jak możesz reagować.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Utrwalenie efektu</h3>
+                    <span class="ff-process-steps__description">Ponownie oceniamy ruch i&nbsp;ustalamy ćwiczenia, stopniowanie aktywności oraz elementy samodzielnego postępowania.</span>
+                  </div>
+                </li>
+              </ol>
+              <div class="method-visit-panel">
+                <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                <div class="ff-contact-cta__actions">
+                  <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                  <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="terapia-manualna-informacje">
+              <h2 class="small-header ff-content-title" id="terapia-manualna-informacje">
+                Przygotowanie, przebieg i&nbsp;bezpieczeństwo wizyty
+              </h2>
+              <div class="faq_container" id="faq-terapia-manualna-informacje">
+                <div class="faq_container-item" id="terapia-manualna-przygotowanie">
+                  <h3>Jak przygotować się do wizyty?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-terapia-manualna-informacje-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-informacje-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Załóż strój zapewniający możliwość swobodnego ruchu i&nbsp;dostępu do badanego obszaru. Zabierz wypis po operacji lub opis badań, jeśli dotyczą aktualnego problemu.</p>
+                    <p>Terapia manualna nie musi być bolesna. Siłę i&nbsp;zakres technik można modyfikować, a&nbsp;zgłoszony dyskomfort jest sygnałem do zmiany postępowania. Pacjent ma prawo odmówić każdej techniki i&nbsp;wybrać pracę aktywną.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="terapia-manualna-praktyka">
+                  <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-terapia-manualna-informacje-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-informacje-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Jeśli po mobilizacji łatwiej obracasz głowę lub zginasz kolano, traktuję to jako okazję do wykonania ruchu w&nbsp;nowym, bardziej komfortowym zakresie. Bez takiego kroku samo powtarzanie biernych technik może nie przełożyć się na funkcjonowanie poza gabinetem. Zawsze warto sprawdzić tę samą czynność przed i&nbsp;po interwencji.</p>
+                    <p>Nie każdy trzask w&nbsp;stawie świadczy o&nbsp;skutecznym „nastawieniu”, a&nbsp;brak trzasku nie oznacza, że zabieg był nieudany. Liczy się Twoja reakcja, bezpieczeństwo i&nbsp;zmiana w&nbsp;zadaniu. Jeśli objawy są zmienne, dodatkowo analizujemy obciążenia w&nbsp;pracy i&nbsp;sporcie oraz planujemy stopniowy powrót do aktywności.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="terapia-manualna-efekty">
+                  <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-terapia-manualna-informacje-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-informacje-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Po wizycie możliwa jest przejściowa zmiana komfortu lub zakresu ruchu, czasem także krótkotrwała tkliwość. Nie oznacza to automatycznie wyleczenia przyczyny dolegliwości. Oceniamy, czy łatwiej wykonujesz konkretne codzienne zadanie.</p>
+                    <p>W&nbsp;wielu problemach narządu ruchu trwała poprawa zależy od stopniowego zwiększania tolerancji obciążeń, ćwiczeń i&nbsp;edukacji. Liczba wizyt zależy od rozpoznania i&nbsp;postępów; jeżeli efekt jest nietrwały, plan należy zweryfikować zamiast bez końca powtarzać te same techniki.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="terapia-manualna-bezpieczenstwo">
+                  <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-terapia-manualna-informacje-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-informacje-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Świeże złamanie, podejrzenie infekcji, nowotworu, znaczna niestabilność, zaburzenia krzepnięcia lub ostre deficyty neurologiczne mogą wymagać rezygnacji z&nbsp;manualnego oddziaływania albo konsultacji lekarskiej.</p>
+                    <p>Przy nietypowym, nagłym bólu szyi i&nbsp;głowy, zaburzeniach mowy lub widzenia, omdleniu czy nowym niedowładzie nie wykonuje się rutynowo zabiegów na szyi - potrzebna jest pilna ocena medyczna.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section aria-labelledby="terapia-manualna-szkolenia">
+              <h2 class="small-header ff-content-title" id="terapia-manualna-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+              <p>Jestem magistrem fizjoterapii. Technik manualnych uczę się i&nbsp;używam w&nbsp;ramach praktyki fizjoterapeutycznej.</p>
+
+              <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="terapia-manualna-faq">
+              <h2 class="small-header ff-section-title" id="terapia-manualna-faq">Najczęstsze pytania pacjentów</h2>
+              <div class="faq_container" id="faq-terapia-manualna-pacjenci">
+                <div class="faq_container-item">
+                  <h3>Czy terapia manualna to nastawianie kręgosłupa?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy terapia manualna to nastawianie kręgosłupa?" aria-expanded="false" aria-controls="faq-terapia-manualna-pacjenci-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-pacjenci-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Nie. Obejmuje różne techniki, a&nbsp;celem jest poprawa komfortu i&nbsp;funkcji, nie przywracanie kręgów do wyimaginowanej idealnej pozycji.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy zabieg musi boleć, żeby zadziałał?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy zabieg musi boleć, żeby zadziałał?" aria-expanded="false" aria-controls="faq-terapia-manualna-pacjenci-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-pacjenci-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Nie. Silny ból nie jest dowodem skuteczności. Techniki dobiera się do tolerancji, stanu tkanek i&nbsp;preferencji pacjenta.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy po terapii trzeba ćwiczyć?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy po terapii trzeba ćwiczyć?" aria-expanded="false" aria-controls="faq-terapia-manualna-pacjenci-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-pacjenci-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>W&nbsp;wielu dolegliwościach ruchowych ćwiczenia i&nbsp;właściwe dawkowanie aktywności są ważną częścią planu, nawet jeśli technika manualna chwilowo zmniejszy ból.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy mogę przyjść po operacji?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę przyjść po operacji?" aria-expanded="false" aria-controls="faq-terapia-manualna-pacjenci-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-pacjenci-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Taką możliwość należy ocenić indywidualnie z&nbsp;uwzględnieniem zaleceń operacyjnych oraz etapu gojenia.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy terapia manualna jest odpowiednia na zawroty głowy?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy terapia manualna jest odpowiednia na zawroty głowy?" aria-expanded="false" aria-controls="faq-terapia-manualna-pacjenci-5">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-terapia-manualna-pacjenci-5" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Nie należy zakładać szyjnej przyczyny zawrotów bez diagnostyki. Przy takim objawie najpierw trzeba ustalić, czy potrzebna jest konsultacja lekarska lub przedsionkowa.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </article>
         </div>
+
+
+
+
 
         <div class="cta-block">
             <div class="cta-block_container">
-                <h2 class="cta-block_title">Ból kręgosłupa lub stawów Cię ogranicza?</h2>
-                <p class="cta-block_text">
-                    Znajdźmy i&nbsp;zlikwidujmy główną przyczynę Twoich dolegliwości. Przywróćmy Twojemu 
-                    ciału prawidłową biomechanikę, abyś mógł bez bólu cieszyć się każdym ruchem.
-                </p>
+                <h2 class="cta-block_title">Chcesz omówić swój problem podczas wizyty?</h2>
+                <p class="cta-block_text">Najpierw sprawdzimy objawy i&nbsp;funkcję, a&nbsp;następnie dobierzemy postępowanie do Twoich potrzeb.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
 
             <div class="other-methods">
-              <h2 class="other-methods_title">Odblokowanie stawów to pierwszy krok. Aby problem nie wracał, musimy rozluźnić otaczające je tkanki lub sprawdzić, jak reaguje układ nerwowy:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W&nbsp;zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                 <a href="/metody/pdtr-wroclaw/" class="methods-item" id="P-DTR">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/pdtr-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/pdtr-blue.svg" alt="" aria-hidden="true">
                         <h3 class="pdtr-header">P-DTR</h3>
                     </div>
-                    <p class="methods-item-description">Odblokuj układ nerwowy</p>
+                    <p class="methods-item-description">Badanie funkcjonalne</p>
                 </a>
-    
+
                   <a href="/metody/terapia-miesniowo-powieziowa-wroclaw/" class="methods-item" id="terapia-miesniowo-powieziowa">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/myofascial-therapy-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/myofascial-therapy-blue.svg" alt="" aria-hidden="true">
                         <h3 class="tm-header">Terapia Mięśniowo-Powięziowa</h3>
                     </div>
-                    <p class="methods-item-description">Odzyskaj harmonię w&nbsp;ciele</p>
+                    <p class="methods-item-description">Praca nad komfortem ruchu</p>
                 </a>
                 </div>
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
     </div>

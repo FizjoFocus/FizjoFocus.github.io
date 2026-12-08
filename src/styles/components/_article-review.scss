@@ -1,0 +1,41 @@
+@use '../base/variables' as *;
+
+// Informacje o autorze i źródłach na stronach medycznych (poprawka 12).
+.ff-article-review {
+  max-width: var(--ff-layout-max);
+  margin: 24px auto 40px;
+  padding: 0 20px;
+  color: #24394b;
+}
+.ff-article-review__inside {
+  background: #f4f9fc;
+  border: 1px solid #cfe0eb;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: clamp(20px, 3vw, 30px);
+}
+.ff-article-review__references {margin-bottom: 26px;}
+.ff-article-review__references > p {line-height:1.55;max-width:75ch;margin:0 0 16px;color:#476277;}
+.ff-article-review__references ol {padding-left: 22px; margin:0;display:grid;gap:12px;}
+.ff-article-review__references li {line-height:1.5;padding-left:4px;}
+.ff-article-review__references li a {color:#076597;text-decoration:underline;text-underline-offset:3px;font-weight:600;}
+.ff-article-review__references li span {display:block;font-size:.9rem;color:#526b7f;margin-top:3px;}
+.ff-article-review__author {display:flex;align-items:center;gap:18px;border-top:1px solid #cfe0eb;padding-top:22px;}
+.ff-article-review__inside > .ff-article-review__author:first-child {border-top:0;padding-top:0;}
+.ff-article-review__avatar {display:block;flex:0 0 88px;}
+.ff-article-review__avatar img {display:block;width:88px;height:106px;object-fit:cover;object-position:center top;border-radius:10px;}
+.ff-article-review__author-text {flex:1;min-width:0;}
+.ff-article-review__eyebrow {font-size:.77rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#54728a;margin:0 0 6px;}
+.ff-article-review__author-text p {margin:0 0 7px;line-height:1.5;}
+.ff-article-review__author-text p:last-child {margin-bottom:0;}
+.ff-article-review__name {font-weight:600;font-size:1.03rem;}
+.ff-article-review__author-text a {color:#076597;text-decoration:underline;text-underline-offset:3px;}
+.ff-article-review a:focus-visible {outline:3px solid #166997;outline-offset:3px;border-radius:2px;}
+@media(max-width:600px) {
+  .ff-article-review {padding:0 14px;margin:20px auto 28px;}
+  .ff-article-review__inside {padding:18px;}
+  .ff-article-review__author {align-items:flex-start;gap:12px;}
+  .ff-article-review__avatar {flex-basis:64px;}
+  .ff-article-review__avatar img {width:64px;height:82px;}
+  .ff-article-review__name {font-size:.97rem;}
+}

@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - astro
+  schedule:
+    # Codziennie 02:17 UTC (03:17 / 04:17 czasu polskiego).
+    # Filtrowanie dat odbywa się w strefie Europe/Warsaw.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fizjofocus-publish-main
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -16,6 +25,7 @@ jobs:
       - name: Checkout astro
         uses: actions/checkout@v4
         with:
+          ref: astro
           fetch-depth: 0
 
       - name: Setup Node.js

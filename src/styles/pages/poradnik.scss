@@ -1,0 +1,246 @@
+/* Poradnik: typografia i siatka artykułów, wspólny styl strony indeksowej. */
+.ff-guide {
+  --ff-guide-ink: #183c55;
+  --ff-guide-link: #075e90;
+  color: var(--ff-guide-ink);
+  max-width: var(--ff-layout-max);
+  padding-bottom: 55px;
+  overflow-wrap: anywhere;
+  &__hero {
+    padding: clamp(22px, 4vw, 36px);
+    border: 1px solid #cee3ed;
+    border-radius: 18px;
+    background: linear-gradient(130deg, #e9f5fb, #f8fbfd 85%);
+    margin-bottom: 34px;
+  }
+  &__category {
+    color: #075987;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    margin: 0 0 12px !important;
+  }
+
+  &__lead { color: #244e66; font-size: clamp(1.05rem, 1.8vw, 1.2rem); line-height: 1.75; }
+  &__hero-note { color: #426075; font-size: .94rem; margin-bottom: 0 !important; }
+  &__byline { display: flex; align-items: center; gap: 13px; margin-top: 23px; }
+  &__byline img, &__author img { width: 54px; height: 72px; object-fit: cover; border-radius: 10px; }
+  &__byline strong, &__byline span { display: block; }
+  &__byline span { font-size: .9rem; color: #3f5b6c; line-height: 1.6; }
+  &__byline a, &__author a { color: var(--ff-guide-link); }
+
+  section { margin: 35px 0; }
+  h2:not(.ff-content-title, .ff-section-title) { font-size: clamp(1.28rem, 2.4vw, 1.65rem); line-height: 1.3; text-align: left; color: #123e5f; margin: 0 0 14px; }
+  h3:not(.ff-subtitle) { font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.45; text-align: left; cursor: auto; color: #123e5f; padding: 0; margin: 0 0 11px; }
+  p, li { font-size: 1rem; line-height: 1.78; text-align: justify; }
+  a:not(.ff-button) { color: var(--ff-guide-link); text-underline-offset: 3px; }
+  ul, ol { padding-left: 25px; margin: 12px 0 20px; }
+  li { padding-left: 3px; margin: 0 0 10px; }
+  section[id] { scroll-margin-top: 110px; }
+
+  &__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+  &__card {
+    display: flex; flex-direction: column;
+    padding: 25px 24px;
+    border: 1px solid #c7dce7;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgba(21, 69, 95, .06);
+    h3 { margin: 0 0 12px; font-size: clamp(1.22rem, 2vw, 1.48rem); }
+    h3 a { text-decoration: none; }
+    h3 a:hover { text-decoration: underline; }
+    > p:not(.ff-guide__category) { margin-bottom: 16px; }
+  }
+  &__card-meta { color: #4d6371; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 9px; margin: auto 0 16px; }
+  &__read { font-weight: 750; align-self: start; }
+  &__related { display: flex; flex-wrap: wrap; gap: 10px; }
+  &__related a { border: 1px solid #c4dae7; background: #eff7fb; border-radius: 9px; padding: 10px 14px; font-weight: 650; }
+  &__summary { border-left: 4px solid #137eb8; padding: 19px 22px; background: #eef7fc; border-radius: 0 13px 13px 0; margin: 28px 0; }
+  &__summary h2 { margin-top: 0; }
+  &__summary p:last-child { margin-bottom: 0; }
+  &__toc { display: flex; flex-wrap: wrap; gap: 10px 19px; padding: 18px 20px; border: 1px solid #d3e4ed; border-radius: 11px; margin: 29px 0 34px; background: #fbfdfe; }
+  &__toc strong { width: 100%; margin-bottom: 4px; }
+  &__toc a { font-size: .93rem; }
+  &__reason { margin: 22px 0; padding: 0 0 12px; border-bottom: 1px solid #e0ebf0; }
+  &__reason:last-child { border-bottom: 0; }
+  &__steps li { padding-left: 7px; margin-bottom: 12px; }
+  &__safety { border-left: 4px solid #a42f3b; background: #fff7f7; padding: 24px 25px; border-radius: 0 13px 13px 0; }
+  &__references { background: #f8fafc; border-radius: 14px; padding: 22px 24px; }
+  &__references li { font-size: .94rem; }
+  &__disclaimer { color: #4e6372; font-size: .9rem !important; }
+  &__author { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border: 1px solid #d4e3eb; border-radius: 13px; margin: 40px 0 22px; }
+  &__author img { width: 84px; height: 112px; }
+  &__author p { margin: 0 0 4px; }
+  &__bottom-links { border-top: 1px solid #dce9f0; display: flex; flex-wrap: wrap; gap: 13px 21px; padding-top: 22px; font-weight: 700; }
+}
+@media (max-width: 650px) {
+  .ff-guide {
+    padding-left: 16px;
+    padding-right: 16px;
+    &__hero { padding: 20px; }
+    &__byline { align-items: start; }
+    &__byline span { font-size: .82rem; }
+    &__summary, &__safety { padding: 16px; }
+    &__toc { display: block; padding: 16px; }
+    &__toc a { display: block; padding: 5px 0; }
+    &__author { align-items: start; padding: 16px; }
+    &__author img { width: 56px; height: auto; }
+    &__bottom-links { flex-direction: column; }
+  }
+}
+
+/* Indeks poradnika: spójna stylistyka z O mnie i Cennikiem.
+   Ograniczenie do --index chroni układ i typografię pojedynczych artykułów. */
+.ff-guide.ff-guide--index {
+  color: #263d51;
+
+  .ff-guide__hero {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    margin-bottom: 32px;
+  }
+
+  .ff-guide__lead {
+    color: #263d51;
+    font-size: clamp(1.08rem, 2vw, 1.22rem);
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+  .ff-guide__hero-note { color: #4d6371; }
+
+  > section { margin: 32px 0 40px; }
+
+  .ff-guide__cards { gap: 16px; }
+  .ff-guide__card {
+    border: 1px solid #d5e5ee;
+    background: #f8fbfd;
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 22px;
+    transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
+
+    &:hover, &:focus-within {
+      border-color: #92c5e1;
+      background: #f3f9fd;
+      box-shadow: 0 6px 16px rgba(21, 69, 95, .08);
+    }
+    h3 { color: #163e56; }
+  }
+  .ff-guide__category { color: #096b9e; }
+  .ff-guide__read {
+    margin-top: 0;
+    text-decoration: none;
+  }
+  .ff-guide__related {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ff-guide__related a {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 14px 18px;
+    color: #0d5d8a;
+    border: 1px solid #d5e5ee;
+    border-radius: 12px;
+    background: #f8fbfd;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease;
+
+    &:hover, &:focus-visible {
+      border-color: #92c5e1;
+      background: #eaf5fb;
+      box-shadow: 0 4px 12px rgba(21, 69, 95, .08);
+    }
+    &:focus-visible { outline: 3px solid #d49b1b; outline-offset: 3px; }
+  }
+}
+
+/* Wspólne wiersze w obrębie każdego rzędu kafelków: kategoria, tytuł,
+   opis, metadane i przycisk. Bez narzucania wysokości i obcinania tekstu. */
+@supports (grid-template-rows: subgrid) {
+  .ff-guide.ff-guide--index {
+    .ff-guide__card {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      min-width: 0;
+    }
+    .ff-guide__card-meta {
+      margin-top: 0;
+      align-self: start;
+    }
+    .ff-guide__read { justify-self: start; }
+  }
+}
+
+@media (max-width: 650px) {
+  .ff-guide.ff-guide--index {
+    .ff-guide__hero { padding: 0; }
+    .ff-guide__cards, .ff-guide__related { grid-template-columns: 1fr; }
+    .ff-guide__card { padding: 19px 18px; }
+    .ff-guide__read { width: 100%; }
+    > section { margin: 28px 0 36px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-guide.ff-guide--index .ff-guide__card,
+  .ff-guide.ff-guide--index .ff-guide__related a { transition: none; }
+}
+
+/* Filtrowanie jest progresywnym ulepszeniem: bez JS wszystkie wpisy pozostają widoczne. */
+.ff-guide--index {
+  .ff-guide__filters { margin: 0 0 18px; }
+  .ff-guide__filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .ff-guide__filter-label { font-weight: 600; }
+  .ff-guide__filter-buttons button { font: inherit; cursor: pointer; min-height: 44px; }
+  .ff-guide__filter-buttons button[aria-pressed="true"],
+  .ff-guide__filter-buttons button[aria-pressed="true"]:hover {
+    background: #075e90;
+    border-color: #075e90;
+    color: #fff !important; // wspólny wariant outline również używa !important
+    cursor: default;
+    transform: none;
+  }
+  .ff-guide__filter-buttons button[aria-pressed="true"]:active { transform: none; }
+  .ff-guide__filter-buttons button:focus-visible { outline: 3px solid #d49b1b; outline-offset: 3px; }
+  .ff-guide__filter-status { font-size: .9rem; color: #4d6371; margin: 0; }
+  [data-guide-controls][hidden], [data-post-category][hidden] { display: none !important; }
+}
+
+/* FAQ artykułów: ten sam akordeon co na stronie głównej.
+   Wyłączamy jedynie typografię zwykłej treści poradnika wewnątrz akordeonu. */
+main .ff-guide--post .ff-guide__faq {
+  width: 100%;
+  margin: 35px 0;
+  align-items: stretch;
+
+  .faq_container { max-height: none; }
+  .faq_container-item h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: .3px;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+  }
+  .faq_container-item-text .scroll-container p {
+    margin: 0;
+    padding: 10px 20px;
+    font-size: .95rem;
+    line-height: 1.5;
+    text-indent: 2em;
+    text-align: justify;
+  }
+}

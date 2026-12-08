@@ -1,0 +1,97 @@
+---
+import { householdVisitPrice, businessPhone, homeVisitPrice, officeVisitPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/MethodLayout.astro';
+import '../../styles/pages/local.scss';
+---
+<Layout
+  title="Fizjoterapeuta Psie Pole i Zakrzów – wizyty domowe | Fizjo Focus"
+  description={`Fizjoterapia z dojazdem do domu: Psie Pole i Zakrzów we Wrocławiu. Wizyta 60 minut, cena ${homeVisitPrice} zł z dojazdem. Rezerwacja telefoniczna – Fizjo Focus.`}
+>
+  <article class="ff-simple-page ff-local">
+    <header class="ff-local__hero">
+
+      <h1 class="ff-page-title">Fizjoterapeuta z dojazdem – Psie Pole i&nbsp;Zakrzów</h1>
+      <p class="ff-local__lead">Mieszkasz na Psim Polu lub Zakrzowie i&nbsp;trudno Ci dotrzeć do gabinetu? Oferuję <strong>fizjoterapię w&nbsp;domu pacjenta</strong> na tych osiedlach Wrocławia, po wcześniejszym ustaleniu adresu i&nbsp;terminu. Gabinet stacjonarny Fizjo Focus znajduje się przy ul. Wróblewskiego 25.</p>
+      <div class="ff-local__actions">
+        <a class="ff-button ff-button--primary" href={`tel:${businessPhone}`}>Zadzwoń i&nbsp;ustal dojazd</a>
+        <a class="ff-button ff-button--outline" href="/wizyty-domowe-wroclaw/">Jak wygląda wizyta domowa?</a>
+      </div>
+      <div class="ff-local__facts">
+        <p><strong>60 minut</strong><span>Wizyta w&nbsp;domu</span></p>
+        <p><strong>{homeVisitPrice}&nbsp;zł</strong><span>Z&nbsp;dojazdem</span></p>
+        <p><strong>Telefonicznie</strong><span>Ustalenie terminu</span></p>
+      </div>
+    </header>
+
+    <section aria-labelledby="ff-psie-when">
+      <h2 id="ff-psie-when" class="ff-content-title">Kiedy wizyta domowa na Psim Polu może być dobrym rozwiązaniem?</h2>
+      <p>Nie każdy pacjent potrzebuje regularnych wizyt w&nbsp;domu. Czasem wystarczy jedno spotkanie, podczas którego oceniamy możliwości ruchu, omawiamy ćwiczenia i&nbsp;ustalamy dalsze kroki. Dla osoby po operacji, starszej lub mającej trudność z&nbsp;przemieszczaniem się brak konieczności podróży może być jednak szczególnie pomocny.</p>
+      <ul>
+        <li>Powrót do codziennych czynności po urazie lub zabiegu ortopedycznym, z&nbsp;uwzględnieniem zaleceń lekarskich.</li>
+        <li>Ćwiczenia i&nbsp;nauka bezpiecznego poruszania się w&nbsp;warunkach domowych, jeżeli stan pacjenta na to pozwala.</li>
+        <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Dolegliwości kręgosłupa</a>, ograniczenia ruchomości i&nbsp;trudności w&nbsp;wykonywaniu codziennych zadań.</li>
+        <li><a href="/dolegliwosci/rehabilitacja-kolana-wroclaw/">Rehabilitacja kolana</a> i&nbsp;stopniowy powrót do obciążania kończyny po uzgodnieniu bezpiecznego planu.</li>
+      </ul>
+      <p>W&nbsp;razie objawów alarmowych lub wskazań do diagnostyki medycznej fizjoterapia domowa nie zastępuje odpowiedniej konsultacji lekarskiej.</p>
+    </section>
+
+    <section aria-labelledby="ff-psie-how">
+      <h2 id="ff-psie-how" class="ff-content-title">Jak umawiam wizyty w&nbsp;rejonie Psiego Pola i&nbsp;Zakrzowa?</h2>
+      <ol>
+        <li><strong>Kontakt telefoniczny.</strong> Podaj ulicę, osiedle, krótki opis problemu i&nbsp;informację o&nbsp;ewentualnych ograniczeniach w&nbsp;poruszaniu się.</li>
+        <li><strong>Potwierdzenie terminu.</strong> Dopasowuję spotkanie do możliwości dojazdu oraz czasu potrzebnego na wizytę. Podaję cenę przed przyjazdem.</li>
+        <li><strong>Badanie i&nbsp;fizjoterapia.</strong> Na miejscu przeprowadzam wywiad oraz ocenę funkcjonalną i&nbsp;dobieram ćwiczenia, edukację lub techniki terapeutyczne do sytuacji pacjenta.</li>
+        <li><strong>Plan dalszego postępowania.</strong> Omawiam zalecenia domowe i&nbsp;potrzebę ewentualnej dalszej rehabilitacji.</li>
+      </ol>
+      <p>Przygotuj wygodne ubranie, trochę wolnej przestrzeni i&nbsp;- jeśli masz - wypisy szpitalne lub wyniki istotnych badań. Nie potrzebujesz profesjonalnego sprzętu do ćwiczeń.</p>
+    </section>
+
+    <section aria-labelledby="ff-psie-cost">
+      <h2 id="ff-psie-cost" class="ff-content-title">Cena i&nbsp;czas wizyty na Psim Polu lub Zakrzowie</h2>
+      <p>Wizyta domowa kosztuje <strong>{homeVisitPrice}&nbsp;zł</strong> i&nbsp;obejmuje <strong>60 minut terapii</strong> oraz dojazd do pacjenta. Czas dojazdu nie jest wliczany do 60 minut terapii. Jeśli podczas jednego dojazdu pod tym samym adresem korzysta z&nbsp;fizjoterapii kolejny domownik, jego osobne spotkanie kosztuje <strong>{householdVisitPrice}&nbsp;zł</strong> i&nbsp;także trwa 60 minut.</p>
+      <p>Płatność: gotówka lub przelew BLIK na telefon. Jeśli kilka osób z&nbsp;pobliskich adresów chciałoby połączyć wizyty w&nbsp;jednym dojeździe, możliwość podziału kosztu dojazdu ustalam indywidualnie. Nie oznacza to automatycznego rabatu bez wcześniejszego uzgodnienia.</p>
+      <p>Więcej informacji znajdziesz w&nbsp;<a href="/cennik/">cenniku</a> oraz na stronie <a href="/wizyty-domowe-wroclaw/">wizyt domowych we Wrocławiu</a>.</p>
+    </section>
+
+    <section aria-labelledby="ff-psie-clinic">
+      <h2 id="ff-psie-clinic" class="ff-content-title">A&nbsp;jeśli wolę wizytę w&nbsp;gabinecie?</h2>
+      <p>Wizyty stacjonarne odbywają się przy ul. Zygmunta Wróblewskiego 25 (Dom Studencki T-22) we Wrocławiu. Gabinetowa fizjoterapia trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Terminy gabinetowe możesz sprawdzić w&nbsp;<a href="/umow-wizyte/">kalendarzu rezerwacji online</a>. W&nbsp;sprawie dojazdu do Twojego domu proszę o&nbsp;telefon.</p>
+    </section>
+
+    <section class="faq ff-local__faq" aria-labelledby="ff-psie-faq">
+      <h2 id="ff-psie-faq" class="ff-section-title">Pytania o&nbsp;fizjoterapię na Psim Polu i&nbsp;Zakrzowie</h2>
+      <div class="faq_container" id="ff-psie-faq-container">
+        <div class="faq_container-item">
+          <h3>Czy dojeżdżasz na Zakrzów, a&nbsp;nie tylko do centrum Psiego Pola?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy dojeżdżasz na Zakrzów, a nie tylko do centrum Psiego Pola?" aria-expanded="false" aria-controls="ff-psie-faq-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-psie-faq-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Tak, Zakrzów znajduje się na liście osiedli, na których oferuję wizyty domowe. Konkretny termin i&nbsp;możliwość dojazdu pod wskazany adres potwierdzam telefonicznie.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy mogę zarezerwować domową wizytę przez Cal.com?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę zarezerwować domową wizytę przez Cal.com?" aria-expanded="false" aria-controls="ff-psie-faq-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-psie-faq-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Kalendarz służy do umawiania wizyt w&nbsp;gabinecie. Przy dojazdach na Psie Pole i&nbsp;Zakrzów konieczny jest wcześniejszy kontakt telefoniczny, aby uwzględnić czas przejazdu.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy wizyta domowa jest krótsza niż gabinetowa?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy wizyta domowa jest krótsza niż gabinetowa?" aria-expanded="false" aria-controls="ff-psie-faq-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-psie-faq-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie, na spotkanie w&nbsp;domu przeznaczam 60 minut. Czas może nieznacznie różnić się w&nbsp;zależności od sytuacji pacjenta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="ff-local__related" aria-label="Powiązane okolice">
+      <p>Sprawdź również: <a href="/okolice/kielczow-wilczyce/">wizyty domowe w&nbsp;Kiełczowie i&nbsp;Wilczycach</a> · <a href="/okolice/biskupin-sepolno-dabie-wroclaw/">gabinet w&nbsp;okolicy Biskupina, Sępolna i&nbsp;Dąbia</a>.</p>
+    </nav>
+  </article>
+</Layout>

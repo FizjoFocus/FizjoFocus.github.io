@@ -1,0 +1,71 @@
+---
+import { businessEmail, businessPhone, businessPhoneDisplay } from '../../lib/siteIdentity';
+import GoogleMapOnDemand from '../../components/GoogleMapOnDemand.astro';
+---
+<!-- Sekcja strony głównej: kontakt. -->
+<section id="kontakt" class="contact">
+    <div class="section-title">
+        <h2>Kontakt</h2>
+    </div>
+    <p class="subheader">Masz pytania? Zadzwoń lub wyślij e-mail.</p>
+    <div class="contact-box">
+      <div class="contact-box_side">
+        <div class="contact-box_contact-links">
+
+            <a href={`tel:${businessPhone}`} class="contact-item phone">
+                <div class="phone-text">
+                    <img class="icon" src="/icons/square-phone-solid-full-blue.svg" alt="Ikona telefonu">
+                    <span>{businessPhoneDisplay}</span>
+                </div>
+                <p class="contact-note">Najszybszy kontakt</p>
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=100085838256435" target="_blank"
+                class="contact-item fb">
+                <img class="icon" src="/icons/square-facebook-brands-solid-full-blue.svg" alt="Ikona Facebook">
+                <span>Fizjo&nbsp;Focus</span>
+            </a>
+
+            <a href={`mailto:${businessEmail}`} class="contact-item e-mail">
+                <img class="icon" src="/icons/square-envelope-solid-full-blue.svg" alt="Ikona e-mail">
+                <span>{businessEmail}</span>
+            </a>
+
+        </div>
+
+        <div class="contact-box_places">
+            <div class="contact-box_places_drive">
+                <img src="/icons/car-solid-full.svg" alt="" aria-hidden="true">
+                <p>Dojeżdżam do&nbsp;domu&nbsp;pacjenta</p>
+            </div>
+            <hr>
+            <div class="contact-box_places_gabinet">
+                <div class="contact-box_places_gabinet">
+                    <img src="/icons/location-dot-solid-full.svg" alt="" aria-hidden="true">
+                    <p>Przyjmuję w&nbsp;gabinecie</p>
+                </div>
+                <p class="contact-box_places_gabinet-adress">Dom Studencki T-22
+                    ul.&nbsp;Wróblewskiego&nbsp;25,
+                    51-627
+                    Wrocław</p>
+            </div>
+        </div>
+      </div>
+
+
+        <div class="ff-home-booking-prompt">
+          <h3>Rezerwacja online</h3>
+          <p>Wybierz termin w&nbsp;kalendarzu, następnie poczekaj na jego potwierdzenie. Jeśli go nie otrzymasz, możesz skontaktować się telefonicznie lub SMS-em.</p>
+          <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+        </div>
+
+        <div class="ff-home-route">
+          <h3>Jak trafić do gabinetu?</h3>
+          <p>Przyjmuję w&nbsp;Domu Studenckim T-22 na Wittigowie, przy ul. Zygmunta Wróblewskiego 25. W&nbsp;pobliżu znajduje się przystanek <strong>Tramwajowa</strong>. Obecnie szlaban przy wjeździe na teren akademików jest otwarty, a&nbsp;parkowanie na ich terenie jest bezpłatne, w&nbsp;miarę dostępności miejsc. Jeśli nie ma wolnych miejsc, możesz zaparkować przy ul. Pugeta, zgodnie z&nbsp;oznakowaniem.</p>
+          <p>Jeśli potrzebujesz wskazówek dotyczących wejścia do budynku lub dostępności gabinetu, <a href={`tel:${businessPhone}`}>zadzwoń przed wizytą</a>. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fizjo%20Focus%20Fizjoterapia%20-%20Pawe%C5%82%20Kozyra%2C%20Zygmunta%20Wr%C3%B3blewskiego%2025%2C%2051-627%20Wroc%C5%82aw%2C%20Polska&amp;destination_place_id=ChIJPRsCtzjpD0cRU27RyAVdQeg" target="_blank" rel="noopener noreferrer">Wyznacz trasę w Google Maps</a>.</p>
+          <p class="ff-home-route__hours"><strong>Godziny przyjęć:</strong> 7:00–21:00, po wcześniejszym umówieniu.</p>
+        </div>
+
+        <GoogleMapOnDemand />
+    </div>
+</section>

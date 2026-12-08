@@ -1,0 +1,79 @@
+@use '../base/variables' as *;
+
+/* Wspólna lista etapów – identyczna na stronach O mnie, cennika, wizyt,
+   terapii i metod. Wzór graficzny nawiązuje do kafelków z cennika. */
+main .ff-process-steps {
+  list-style: none;
+  counter-reset: ff-process;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 18px 0 22px;
+}
+main .ff-process-steps > .ff-process-steps__item {
+  list-style: none;
+  counter-increment: ff-process;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 19px 18px;
+  border: 1px solid #d5e5ee;
+  border-radius: 12px;
+  background: #f8fbfd;
+}
+main .ff-process-steps > .ff-process-steps__item::before {
+  content: counter(ff-process);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0876af;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+main .ff-process-steps .ff-process-steps__content { min-width: 0; }
+main .ff-process-steps .ff-process-steps__item .ff-process-steps__title {
+  display: block;
+  margin: 2px 0 7px;
+  padding: 0;
+  color: #163e56;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+main .ff-process-steps .ff-process-steps__description {
+  display: block;
+  color: #2b4659;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  text-align: justify;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 721px) {
+  /* Gdy są trzy etapy, ostatni kafelek nie zostaje samotnie po lewej. */
+  main .ff-process-steps > .ff-process-steps__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 14px) / 2);
+  }
+}
+@media (max-width: 720px) {
+  main .ff-process-steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  main .ff-process-steps > .ff-process-steps__item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 16px 14px;
+    gap: 10px;
+  }
+  main .ff-process-steps > .ff-process-steps__item::before { width: 32px; height: 32px; }
+}

@@ -1,0 +1,116 @@
+@use '../base/variables' as *;
+
+main {
+    // O mnie — krótka, widoczna sekcja bez nakładki i JavaScriptu.
+
+    .about-me {
+        width: 100%;
+
+        &__layout {
+            display: grid;
+            grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(24px, 4.5vw, 58px);
+            width: min(100% - 40px, var(--ff-layout-max));
+            margin: 24px auto 44px;
+        }
+
+        &__photo {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+
+            picture {
+                display: block;
+            }
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+                border-radius: 16px;
+                box-shadow: 0 10px 26px rgba(12, 63, 95, 0.12);
+            }
+        }
+
+        &__content {
+            max-width: 640px;
+            color: $color-dark;
+
+            p:not(.about-me__role) {
+                margin: 0 0 17px;
+                font-size: 1rem;
+                line-height: 1.7;
+                text-align: justify;
+                text-indent: 2em;
+
+            }
+        }
+
+        &__name {
+            padding: 0;
+            margin: 0;
+            font-size: clamp(1.55rem, 2.7vw, 2rem);
+            line-height: 1.25;
+            font-weight: 700;
+            color: $color-primary;
+            text-align: left;
+            cursor: default;
+        }
+
+        &__role {
+            margin: 7px 0 21px;
+            color: #456174;
+            font-weight: 600;
+        }
+
+        &__link {
+            margin-top: 8px;
+
+            // Spójne z przesunięciem linku .a-methods o 2 px.
+            &:hover {
+                transform: translateX(2px);
+            }
+
+            span { font-size: 1.2em; }
+        }
+    }
+
+    @media (max-width: 719px) {
+        .about-me {
+            &__layout {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                margin: 18px auto 36px;
+            }
+
+            &__photo {
+                max-width: 230px;
+            }
+
+            &__content {
+                max-width: 620px;
+                margin: 0 auto;
+            }
+        }
+    }
+
+    @media (max-width: 479px) {
+        .about-me {
+            &__layout {
+                width: calc(100% - 32px);
+            }
+
+            &__photo {
+                max-width: 190px;
+            }
+
+            &__link {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    }
+
+}

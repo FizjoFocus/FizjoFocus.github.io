@@ -1,0 +1,214 @@
+---
+import { businessPhone, businessPhoneDisplay, homeVisitPrice, householdVisitPrice, officeVisitPrice, travelPrice } from '../lib/siteIdentity';
+import Layout from '../layouts/MethodLayout.astro';
+import '../styles/components/price-table.css';
+---
+<Layout
+  title="Fizjoterapia z dojazdem do domu Wrocław | Fizjo Focus"
+  description={`Fizjoterapeuta z dojazdem do domu we Wrocławiu. Sprawdź obszar wizyt, przebieg spotkania i przygotowanie. Cena wizyty domowej: ${homeVisitPrice} zł z dojazdem; kolejny domownik: ${householdVisitPrice} zł.`}
+>
+  <article class="ff-simple-page ff-homevisit">
+    <header class="ff-homevisit__intro">
+
+      <h1 class="ff-page-title">Fizjoterapeuta z&nbsp;dojazdem do domu we Wrocławiu</h1>
+      <p class="ff-homevisit__lead">Nie możesz przyjechać do gabinetu albo łatwiej Ci ćwiczyć we własnym otoczeniu? Oferuję wizyty fizjoterapeutyczne w&nbsp;domu pacjenta we Wrocławiu i&nbsp;wybranych miejscowościach w&nbsp;okolicy. Zakres spotkania dobieram po rozmowie i&nbsp;badaniu, z&nbsp;uwzględnieniem Twoich możliwości oraz zaleceń medycznych.</p>
+      <div class="ff-homevisit__actions">
+        <a class="ff-button ff-button--primary" href={`tel:${businessPhone}`}>Zadzwoń w&nbsp;sprawie wizyty domowej</a>
+        <a class="ff-button ff-button--outline" href="#obszar-dojazdu">Sprawdź obszar dojazdu</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="ff-homevisit-who">
+      <h2 id="ff-homevisit-who" class="ff-content-title">Dla kogo są wizyty domowe?</h2>
+      <p>Fizjoterapia w&nbsp;domu może być wygodnym rozwiązaniem, gdy dojazd do gabinetu jest trudny albo chcesz omówić ćwiczenia w&nbsp;miejscu, w&nbsp;którym wykonujesz je na co dzień. Dotyczy to w szczególności:</p>
+      <ul>
+        <li>osób starszych oraz pacjentów z&nbsp;ograniczoną samodzielnością w&nbsp;poruszaniu się;</li>
+        <li>osób po zabiegach ortopedycznych, jeżeli stan zdrowia i&nbsp;zalecenia pooperacyjne pozwalają na fizjoterapię w&nbsp;domu;</li>
+        <li>pacjentów po urazach, którzy mają trudność z&nbsp;dotarciem do gabinetu;</li>
+        <li>osób z&nbsp;bólem kręgosłupa, biodra, kolana lub innymi dolegliwościami narządu ruchu, gdy wizyta domowa jest odpowiednią formą postępowania;</li>
+        <li>pacjentów potrzebujących instruktażu ćwiczeń, bezpiecznego poruszania się lub dostosowania aktywności do możliwości.</li>
+      </ul>
+      <p>Nie każdy problem da się właściwie ocenić lub prowadzić w&nbsp;warunkach domowych. Jeśli objawy wymagają pilnej diagnostyki lekarskiej, poinformuję o&nbsp;potrzebie odpowiedniej konsultacji. Wizyta fizjoterapeutyczna nie zastępuje pomocy medycznej w&nbsp;stanach nagłych.</p>
+    </section>
+
+    <section aria-labelledby="ff-homevisit-steps">
+      <h2 id="ff-homevisit-steps" class="ff-content-title">Jak wygląda wizyta fizjoterapeuty w&nbsp;domu?</h2>
+      <ol class="ff-process-steps">
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Krótka rozmowa przed wizytą</h3>
+            <span class="ff-process-steps__description">Ustalamy adres, powód konsultacji, możliwości poruszania się i&nbsp;ewentualne zalecenia po operacji lub urazie. Potwierdzamy także termin oraz całkowity koszt.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Wywiad i&nbsp;badanie funkcjonalne</h3>
+            <span class="ff-process-steps__description">Na miejscu pytam o&nbsp;przebieg dolegliwości, ograniczenia i&nbsp;cele, a&nbsp;następnie oceniam ruch i&nbsp;funkcjonowanie w&nbsp;zakresie odpowiednim do sytuacji.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Indywidualnie dobrane postępowanie</h3>
+            <span class="ff-process-steps__description">W&nbsp;zależności od potrzeb może obejmować ćwiczenia, naukę chodu lub codziennych czynności, elementy terapii manualnej oraz edukację dotyczącą aktywności.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Plan dalszego działania</h3>
+            <span class="ff-process-steps__description">Wyjaśniam, co możesz wykonywać samodzielnie, jak obserwować reakcję na ćwiczenia i&nbsp;kiedy potrzebna jest ponowna ocena lub konsultacja lekarska.</span>
+          </div>
+        </li>
+      </ol>
+      <p>Nie ma jednej liczby wizyt odpowiedniej dla każdego pacjenta. Częstotliwość spotkań zależy od problemu, wyników badania, możliwości samodzielnej pracy i&nbsp;postępów.</p>
+    </section>
+
+    <section aria-labelledby="ff-homevisit-prepare">
+      <h2 id="ff-homevisit-prepare" class="ff-content-title">Co przygotować przed wizytą?</h2>
+      <p class="ff-homevisit__indent-until-1134">Przed wizytą warto przygotować dostępne dokumenty medyczne oraz miejsce do badania i&nbsp;terapii. Nie musisz mieć własnego sprzętu rehabilitacyjnego.</p>
+      <ul>
+        <li><strong>Dokumentacja medyczna:</strong> wyniki badań, wypisy ze szpitali, zalecenia lekarzy oraz wcześniejsze zalecenia fizjoterapeuty - jeśli je posiadasz;</li>
+        <li><strong>Przestrzeń do pracy:</strong> miejsce na badanie i&nbsp;ewentualne rozstawienie stołu rehabilitacyjnego, a także swobodne wykonywanie ćwiczeń. Przydatny będzie dostęp do stabilnego krzesła lub łóżka;</li>
+        <li><strong>Wygodne ubranie:</strong> umożliwiające ruch i&nbsp;ocenę okolicy, której dotyczą dolegliwości;</li>
+        <li><strong>Informacje o&nbsp;stanie zdrowia:</strong> przyjmowane leki, istotne choroby lub przebyte zabiegi, jeśli mogą mieć znaczenie dla postępowania.</li>
+      </ul>
+      <p>Jeśli poruszasz się z&nbsp;pomocą kul, balkonika lub innego sprzętu, warto mieć go pod ręką. Obecność opiekuna może być przydatna, gdy potrzebujesz pomocy w&nbsp;przemieszczaniu się.</p>
+    </section>
+
+    <section id="obszar-dojazdu" aria-labelledby="ff-homevisit-area">
+      <h2 id="ff-homevisit-area" class="ff-content-title">Gdzie dojeżdżam do pacjentów?</h2>
+      <p class="ff-homevisit__indent-until-796">Wizyty domowe są możliwe we Wrocławiu, w&nbsp;tym na osiedlach wymienionych w&nbsp;dotychczasowej ofercie:</p>
+      <ul class="ff-homevisit__areas">
+        <li>Biskupin</li><li>Sępolno</li><li>Dąbie</li><li>Swojczyce</li><li>Strachocin</li><li>Wojnów</li><li>Psie Pole</li><li>Kowale</li><li>Karłowice</li><li>Kazanów</li><li>Osobowice</li><li>Pawłowice</li><li>Pilczyce</li><li>Polanowice</li><li>Różanka</li><li>Zakrzów</li>
+      </ul>
+      <p class="ff-homevisit__indent-until-1172">Po wcześniejszym ustaleniu możliwy jest również dojazd do okolicznych miejscowości: <strong>Dobrzykowice, Kiełczów, Kiełczówek, Krzyżanowice, Łany i&nbsp;Wilczyce</strong>.</p>
+      <p><strong>Informacje dla wybranych okolic:</strong> <a href="/okolice/biskupin-sepolno-dabie-wroclaw/">Biskupin, Sępolno i&nbsp;Dąbie (gabinet i&nbsp;okolica)</a>, <a href="/okolice/psie-pole-zakrzow-wroclaw/">Psie Pole i Zakrzów</a> oraz <a href="/okolice/kielczow-wilczyce/">Kiełczów i Wilczyce</a>.</p>
+      <p class="ff-homevisit__note">To przykładowy obszar, a nie gwarancja dostępności każdego terminu. Jeśli Twojego osiedla lub miejscowości nie ma na liście, zadzwoń i&nbsp;podaj adres - sprawdzę możliwość dojazdu.</p>
+    </section>
+
+    <section id="cena-dojazdu" aria-labelledby="ff-homevisit-price">
+      <h2 id="ff-homevisit-price" class="ff-content-title">Ile kosztuje wizyta domowa?</h2>
+      <div class="ff-price-table-wrap">
+        <table class="ff-price-table">
+          <caption>Cennik wizyt domowych Fizjo&nbsp;Focus</caption>
+          <thead>
+            <tr><th scope="col">Rodzaj wizyty</th><th scope="col">Czas</th><th scope="col">Cena</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Wizyta domowa <span>Fizjoterapia {officeVisitPrice}&nbsp;zł + dojazd {travelPrice}&nbsp;zł</span></th>
+              <td class="ff-price-time">60 minut</td>
+              <td class="ff-price-cost"><strong>{homeVisitPrice}&nbsp;zł</strong></td>
+            </tr>
+            <tr>
+              <th scope="row">Kolejny domownik <span>Oddzielna wizyta pod tym samym adresem w&nbsp;ramach jednego dojazdu</span></th>
+              <td class="ff-price-time">60 minut</td>
+              <td class="ff-price-cost"><strong>{householdVisitPrice}&nbsp;zł</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ff-homevisit__indent-until-779">Za każdą kolejną osobę pod tym samym adresem nie naliczam ponownie opłaty za dojazd.</p>
+      <p>Jeśli kilka osób z&nbsp;pobliskich adresów umawia wizyty w&nbsp;ramach jednego dojazdu, możemy po uzgodnieniu podzielić między nie koszt dojazdu. Możliwość takiego rozliczenia i&nbsp;terminy potwierdzam indywidualnie.</p>
+      <p class="ff-homevisit__indent-until-483">Za wizytę zapłacisz gotówką lub przelewem BLIK na telefon.</p>
+      <p>Możesz też sprawdzić <a href="/cennik/">cennik wizyt w&nbsp;gabinecie i&nbsp;w&nbsp;domu</a>. Wizyta domowa trwa 60 minut - dotyczy to również każdej kolejnej osoby podczas wspólnego dojazdu. Zakres spotkania dobieram do potrzeb pacjenta, a&nbsp;termin potwierdzam przy rezerwacji.</p>
+    </section>
+
+    <section id="kontakt-wizyta-domowa" aria-labelledby="ff-homevisit-book">
+      <h2 id="ff-homevisit-book" class="ff-content-title">Jak umówić fizjoterapię z&nbsp;dojazdem?</h2>
+      <p>W&nbsp;sprawie wizyty domowej najlepiej <strong>zadzwonić bezpośrednio</strong>. Powiedz, w&nbsp;jakiej okolicy mieszkasz, z&nbsp;jakim problemem potrzebujesz pomocy i&nbsp;czy są istotne ograniczenia w&nbsp;poruszaniu się. Pozwoli to ustalić, czy dojazd będzie odpowiedni i&nbsp;jaki termin jest możliwy.</p>
+      <div class="ff-homevisit__actions">
+        <a class="ff-button ff-button--primary" href={`tel:${businessPhone}`}>Zadzwoń: {businessPhoneDisplay}</a>
+        <a class="ff-button ff-button--outline" href="/umow-wizyte/">Rezerwacja wizyty w&nbsp;gabinecie</a>
+      </div>
+      <p class="ff-homevisit__note ff-homevisit__indent-until-1092">Kalendarz online jest przeznaczony przede wszystkim do rezerwacji wizyty w&nbsp;gabinecie. Wizytę domową, adres i&nbsp;termin potwierdzam przez telefon.</p>
+    </section>
+
+    <section class="faq ff-homevisit__faq" aria-labelledby="ff-homevisit-faq">
+      <h2 id="ff-homevisit-faq" class="ff-section-title">Najczęstsze pytania o&nbsp;wizyty domowe</h2>
+      <div class="faq_container" id="faqHomevisitContainer">
+        <div class="faq_container-item">
+          <h3>Czy muszę mieć własny sprzęt do ćwiczeń?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy muszę mieć własny sprzęt do ćwiczeń?" aria-expanded="false" aria-controls="faq-homevisit-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-homevisit-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Dobór ćwiczeń zależy od badania i&nbsp;warunków domowych. Jeśli przyda się konkretny przedmiot lub sprzęt, można to omówić przed spotkaniem.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy możliwa jest rehabilitacja w&nbsp;domu po operacji?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy możliwa jest rehabilitacja w domu po operacji?" aria-expanded="false" aria-controls="faq-homevisit-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-homevisit-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>W&nbsp;wielu sytuacjach tak, ale zakres ćwiczeń musi być zgodny ze stanem pacjenta i&nbsp;zaleceniami pooperacyjnymi. Warto przygotować wypis ze szpitala oraz instrukcje dotyczące obciążania i&nbsp;ograniczeń ruchu.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy dojeżdżasz poza Wrocław?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy dojeżdżasz poza Wrocław?" aria-expanded="false" aria-controls="faq-homevisit-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-homevisit-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Tak, do wybranych pobliskich miejscowości. Możliwość dojazdu i&nbsp;termin potwierdzam po podaniu lokalizacji.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy mogę umówić kilka osób podczas jednego dojazdu?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę umówić kilka osób podczas jednego dojazdu?" aria-expanded="false" aria-controls="faq-homevisit-4"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-homevisit-4" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Tak. Każdy kolejny domownik pod tym samym adresem płaci {householdVisitPrice}&nbsp;zł za własną wizytę. Jeśli kilku pacjentów mieszka w&nbsp;pobliżu i&nbsp;możliwe jest połączenie wizyt w&nbsp;jednym dojeździe, koszt dojazdu możemy podzielić po wcześniejszym uzgodnieniu.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy wizytę domową można zarezerwować przez kalendarz?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy wizytę domową można zarezerwować przez kalendarz?" aria-expanded="false" aria-controls="faq-homevisit-5"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-homevisit-5" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Wizyty domowe umawiam telefonicznie, ponieważ trzeba wcześniej potwierdzić miejsce spotkania i&nbsp;czas potrzebny na dojazd.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .ff-homevisit { padding-bottom: 38px; }
+  .ff-homevisit__lead { font-size: clamp(1.08rem, 2.2vw, 1.22rem); line-height: 1.65; }
+  .ff-homevisit__intro { margin-bottom: 34px; }
+  .ff-homevisit__lead, .ff-homevisit section > p { text-indent: 2em; }
+  .ff-homevisit section { margin-block: 34px; }
+  /* Wypunktowanie i numeracja pozostają wewnątrz obszaru treści strony. */
+  .ff-homevisit ul, .ff-homevisit ol { list-style-position: inside; padding-inline-start: 0; }
+  .ff-homevisit li { margin-bottom: 9px; }
+  .ff-homevisit h3 { font-size: 1.1rem; margin: 22px 0 8px; line-height: 1.35; }
+  .ff-homevisit__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 23px 0 5px; }
+  .ff-homevisit__areas { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2px 22px; padding-inline-start: 0; }
+  .ff-homevisit__note { border-left: 3px solid #127cb8; padding-left: 15px; color: #365166; font-size: .98rem; }
+  @media (max-width: 650px) {
+    .ff-homevisit__areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ff-homevisit__actions .ff-button { width: 100%; }
+  }
+  @media (min-width: 483px) {
+    .ff-homevisit section > p.ff-homevisit__indent-until-483 { text-indent: 0; }
+  }
+  @media (min-width: 779px) {
+    .ff-homevisit section > p.ff-homevisit__indent-until-779 { text-indent: 0; }
+  }
+  @media (min-width: 796px) {
+    .ff-homevisit section > p.ff-homevisit__indent-until-796 { text-indent: 0; }
+  }
+  @media (min-width: 1092px) {
+    .ff-homevisit section > p.ff-homevisit__indent-until-1092 { text-indent: 0; }
+  }
+  @media (min-width: 1134px) {
+    .ff-homevisit section > p.ff-homevisit__indent-until-1134 { text-indent: 0; }
+  }
+  @media (min-width: 1172px) {
+    .ff-homevisit section > p.ff-homevisit__indent-until-1172 { text-indent: 0; }
+  }
+</style>

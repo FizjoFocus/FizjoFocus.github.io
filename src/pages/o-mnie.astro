@@ -1,0 +1,365 @@
+---
+import CertificateDialog from '../components/CertificateDialog.astro';
+import { businessPhone, businessPhoneLocal } from '../lib/siteIdentity';
+import Layout from '../layouts/MethodLayout.astro';
+---
+<Layout
+  title="mgr Paweł Kozyra – fizjoterapeuta Wrocław | O mnie"
+  description="Poznaj mgr. Pawła Kozyrę: fizjoterapeuta od 2018 r., PWZFz 66039. Doświadczenie, wykształcenie AWF Wrocław, P-DTR, DNS, NeuroSeminars i podejście do pacjenta."
+>
+  <article class="ff-simple-page ff-about-page">
+    <header class="ff-about-page__header">
+
+      <h1 class="ff-page-title">mgr Paweł Kozyra – fizjoterapeuta we Wrocławiu</h1>
+      <p class="ff-about-page__lead">Nie koncentruję się wyłącznie na miejscu bólu. Staram się zrozumieć, co może podtrzymywać dolegliwości i&nbsp;dlaczego problem powraca.</p>
+    </header>
+
+    <div class="ff-about-page__intro">
+      <figure class="ff-about-page__portrait">
+        <img src="/img/Zdjęcie_profilowe_big.webp" width="488" height="650" alt="mgr Paweł Kozyra – fizjoterapeuta Fizjo Focus" fetchpriority="high" />
+        <figcaption>mgr Paweł Kozyra · fizjoterapeuta</figcaption>
+      </figure>
+      <div class="ff-about-page__intro-copy">
+        <p>Jestem magistrem fizjoterapii i&nbsp;absolwentem Akademii Wychowania Fizycznego we Wrocławiu. Pracuję jako fizjoterapeuta od <strong>2018 roku</strong>, a&nbsp;doświadczenie zdobywałem w&nbsp;rehabilitacji neurologicznej, ortopedycznej i&nbsp;pracy z&nbsp;osobami wymagającymi długotrwałego usprawniania.</p>
+        <p>W&nbsp;gabinecie Fizjo&nbsp;Focus pracuję zarówno z&nbsp;typowymi dolegliwościami narządu ruchu, jak i&nbsp;z&nbsp;osobami, u&nbsp;których ból lub ograniczenie sprawności powracają mimo wcześniejszego leczenia i&nbsp;rehabilitacji.</p>
+        <p class="ff-about-page__license">
+          <strong class="ff-about-page__license-heading">
+            <svg class="ff-about-page__license-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Prawo wykonywania zawodu<br />PWZFz 66039</span>
+          </strong>
+          <span class="ff-about-page__license-links">
+            <a href="https://kif.info.pl/rejestr/" target="_blank" rel="noopener noreferrer">Sprawdź w&nbsp;rejestrze KIF</a>
+            <a class="ff-about-page__license-certificate" href="/img/Kursy_w_WebP/KIF_Zaświadczenie_page-0001.webp" data-certificate-title="Zaświadczenie KIF – prawo wykonywania zawodu">Zobacz zaświadczenie KIF</a>
+          </span>
+        </p>
+        <div class="ff-about-page__quicklinks"><a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów wizytę</a><a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń: {businessPhoneLocal}</a></div>
+      </div>
+    </div>
+
+    <section aria-labelledby="ff-about-conditions">
+      <h2 id="ff-about-conditions" class="ff-content-title">Z&nbsp;jakimi problemami najczęściej pracuję?</h2>
+      <p>Szczególnie interesują mnie przypadki, w&nbsp;których postęp jest niewielki, poprawa nie utrzymuje się długo albo trudno wskazać jedną oczywistą przyczynę dolegliwości. Pacjenci zgłaszają się do mnie m.in. z:</p>
+      <ul class="ff-about-page__list">
+        <li>przewlekłym lub nawracającym <a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">bólem kręgosłupa</a> i&nbsp;stawów;</li>
+        <li><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">bólem barku lub łokcia</a>, który pojawił się bez wyraźnego urazu;</li>
+        <li>napięciem i&nbsp;sztywnością mięśni, które wracają mimo wcześniejszych terapii;</li>
+        <li>brakiem oczekiwanego postępu po urazie, operacji lub w&nbsp;trakcie rehabilitacji;</li>
+        <li>problemami ortopedycznymi i&nbsp;przeciążeniowymi, np. <a href="/dolegliwosci/rehabilitacja-kolana-wroclaw/">kolana</a>, biodra czy stopy.</li>
+      </ul>
+      <p>Nie każda dolegliwość ma jedną możliwą do ustalenia przyczynę. Gdy objawy wskazują na potrzebę diagnostyki medycznej, zalecam odpowiednią konsultację lekarską.</p>
+    </section>
+
+    <section aria-labelledby="ff-about-philosophy">
+      <h2 id="ff-about-philosophy" class="ff-content-title">Dlaczego neurologia funkcjonalna?</h2>
+      <p>Na moje pierwsze szkolenie <a href="/metody/pdtr-wroclaw/">P-DTR</a> poszedłem z&nbsp;ciekawości. Zainteresowało mnie podejście inne od klasycznych metod, które znałem ze studiów i&nbsp;codziennej pracy. Kurs skłonił mnie do szerszego analizowania zależności między ruchem, odczuwanymi objawami i&nbsp;reakcjami organizmu.</p>
+      <p>Zacząłem zwracać większą uwagę również na kontekst życia pacjenta: sen, stres, codzienne obciążenia, aktywność i&nbsp;inne czynniki mogące wpływać na samopoczucie. Kolejnym etapem były szkolenia <a href="/metody/neuroseminars-wroclaw/">NeuroSeminars</a>, podczas których pogłębiałem zainteresowanie rolą przetwarzania bodźców sensorycznych, równowagi i&nbsp;kontroli motorycznej.</p>
+      <p>Wybrane elementy tych podejść traktuję jako uzupełnienie fizjoterapii, a&nbsp;nie sposób diagnozowania chorób neurologicznych czy zamiennik leczenia. Łączę je – stosownie do potrzeb – z&nbsp;badaniem funkcjonalnym, terapią manualną oraz ćwiczeniami.</p>
+    </section>
+
+    <section aria-labelledby="ff-about-process">
+      <h2 id="ff-about-process" class="ff-content-title">Jak wygląda moje podejście do wizyty?</h2>
+      <ol class="ff-process-steps">
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Wywiad</h3>
+            <span class="ff-process-steps__description">Rozmawiam o&nbsp;początku problemu, wcześniejszych urazach, leczeniu, codziennych obciążeniach oraz tym, co zmienia nasilenie objawów.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Badanie funkcjonalne</h3>
+            <span class="ff-process-steps__description">Sprawdzam ruch, kontrolę motoryczną, siłę oraz inne parametry odpowiednie do zgłoszonego problemu.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Hipoteza i&nbsp;plan</h3>
+            <span class="ff-process-steps__description">Na podstawie zebranych danych omawiam możliwe mechanizmy dolegliwości i&nbsp;wspólnie ustalamy cele terapii.</span>
+          </div>
+        </li>
+        <li class="ff-process-steps__item">
+          <div class="ff-process-steps__content">
+            <h3 class="ff-process-steps__title">Terapia i&nbsp;ponowna ocena</h3>
+            <span class="ff-process-steps__description">Dobieram ćwiczenia lub techniki, a&nbsp;następnie sprawdzam reakcję i&nbsp;modyfikuję postępowanie w&nbsp;razie potrzeby.</span>
+          </div>
+        </li>
+      </ol>
+      <p><strong>Ważne jest dla mnie, żeby pacjent rozumiał, nad czym pracujemy i&nbsp;dlaczego.</strong> Celem nie jest obietnica znalezienia jednej „ukrytej” przyczyny, lecz możliwie rzetelne badanie i&nbsp;sensowny plan dalszej pracy.</p>
+    </section>
+
+    <section aria-labelledby="ff-about-experience">
+      <h2 id="ff-about-experience" class="ff-content-title">Moje doświadczenie zawodowe</h2>
+      <p>Pracowałem w&nbsp;placówkach wrocławskich i&nbsp;krakowskich, a&nbsp;obecnie prowadzę własną praktykę. W&nbsp;ramach pracy we Wrocławiu współpracuję m.in. z&nbsp;Dolnośląskim Centrum Terapii Manualnej.</p>
+      <ol class="ff-about-page__timeline">
+        <li>
+          <span class="ff-about-page__period">od kwietnia 2024</span>
+          <div>
+            <h3>Fizjo Focus – Wrocław</h3>
+            <p>Własna praktyka fizjoterapeutyczna, współpraca m.in. z&nbsp;Dolnośląskim Centrum Terapii Manualnej.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">kwiecień 2022 – marzec 2024</span>
+          <div>
+            <h3>Fizjo Focus – Kraków</h3>
+            <p>Własna praktyka fizjoterapeutyczna i&nbsp;współpraca z&nbsp;placówkami Medical Complex, EUROMED, Orto Reha SPORT oraz Podgórską Akademią Sportu.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">luty 2021 – luty 2022</span>
+          <div>
+            <h3>NZOZ Nowa Rehabilitacja – Kraków</h3>
+            <p>Praca z&nbsp;pacjentami ortopedycznymi, neurologicznymi i&nbsp;geriatrycznymi.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">październik – grudzień 2020</span>
+          <div>
+            <h3>Krakowskie Laboratorium Ruchu – Sebastian Utnik</h3>
+            <p>Praca fizjoterapeutyczna w&nbsp;obszarze ortopedii.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">sierpień 2018 – lipiec 2020</span>
+          <div>
+            <h3>Klinika Neurorehabilitacji dr. Romana Olejniczaka – Wrocław</h3>
+            <p>Praca jako fizjoterapeuta z&nbsp;pacjentami neurologicznymi i&nbsp;wymagającymi długotrwałej rehabilitacji.</p>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">lipiec 2017 – lipiec 2020</span>
+          <div>
+            <h3>Klinika Neurorehabilitacji – opiekun medyczny</h3>
+            <p>Doświadczenie w&nbsp;opiece nad osobą z&nbsp;porażeniem czterokończynowym.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="ff-about-education">
+      <h2 id="ff-about-education" class="ff-content-title">Wykształcenie</h2>
+      <div class="ff-about-page__education">
+        <div><strong>2018–2020 · Magister fizjoterapii</strong><p>Akademia Wychowania Fizycznego we Wrocławiu – studia II stopnia.</p></div>
+        <div><strong>2015–2018 · Licencjat fizjoterapii</strong><p>Akademia Wychowania Fizycznego we Wrocławiu – studia I stopnia.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="ff-about-courses">
+      <h2 id="ff-about-courses" class="ff-content-title">Kursy, szkolenia i&nbsp;rozwój zawodowy</h2>
+      <p>Rozwijam umiejętności w&nbsp;zakresie fizjoterapii ortopedycznej, terapii tkanek miękkich, ćwiczeń i&nbsp;podejść z&nbsp;obszaru neurologii funkcjonalnej.</p>
+      <ol class="ff-about-page__timeline ff-about-page__timeline--courses">
+        <li>
+          <span class="ff-about-page__period">luty 2026</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/pdtr-wroclaw/">P-DTR</a> MasterClass – dwudniowe warsztaty kliniczne</h3>
+              <p>Syntonic; prowadzący Roman Staroń.</p>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">luty 2026</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/dns-wroclaw/">DNS</a> B</h3>
+              <p>Syntonic; prowadząca Julia Demekova. Szkolenie z&nbsp;koncepcji Dynamic Neuromuscular Stabilization.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/DNS_B_page-0001.webp" data-certificate-title="DNS B" aria-label="Powiększ certyfikat szkolenia: DNS B">
+              <img src="/img/Kursy_w_WebP_miniatury/DNS_B_page-0001.webp" alt="Miniatura certyfikatu: DNS B" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">grudzień 2025</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/dns-wroclaw/">DNS</a> A</h3>
+              <p>Syntonic; prowadząca Magdalena Lepsikova. Szkolenie z&nbsp;koncepcji Dynamic Neuromuscular Stabilization.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/DNS_A_page-0001.webp" data-certificate-title="DNS A" aria-label="Powiększ certyfikat szkolenia: DNS A">
+              <img src="/img/Kursy_w_WebP_miniatury/DNS_A_page-0001.webp" alt="Miniatura certyfikatu: DNS A" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">maj – grudzień 2023</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/neuroseminars-wroclaw/">NeuroSeminars</a></h3>
+              <p>Syntonic; prowadzący Darren Barnes-Heath i&nbsp;Nicole Oliver. Szkolenie z&nbsp;neurologii funkcjonalnej.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/NeuroSeminars_page-0001.webp" data-certificate-title="NeuroSeminars" aria-label="Powiększ certyfikat szkolenia: NeuroSeminars">
+              <img src="/img/Kursy_w_WebP_miniatury/NeuroSeminars_page-0001.webp" alt="Miniatura certyfikatu: NeuroSeminars" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">sierpień 2021</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/pdtr-wroclaw/">P-DTR</a> Advanced</h3>
+              <p>Syntonic; prowadzący dr José Palomar. Szkolenie zakończone zdanym egzaminem.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/P-DTR_Zaawansowany_page-0001.webp" data-certificate-title="P-DTR Advanced" aria-label="Powiększ certyfikat szkolenia: P-DTR Advanced">
+              <img src="/img/Kursy_w_WebP_miniatury/P-DTR_Zaawansowany_page-0001.webp" alt="Miniatura certyfikatu: P-DTR Advanced" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">październik 2020</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/mtg-wroclaw/">Masaż tkanek głębokich w&nbsp;ujęciu klinicznym</a></h3>
+              <p>Projekt Masaż.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/Masaż_Tkanek_Głębokich_page-0001.webp" data-certificate-title="Masaż tkanek głębokich w ujęciu klinicznym" aria-label="Powiększ certyfikat szkolenia: Masaż tkanek głębokich w ujęciu klinicznym">
+              <img src="/img/Kursy_w_WebP_miniatury/Masaż_Tkanek_Głębokich_page-0001.webp" alt="Miniatura certyfikatu: Masaż tkanek głębokich w ujęciu klinicznym" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">lipiec – październik 2020</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/pdtr-wroclaw/">P-DTR</a> Intermediate</h3>
+              <p>Syntonic; prowadzący dr José Palomar. Szkolenie zakończone zdanym egzaminem.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/P-DTR_Rozwijający_page-0001.webp" data-certificate-title="P-DTR Intermediate" aria-label="Powiększ certyfikat szkolenia: P-DTR Intermediate">
+              <img src="/img/Kursy_w_WebP_miniatury/P-DTR_Rozwijający_page-0001.webp" alt="Miniatura certyfikatu: P-DTR Intermediate" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">wrzesień 2019 – luty 2020</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/pdtr-wroclaw/">P-DTR</a> Basic</h3>
+              <p>Syntonic; prowadzący dr José Palomar. Szkolenie zakończone zdanym egzaminem.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/P-DTR_Podstawowy_page-0001.webp" data-certificate-title="P-DTR Basic" aria-label="Powiększ certyfikat szkolenia: P-DTR Basic">
+              <img src="/img/Kursy_w_WebP_miniatury/P-DTR_Podstawowy_page-0001.webp" alt="Miniatura certyfikatu: P-DTR Basic" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">listopad – grudzień 2018</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/pnf-wroclaw/">Kurs podstawowy koncepcji PNF</a></h3>
+              <p>Reha Plus; prowadzący Matthias Schulte.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/PNF_Podstawowy_page-0001.webp" data-certificate-title="Kurs podstawowy koncepcji PNF" aria-label="Powiększ certyfikat szkolenia: Kurs podstawowy koncepcji PNF">
+              <img src="/img/Kursy_w_WebP_miniatury/PNF_Podstawowy_page-0001.webp" alt="Miniatura certyfikatu: Kurs podstawowy koncepcji PNF" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">czerwiec 2018</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/terapia-miesniowo-powieziowa-wroclaw/">Techniki Aktywnego Rozluźniania</a></h3>
+              <p>Szkolenie: Współczesne metody diagnostyki i&nbsp;leczenia dysfunkcji tkanek miękkich; prowadzący dr Jarosław Ciechomski.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Techniki_Aktywnego_Rozluźniania_page-0001.webp" data-certificate-title="Techniki Aktywnego Rozluźniania" aria-label="Powiększ certyfikat szkolenia: Techniki Aktywnego Rozluźniania">
+              <img src="/img/Kursy_w_WebP_miniatury/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Techniki_Aktywnego_Rozluźniania_page-0001.webp" alt="Miniatura certyfikatu: Techniki Aktywnego Rozluźniania" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">marzec 2018</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3><a href="/metody/terapia-miesniowo-powieziowa-wroclaw/">Mięśniowo-powięziowe rozluźnianie</a></h3>
+              <p>Szkolenie: Współczesne metody diagnostyki i&nbsp;leczenia dysfunkcji tkanek miękkich; prowadzący dr Jarosław Ciechomski.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Mięśniowo-powięziowe_rozluźnianie_page-0001.webp" data-certificate-title="Mięśniowo-powięziowe rozluźnianie" aria-label="Powiększ certyfikat szkolenia: Mięśniowo-powięziowe rozluźnianie">
+              <img src="/img/Kursy_w_WebP_miniatury/Współczesne_metody_diagnostyki_i_leczenia_dysfunkcji_tkanej_miękkich,_Mięśniowo-powięziowe_rozluźnianie_page-0001.webp" alt="Miniatura certyfikatu: Mięśniowo-powięziowe rozluźnianie" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">maj 2017</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3>Biomechaniczny model terapii orofacjalnej</h3>
+              <p>Centrum Neurorehabilitacji; prowadzący dr Roman Olejniczak.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/Biomechaniczny_model_terapii_orofacjalnej_page-0001.webp" data-certificate-title="Biomechaniczny model terapii orofacjalnej" aria-label="Powiększ certyfikat szkolenia: Biomechaniczny model terapii orofacjalnej">
+              <img src="/img/Kursy_w_WebP_miniatury/Biomechaniczny_model_terapii_orofacjalnej_page-0001.webp" alt="Miniatura certyfikatu: Biomechaniczny model terapii orofacjalnej" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+        <li>
+          <span class="ff-about-page__period">marzec 2017</span>
+          <div class="ff-about-page__course-row">
+            <div class="ff-about-page__course-description">
+              <h3>Fizjoterapia pacjentów z&nbsp;deficytem centralnego układu nerwowego</h3>
+              <p>Centrum Neurorehabilitacji; prowadzący dr Roman Olejniczak.</p>
+            </div>
+            <a class="ff-about-page__certificate" href="/img/Kursy_w_WebP/Fizjoterapia_pacjentów_z_deficytem_centralnego_układu_nerwowego_page-0001.webp" data-certificate-title="Fizjoterapia pacjentów z deficytem centralnego układu nerwowego" aria-label="Powiększ certyfikat szkolenia: Fizjoterapia pacjentów z deficytem centralnego układu nerwowego">
+              <img src="/img/Kursy_w_WebP_miniatury/Fizjoterapia_pacjentów_z_deficytem_centralnego_układu_nerwowego_page-0001.webp" alt="Miniatura certyfikatu: Fizjoterapia pacjentów z deficytem centralnego układu nerwowego" width="400" height="568" loading="lazy" decoding="async" />
+              <span aria-hidden="true">Powiększ</span>
+            </a>
+          </div>
+        </li>
+      </ol>
+      <p>Wybrane skany certyfikatów można obejrzeć również w&nbsp;sekcji <a href="/#kursy">„Kursy i&nbsp;szkolenia”</a> na stronie głównej.</p>
+    </section>
+
+    <section aria-labelledby="ff-about-gallery">
+      <h2 id="ff-about-gallery" class="ff-content-title">Gabinet i&nbsp;przestrzeń do ćwiczeń</h2>
+      <p>Poniżej możesz zobaczyć gabinet oraz przestrzeń do ćwiczeń wykorzystywane podczas prowadzonej przeze mnie fizjoterapii.</p>
+      <div class="ff-about-page__gallery">
+        <figure>
+          <img
+            src="/img/o-mnie/gabinet-fizjoterapia-wroclaw.webp"
+            srcset="/img/o-mnie/gabinet-fizjoterapia-wroclaw-640.webp 640w, /img/o-mnie/gabinet-fizjoterapia-wroclaw.webp 1280w"
+            sizes="(max-width: 720px) calc(100vw - 40px), 500px"
+            width="1280"
+            height="960"
+            alt="Gabinet fizjoterapeutyczny ze stołem terapeutycznym i miejscem do rozmowy z pacjentem"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Gabinet fizjoterapeutyczny</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="/img/o-mnie/sala-rehabilitacji-wroclaw.webp"
+            srcset="/img/o-mnie/sala-rehabilitacji-wroclaw-640.webp 640w, /img/o-mnie/sala-rehabilitacji-wroclaw.webp 1280w"
+            sizes="(max-width: 720px) calc(100vw - 40px), 500px"
+            width="1280"
+            height="960"
+            alt="Przestrzeń do ćwiczeń rehabilitacyjnych ze sprzętem treningowym, drabinką i matami"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Przestrzeń do ćwiczeń rehabilitacyjnych</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="ff-about-profiles">
+      <h2 id="ff-about-profiles" class="ff-content-title">Moje profile i&nbsp;weryfikacja uprawnień</h2>
+      <ul class="ff-about-page__profiles">
+        <li><a href="https://www.znanylekarz.pl/profil/pawel-kozyra#address-id=1038684" target="_blank" rel="noopener noreferrer">Opinie na ZnanyLekarz</a><span>Profil zawodowy i&nbsp;opinie pacjentów</span></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100085838256435" target="_blank" rel="noopener noreferrer">Fizjo&nbsp;Focus na Facebooku</a><span>Aktualności i&nbsp;kontakt</span></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Fizjo%20Focus%20Fizjoterapia%20-%20Pawe%C5%82%20Kozyra%2C%20Zygmunta%20Wr%C3%B3blewskiego%2025%2C%2051-627%20Wroc%C5%82aw%2C%20Polska&amp;query_place_id=ChIJPRsCtzjpD0cRU27RyAVdQeg" target="_blank" rel="noopener noreferrer">Profil gabinetu w&nbsp;Google</a><span>Lokalizacja i&nbsp;opinie Google</span></li>
+        <li><a href="https://kif.info.pl/rejestr/" target="_blank" rel="noopener noreferrer">Rejestr fizjoterapeutów KIF</a><span>Wyszukaj numer PWZFz 66039</span></li>
+      </ul>
+    </section>
+
+    <CertificateDialog label="Podgląd dokumentu" closeLabel="Zamknij podgląd" />
+  </article>
+</Layout>

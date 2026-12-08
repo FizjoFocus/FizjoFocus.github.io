@@ -1,0 +1,78 @@
+---
+import { homeVisitPrice, householdVisitPrice, officeVisitPrice, travelPrice } from '../../lib/siteIdentity';
+---
+<!-- Sekcja strony głównej: cennik. -->
+<section id="cennik" class="prices">
+    <div class="section-title">
+        <h2>Cennik</h2>
+    </div>
+    <p class="subheader"> Jedna jakość terapii - wybierz wygodną formę wizyty.</p>
+    <div class="prices-box">
+        <div class="prices-box_gabinet">
+            <div class="prices-box_gabinet-title">
+                <h3>W&nbsp;gabinecie</h3>
+            </div>
+            <img src="/icons/medical-clinic-care-svgrepo-com.svg" alt="Ikona szpitala">
+            <div class="line"></div>
+            <div class="prices-box_gabinet-text">
+                <p class="price"><span class="ff-price-main"><span class="ff-price-amount">{officeVisitPrice} zł</span><span class="ff-price-duration">· 60 minut</span></span> <span>Dom Studencki T-22 ul.&nbsp;Wróblewskiego&nbsp;25,
+                        51-627
+                        Wrocław</span></p>
+                <div class="note">
+                    <p>Otrzymujesz:</p>
+                    <ul>
+                        <li>🔍 Dokładną konsultację i&nbsp;analizę problemu</li>
+                        <li>🎯 Indywidualnie dobraną terapię</li>
+                        <li>🏠 Ćwiczenia do samodzielnej pracy w domu</li>
+                        <li>🛡️ Porady, jak zapobiegać nawrotom bólu</li>
+                        <li>💬 Jasne wyjaśnienie planu terapii</li>
+                    </ul>
+                </div>
+            </div>
+            <a class="prices-box_gabinet-btn" href="https://cal.com/fizjofocus/fizjoterapia" target="_blank" rel="noopener noreferrer" aria-label="Sprawdź dostępne terminy w kalendarzu Cal.com (otworzy się w nowej karcie)">
+                Sprawdź dostępność
+            </a>
+        </div>
+        <div class="prices-box_drive">
+            <div class="prices-box_drive-title">
+                <h3>W&nbsp;miejscu wezwania</h3>
+            </div>
+            <img src="/icons/medical-transportation-vehicle-svgrepo-com.svg" alt="Ikona ambulansu">
+            <div class="line"></div>
+            <div class="prices-box_drive-text">
+                <p class="price"><span class="ff-price-main"><span class="ff-price-amount">{homeVisitPrice} zł</span><span class="ff-price-duration">· 60 minut</span></span>
+                    <span>W&nbsp;tym {travelPrice} zł za dojazd. Każdy kolejny domownik: {householdVisitPrice} zł.</span>
+                </p>
+                <div class="note">
+                    <p>Otrzymujesz:</p>
+                    <ul>
+                        <li>🔍 Dokładną konsultację i&nbsp;analizę problemu</li>
+                        <li>🎯 Indywidualnie dobraną terapię</li>
+                        <li>🏠 Ćwiczenia do samodzielnej pracy w&nbsp;domu</li>
+                        <li>🛡️ Porady, jak zapobiegać nawrotom bólu</li>
+                        <li>💬 Jasne wyjaśnienie planu terapii</li>
+                    </ul>
+                </div>
+            </div>
+            <a class="prices-box_drive-btn" href="/wizyty-domowe-wroclaw/">Sprawdź wizyty domowe</a>
+        </div>
+    </div>
+    <div class="prices-text" id="lokalizacje">
+        <h2>Fizjoterapeuta Wrocław Biskupin, Sępolno, Dąbie, Swojczyce, Wojnów, Strachocin</h2>
+
+        <p>Pacjenci mogą skorzystać z&nbsp;&nbsp;izjoterapii stacjonarnie w&nbsp;gabinecie przy ul. Wróblewskiego 25 we Wrocławiu lub umówić wizytę domową z&nbsp;dojazdem fizjoterapeuty. Lokalizacja gabinetu jest dogodna szczególnie dla mieszkańców <strong>Śródmieścia, Dąbia, Biskupina, Sępolna</strong> oraz innych osiedli położonych we wschodniej części Wrocławia.</p>
+
+        <p>Fizjoterapia z&nbsp;dojazdem do pacjenta jest dostępna między innymi na terenie <strong>Karłowic, Kazanowa, Kowal, Osobowic, Pawłowic, Pilczyc, Polanowic, Psiego Pola, Różanki, Strachocina, Swojczyc, Wojnowa, Zakrzowa</strong>.
+        </p>
+
+        <p>Możliwy jest również dojazd do miejscowości położonych w&nbsp;pobliżu Wrocławia, takich jak <strong>Dobrzykowice, Kiełczów, Kiełczówek, Krzyżanowice, Łany, Wilczyce</strong>.
+        </p>
+
+        <p>Wizyta domowa jest wygodnym rozwiązaniem dla osób mających trudności z&nbsp;poruszaniem się, pacjentów po urazach i&nbsp;zabiegach, seniorów, a&nbsp;także osób, które z&nbsp;innych powodów nie mogą przyjechać do gabinetu. Możliwość dojazdu, termin wizyty oraz dokładny zakres terapii są ustalane indywidualnie podczas kontaktu z&nbsp;fizjoterapeutą.</p>
+        <div class="prices-text__visit-cta">
+            <a class="ff-button ff-button--outline" href="/wizyty-domowe-wroclaw/">Dowiedz się więcej o&nbsp;wizytach domowych</a>
+        </div>
+        <p><strong>Sprawdź lokalne informacje:</strong> <a href="/okolice/biskupin-sepolno-dabie-wroclaw/">gabinet dla Biskupina, Sępolna i&nbsp;Dąbia</a>, <a href="/okolice/psie-pole-zakrzow-wroclaw/">wizyty domowe na Psim Polu i&nbsp;Zakrzowie</a> oraz <a href="/okolice/kielczow-wilczyce/">dojazd do Kiełczowa i&nbsp;Wilczyc</a>.</p>
+
+    </div>
+</section>

@@ -1,0 +1,25 @@
+@use '../base/variables' as *;
+
+/* Pasek szybkiego kontaktu i rezerwacji: od telefonu aż do przełączenia na dwurzędowy nav (900px).
+   Przyciski mają 48px wysokości, 18px pionowego paddingu i uwzględniają safe-area. */
+@media (max-width: 899px) {
+  :root { --ff-mobile-cta-height: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  .ff-mobile-contact {display:flex;position:fixed;bottom:0;left:0;right:0;z-index:1001;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);box-shadow:0 -3px 18px rgba(0,0,0,.16);}
+  /* Wąski pasek ma ten sam wygląd primary/outline co pozostałe CTA. */
+  .ff-mobile-contact .ff-button {display:flex;flex:1 1 0;min-width:0;min-height:48px;padding:9px 12px;font-size:.95rem;}
+  .ff-mobile-contact .ff-mobile-contact__call img {width:17px;height:17px;filter:none;}
+  body {padding-bottom:var(--ff-mobile-cta-height);}
+  /* Przycisk powrotu do gory nad mobilnym paskiem kontaktu. */
+  .back-to-top {bottom:calc(var(--ff-mobile-cta-height) + 12px);}
+}
+
+@media(max-width:600px) {
+  .navbar .navbar_small-nav-media {display:flex;width:52px;margin-left:auto;margin-right:16px;}
+  .navbar .navbar_small-nav-media a {display:none;}
+  .navbar .navbar_small-nav-media .ff-nav-phone {display:flex;align-items:center;justify-content:center;width:48px;height:48px;}
+  .navbar .navbar_small-nav-media .ff-nav-phone img {width:26px;height:26px;filter:brightness(0) invert(1);}
+  .ff-contact-cta__inner {grid-template-columns:1fr;}
+  .ff-breadcrumbs {margin:75px auto -75px;font-size:.75rem;}
+  .ff-about-page__intro {grid-template-columns:1fr;}
+  .ff-about-page__intro img {width:min(100%, 300px);max-width:none;height:auto;justify-self:center;margin-inline:auto;}
+}

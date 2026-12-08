@@ -1,0 +1,99 @@
+---
+import { businessPhone, businessPhoneDisplay, homeVisitPrice, householdVisitPrice, officeVisitPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/MethodLayout.astro';
+import '../../styles/pages/local.scss';
+---
+<Layout
+  title="Fizjoterapeuta Kiełczów i Wilczyce – z dojazdem do domu | Fizjo Focus"
+  description={`Fizjoterapia domowa w Kiełczowie i Wilczycach koło Wrocławia. Wizyta 60 minut, ${homeVisitPrice} zł z dojazdem, kolejny domownik ${householdVisitPrice} zł. Umawianie telefoniczne.`}
+>
+  <article class="ff-simple-page ff-local">
+    <header class="ff-local__hero">
+
+      <h1 class="ff-page-title">Fizjoterapia z&nbsp;dojazdem do domu – Kiełczów i&nbsp;Wilczyce</h1>
+      <p class="ff-local__lead">Oferuję wizyty fizjoterapeutyczne w&nbsp;domu pacjenta w&nbsp;<strong>Kiełczowie i&nbsp;Wilczycach</strong>, po wcześniejszym potwierdzeniu adresu i&nbsp;terminu. To rozwiązanie dla osób, które wolą przeprowadzić badanie i&nbsp;ćwiczenia w&nbsp;domu albo mają utrudniony dojazd do Wrocławia.</p>
+      <div class="ff-local__actions">
+        <a class="ff-button ff-button--primary" href={`tel:${businessPhone}`}>Ustal wizytę: {businessPhoneDisplay}</a>
+        <a class="ff-button ff-button--outline" href="/wizyty-domowe-wroclaw/">Informacje o&nbsp;dojeździe</a>
+      </div>
+      <div class="ff-local__facts">
+        <p><strong>{homeVisitPrice}&nbsp;zł</strong><span>Wizyta z&nbsp;dojazdem</span></p>
+        <p><strong>60 minut</strong><span>Czas spotkania</span></p>
+        <p><strong>{householdVisitPrice}&nbsp;zł</strong><span>Kolejny domownik</span></p>
+      </div>
+    </header>
+
+    <section aria-labelledby="ff-kielczow-about">
+      <h2 id="ff-kielczow-about" class="ff-content-title">W&nbsp;jakich sytuacjach warto rozważyć wizytę domową?</h2>
+      <p>Wizyta w&nbsp;domu bywa praktyczna nie tylko po operacji, kiedy poruszanie się jest ograniczone. Może też pomóc ocenić, jak wykonywać ćwiczenia w&nbsp;rzeczywistych warunkach, dobrać aktywność do codziennego funkcjonowania albo omówić zasady bezpiecznego zwiększania obciążeń.</p>
+      <p>Najczęściej pracuję z&nbsp;problemami ortopedycznymi, przewlekłymi lub nawracającymi dolegliwościami i&nbsp;brakiem oczekiwanego postępu rehabilitacji. W&nbsp;zależności od wskazań fizjoterapia może dotyczyć:</p>
+      <ul>
+        <li><a href="/dolegliwosci/rehabilitacja-stopy-i-podudzia-wroclaw/">stopy, stawu skokowego i&nbsp;podudzia</a>, np. po skręceniu lub dłuższym ograniczeniu obciążania;</li>
+        <li><a href="/dolegliwosci/rehabilitacja-biodra-i-miednicy-wroclaw/">biodra i&nbsp;miednicy</a> oraz poprawy sprawności podczas codziennych aktywności;</li>
+        <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">kręgosłupa</a> i&nbsp;nawracających problemów z&nbsp;ruchem;</li>
+        <li>ćwiczeń po zabiegach, jeśli stan zdrowia i&nbsp;zalecenia lekarskie pozwalają na taką formę pracy.</li>
+      </ul>
+      <p>Zakres postępowania ustalam po wywiadzie i&nbsp;badaniu. Przy nowych objawach neurologicznych, znacznej utracie siły lub innych niepokojących objawach może być potrzebna diagnostyka lekarska przed fizjoterapią.</p>
+    </section>
+
+    <section aria-labelledby="ff-kielczow-booking">
+      <h2 id="ff-kielczow-booking" class="ff-content-title">Jak zorganizować dojazd do Kiełczowa lub Wilczyc?</h2>
+      <p>Wizyty poza Wrocławiem umawiam <strong>telefonicznie</strong>. Podczas rozmowy podaj miejscowość, ulicę i&nbsp;krótkie informacje o&nbsp;pacjencie. Dzięki temu mogę sprawdzić realną możliwość dojazdu i&nbsp;zarezerwować odpowiedni czas między spotkaniami.</p>
+      <ol>
+        <li><strong>Ustalamy adres i&nbsp;termin.</strong> Potwierdzam możliwość przyjazdu i&nbsp;cenę przed wizytą.</li>
+        <li><strong>Przygotowujesz miejsce.</strong> Przyda się dostęp do łóżka lub stabilnego krzesła, wygodne ubranie i&nbsp;- jeżeli je masz - wyniki badań albo zalecenia pooperacyjne.</li>
+        <li><strong>Przeprowadzam wizytę.</strong> Zbieram wywiad, badam możliwości ruchowe, dobieram ćwiczenia lub inne postępowanie i&nbsp;omawiam plan na kolejne dni.</li>
+      </ol>
+      <p>Nie trzeba kupować sprzętu do ćwiczeń przed pierwszym spotkaniem. Wiele zaleceń można dopasować do warunków domowych.</p>
+    </section>
+
+    <section aria-labelledby="ff-kielczow-prices">
+      <h2 id="ff-kielczow-prices" class="ff-content-title">Czy dojazd poza Wrocław oznacza wyższą cenę?</h2>
+      <p>Standardowa cena, którą podaję za wizytę domową w&nbsp;uzgodnionym obszarze, wynosi <strong>{homeVisitPrice}&nbsp;zł</strong> i&nbsp;obejmuje <strong>60 minut terapii</strong> oraz dojazd do pacjenta. Czas dojazdu nie jest wliczany do 60 minut terapii. Gdy podczas tej samej wizyty pod jednym adresem korzysta z&nbsp;fizjoterapii następny domownik, płaci <strong>{householdVisitPrice}&nbsp;zł</strong> za osobne, 60-minutowe spotkanie.</p>
+      <p>W&nbsp;Kiełczowie i&nbsp;Wilczycach możliwe bywa także połączenie kilku wizyt u&nbsp;sąsiadów lub osób mieszkających blisko siebie. Jeśli pacjenci wcześniej się porozumieją i&nbsp;przekażą mi adresy, możemy ustalić podział łącznego kosztu dojazdu. Takie rozwiązanie wymaga potwierdzenia terminu i&nbsp;trasy - nie jest automatycznym rabatem.</p>
+      <p>Przyjmuję płatność gotówką lub przelewem BLIK na telefon. Pełną ofertę znajdziesz w&nbsp;<a href="/cennik/">cenniku Fizjo Focus</a>.</p>
+    </section>
+
+    <section aria-labelledby="ff-kielczow-vs">
+      <h2 id="ff-kielczow-vs" class="ff-content-title">Gabinet we Wrocławiu czy fizjoterapia w&nbsp;domu?</h2>
+      <p>Jeśli możesz wygodnie przyjechać i&nbsp;potrzebujesz spotkania w&nbsp;gabinecie, przyjmuję przy ul. Zygmunta Wróblewskiego 25 (Dom Studencki T-22) we Wrocławiu. Wizyta gabinetowa trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł; można ją zarezerwować przez <a href="/umow-wizyte/">kalendarz online</a>.</p>
+      <p>Wizyta domowa ma sens przede wszystkim wtedy, gdy podróż byłaby trudna lub ćwiczenia warto omówić w&nbsp;codziennym otoczeniu. O&nbsp;tym, jaka forma jest odpowiednia, decyduje stan zdrowia oraz cel fizjoterapii.</p>
+    </section>
+
+    <section class="faq ff-local__faq" aria-labelledby="ff-kielczow-faq">
+      <h2 id="ff-kielczow-faq" class="ff-section-title">Najczęstsze pytania – Kiełczów i&nbsp;Wilczyce</h2>
+      <div class="faq_container" id="ff-kielczow-faq-container">
+        <div class="faq_container-item">
+          <h3>Czy dojeżdżasz zarówno do Kiełczowa, jak i&nbsp;do Wilczyc?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy dojeżdżasz zarówno do Kiełczowa, jak i do Wilczyc?" aria-expanded="false" aria-controls="ff-kielczow-faq-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-kielczow-faq-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Tak, obie miejscowości są uwzględnione w&nbsp;moim obszarze dojazdu. Konkretne spotkanie potwierdzam po podaniu adresu i&nbsp;ustaleniu terminu.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Co jeśli wizyty potrzebują dwie osoby pod jednym adresem?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Co jeśli wizyty potrzebują dwie osoby pod jednym adresem?" aria-expanded="false" aria-controls="ff-kielczow-faq-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-kielczow-faq-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Pierwsza osoba płaci {homeVisitPrice}&nbsp;zł, a&nbsp;kolejny domownik {householdVisitPrice}&nbsp;zł. Każda osoba ma własną wizytę trwającą 60 minut.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy można połączyć terminy u&nbsp;sąsiadów?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy można połączyć terminy u sąsiadów?" aria-expanded="false" aria-controls="ff-kielczow-faq-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-kielczow-faq-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Tak, jeśli adresy są blisko i&nbsp;terminy da się połączyć. Szczegóły podziału kosztu dojazdu ustalamy przed pierwszą wizytą.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="ff-local__related" aria-label="Powiązane lokalizacje">
+      <p>Poznaj inne obszary: <a href="/okolice/psie-pole-zakrzow-wroclaw/">Psie Pole i&nbsp;Zakrzów</a> · <a href="/okolice/biskupin-sepolno-dabie-wroclaw/">Biskupin, Sępolno i&nbsp;Dąbie – gabinet</a>.</p>
+    </nav>
+  </article>
+</Layout>

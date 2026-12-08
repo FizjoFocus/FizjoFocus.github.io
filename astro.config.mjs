@@ -16,12 +16,13 @@ function walk(dir) {
 
 // Real commit date per page, so lastmod means something to a crawler
 const lastmod = new Map()
-for (const file of walk(pagesDir).filter(f => f.endsWith('.astro'))) {
+for (const file of walk(pagesDir).filter(f => f.endsWith('.astro') && !/\[.+\]/.test(relative(pagesDir, f)))) {
 	const route = relative(pagesDir, file).replaceAll('\\', '/').replace(/\.astro$/, '')
-	const url = route === 'index' ? `${SITE}/` : `${SITE}/${route}/`
+	const cleanRoute = route.replace(/(^|\/)index$/, '')
+	const url = `${SITE}/${cleanRoute.replace(/\/$/, '')}${cleanRoute ? '/' : ''}`
 	try {
 		const date = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], {
-			encoding: 'utf8',
+			encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
 		}).trim()
 		if (date) lastmod.set(url, date)
 	} catch {
@@ -33,6 +34,7 @@ export default defineConfig({
 	site: SITE,
 	integrations: [
 		sitemap({
+			filter: page => !/\/404(?:\/|\.html)?$/.test(new URL(page).pathname),
 			serialize: item => ({ ...item, lastmod: lastmod.get(item.url) }),
 		}),
 	],

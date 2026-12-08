@@ -1,0 +1,108 @@
+@use '../base/variables' as *;
+
+main {
+    // DOLEGLIOWŚCI
+
+    .aliments {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 16px;
+
+        .aliments-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+
+            .body-map {
+                position: relative;
+                width: 100%;
+                height: min(70vh, 500px);
+
+                // Drawing and hotspot overlay share one box so the circles line up
+                #skeleton,
+                .body-map_drawing {
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    height: min(70vh, 500px);
+                    width: auto;
+                }
+
+                .body-map_drawing {
+                    pointer-events: none;
+                    // Container collapses to 0 on mobile; global img reset would zero this out too
+                    max-width: none;
+                }
+
+                #skeleton {
+                    .hotspot {
+                        fill: rgb(22, 144, 215);
+                        opacity: 0.1;
+                        cursor: pointer;
+                        transition: 0.3s;
+                    }
+
+                    .hotspot:hover,
+                    .hotspot.active {
+                        fill: #1691d7;
+                        opacity: 0.6;
+                    }
+                }
+            }
+
+            .body-info {
+                position: absolute;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%) translateY(20px);
+                width: 330px;
+                padding: 20px;
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+                opacity: 0;
+                pointer-events: none;
+                transition: 0.3s;
+
+                &.active {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                    pointer-events: auto;
+                }
+
+                h3 {
+                    margin: 10px 0;
+                }
+
+                p {
+                    margin-bottom: 15px;
+                }
+
+                a {
+                    color: #1691d7;
+                    font-weight: 600;
+                }
+
+                .body-info-close {
+                    position: absolute;
+                    top: 10px;
+                    right: 14px;
+                    border: none;
+                    background: none;
+                    font-size: 32px;
+                    line-height: 1;
+                    cursor: pointer;
+                    color: #333;
+                }
+            }
+        }
+
+        .body-links {
+            display: none;
+        }
+    }
+
+}

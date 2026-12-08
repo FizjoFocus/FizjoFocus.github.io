@@ -1,0 +1,119 @@
+---
+import Layout from '../../layouts/MethodLayout.astro';
+import { getPoradnikPost } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+const post = getPoradnikPost(Astro.url.pathname)!;
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout title={post.title} description={post.description}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow">Poradnik Fizjo Focus · {post.category}</p>
+      <h1 class="ff-page-title">{post.heading}</h1>
+      <p class="ff-guide__lead">Przy podejrzeniu rwy kulszowej w pierwszej kolejności trzeba sprawdzić, czy nie ma objawów alarmowych. Jeśli ich nie ma, zwykle warto pozostać możliwie aktywnym, ograniczyć czynności silnie nasilające dolegliwości i unikać wielodniowego leżenia w łóżku. Nie istnieje jeden zestaw ćwiczeń odpowiedni dla każdego bólu promieniującego do nogi.</p>
+      <div class="ff-guide__byline">
+        <a href="/o-mnie/" aria-label="Poznaj autora artykułu"><img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="54" height="72" loading="lazy" decoding="async" /></a>
+        <div>
+          <strong><a href="/o-mnie/">mgr Paweł Kozyra</a></strong>
+          <span>Fizjoterapeuta · PWZFz 66039</span>
+          <span>Opublikowano: <time datetime={post.published}>{formatDate(post.published)} r.</time> · ok. {post.minutes} min czytania</span>
+        </div>
+      </div>
+    </header>
+    <aside class="ff-guide__summary" aria-labelledby="skrot-title">
+      <h2 id="skrot-title" class="ff-content-title">W skrócie</h2>
+      <p><strong>Nowe zaburzenia oddawania moczu lub stolca, drętwienie krocza albo ciężkie czy narastające osłabienie obu nóg wymagają natychmiastowej oceny na SOR.</strong> Nie czekaj na rehabilitację.</p>
+      <p>Jeśli nie ma objawów alarmowych, krótkie odcinki tolerowanej aktywności przeplatane odpoczynkiem są zwykle rozsądniejsze niż długotrwałe unieruchomienie.</p>
+    </aside>
+    <nav class="ff-guide__toc" aria-label="Spis treści">
+      <strong>W&nbsp;tym artykule:</strong>
+      <a href="#bezpieczenstwo">Kiedy trzeba pilnie zgłosić się do lekarza?</a>
+      <a href="#objawy">Jakie objawy mogą sugerować rwę kulszową?</a>
+      <a href="#aktywnosc">Czy w pierwszych dniach należy leżeć?</a>
+      <a href="#dom">Jak zorganizować dzień, aby niepotrzebnie nie nasilać objawów?</a>
+      <a href="#konsultacja">Kiedy umówić badanie i&nbsp;czy potrzebny jest rezonans?</a>
+      <a href="#faq">Najczęstsze pytania</a>
+    </nav>
+    <section class="ff-guide__safety" id="bezpieczenstwo" aria-labelledby="bezpieczenstwo-title">
+      <h2 id="bezpieczenstwo-title" class="ff-content-title">Kiedy trzeba pilnie zgłosić się do lekarza?</h2>
+      <p>Natychmiast udaj się na SOR (lub wezwij 112/999, gdy nie możesz bezpiecznie dotrzeć), jeżeli pojawia się nowa trudność w&nbsp;rozpoczęciu oddawania moczu, zatrzymanie moczu, utrata kontroli nad pęcherzem lub stolcem, zaburzenie czucia w&nbsp;okolicy krocza albo ciężkie lub narastające osłabienie obu nóg. Nowe objawy rwy po obu stronach również wymagają pilnej oceny. Mogą to być objawy zespołu ogona końskiego.</p>
+      <p>Nowe lub narastające osłabienie jednej kończyny, np. opadająca stopa, wymaga pilnej konsultacji lekarskiej. Przy silnym bólu po poważnym urazie, gorączce z&nbsp;bólem kręgosłupa lub wyraźnym pogorszeniu stanu ogólnego także potrzebna jest pilna diagnostyka.</p>
+    </section>
+    <section id="objawy" aria-labelledby="objawy-title">
+      <h2 id="objawy-title" class="ff-content-title">Jakie objawy mogą sugerować rwę kulszową?</h2>
+      <p>Rwa kulszowa to potoczne określenie bólu promieniującego wzdłuż kończyny dolnej związanego z&nbsp;podrażnieniem struktur nerwowych, często korzenia nerwowego w&nbsp;dolnym odcinku kręgosłupa. Ból może sięgać podudzia i&nbsp;stopy, a&nbsp;czasem występują mrowienie lub zmiany czucia.</p>
+      <p>Nie każdy ból pośladka i&nbsp;uda jest rwą. Badanie uwzględnia między innymi rozkład objawów, siłę, czucie, odruchy i&nbsp;reakcję na ruch. Sam opis rezonansu nie wystarcza do ustalenia, co powoduje dolegliwości.</p>
+    </section>
+    <section id="aktywnosc" aria-labelledby="aktywnosc-title">
+      <h2 id="aktywnosc-title" class="ff-content-title">Czy w&nbsp;pierwszych dniach należy leżeć?</h2>
+      <p>Odpoczynek w&nbsp;wygodnej pozycji może przynieść chwilową ulgę, ale wielodniowe leżenie nie jest standardowym zaleceniem przy niepowikłanym bólu krzyża lub rwie. Spróbuj przeplatać odpoczynek z&nbsp;krótkimi odcinkami ruchu, które jesteś w&nbsp;stanie tolerować.</p>
+      <p>Nie musisz od razu wracać do treningu, długich spacerów czy przenoszenia ciężarów. Celem jest utrzymanie możliwej aktywności, a&nbsp;nie przełamywanie każdego objawu. Jeśli nowe drętwienie lub osłabienie się nasila, przerwij ćwiczenia i&nbsp;skonsultuj się z&nbsp;lekarzem.</p>
+    </section>
+    <section id="dom" aria-labelledby="dom-title">
+      <h2 id="dom-title" class="ff-content-title">Jak zorganizować dzień, aby niepotrzebnie nie nasilać objawów?</h2>
+      <ul>
+        <li>Zmieniaj pozycję w&nbsp;miarę potrzeb. Nie istnieje jedna obowiązkowa pozycja do siedzenia lub spania.</li>
+        <li>Podziel zadania na krótsze części. Jeżeli spacer jest dobrze tolerowany, zacznij od krótkiego odcinka.</li>
+        <li>Na jakiś czas zmodyfikuj czynności, po których ból wyraźnie się nasila, zamiast całkowicie rezygnować z&nbsp;ruchu.</li>
+        <li>Nie stosuj agresywnego rozciągania nerwu ani forsownych ćwiczeń znalezionych w&nbsp;internecie.</li>
+      </ul>
+      <p>Jeżeli potrzebujesz leków przeciwbólowych, ustal ich dobór z&nbsp;lekarzem lub farmaceutą, zwłaszcza jeśli masz inne choroby albo przyjmujesz leki na stałe.</p>
+    </section>
+    <section id="konsultacja" aria-labelledby="konsultacja-title">
+      <h2 id="konsultacja-title" class="ff-content-title">Kiedy umówić badanie i&nbsp;czy potrzebny jest rezonans?</h2>
+      <p>Jeżeli ból ogranicza codzienne funkcjonowanie, nawraca lub nie poprawia się, warto skorzystać z&nbsp;oceny klinicznej. W&nbsp;typowej sytuacji bez objawów alarmowych obrazowanie nie jest rutynowym pierwszym krokiem. O&nbsp;potrzebie badania decyduje to, czy jego wynik może zmienić postępowanie.</p>
+      <p>Fizjoterapia po odpowiedniej ocenie może obejmować edukację, stopniową aktywność i&nbsp;indywidualnie dobrane ćwiczenia. Techniki manualne mogą być dodatkiem, a&nbsp;nie zastępstwem całego programu. Więcej informacji znajduje się na stronie <a href="/dolegliwosci/rwa-kulszowa-wroclaw/">rwa kulszowa – rehabilitacja we Wrocławiu</a>.</p>
+    </section>
+    <section class="faq ff-guide__faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="ff-section-title">Najczęstsze pytania</h2>
+      <div class="faq_container" id="faq-title-container">
+        <div class="faq_container-item">
+          <h3>Czy rwa kulszowa zawsze oznacza przepuklinę dysku?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy rwa kulszowa zawsze oznacza przepuklinę dysku?" aria-expanded="false" aria-controls="faq-title-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Różne mechanizmy mogą powodować ból promieniujący, a&nbsp;wynik obrazowania trzeba zestawić z&nbsp;badaniem.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy każdy pacjent musi wykonywać przeprosty?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy każdy pacjent musi wykonywać przeprosty?" aria-expanded="false" aria-controls="faq-title-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Kierunek i&nbsp;intensywność ćwiczeń dobiera się do objawów oraz reakcji na ruch.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy silny ból oznacza trwałe uszkodzenie nerwu?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy silny ból oznacza trwałe uszkodzenie nerwu?" aria-expanded="false" aria-controls="faq-title-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie zawsze. Szczególnej uwagi wymagają nowe zaburzenia siły, czucia i&nbsp;kontroli pęcherza lub jelit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ff-guide__references" aria-labelledby="zrodla-title">
+      <h2 id="zrodla-title" class="ff-content-title">Źródła i&nbsp;sposób ich interpretacji</h2>
+      <ol>
+        <li><a href="https://www.nice.org.uk/guidance/ng59/chapter/recommendations" target="_blank" rel="noopener noreferrer">NICE NG59 – ból krzyża i&nbsp;rwa kulszowa</a> – zalecenia dla osób z&nbsp;bólem krzyża lub rwą kulszową, nie dla każdego rodzaju bólu.</li>
+        <li><a href="https://www.nhs.uk/conditions/sciatica/" target="_blank" rel="noopener noreferrer">NHS – Sciatica</a> – praktyczne informacje dotyczące aktywności i&nbsp;objawów alarmowych.</li>
+      </ol>
+      <p class="ff-guide__disclaimer">Artykuł ma charakter edukacyjny, nie służy do samodzielnej diagnozy i&nbsp;nie zastępuje indywidualnej konsultacji medycznej. Informacje organizacyjne mogą ulec zmianie.</p>
+    </section>
+    <aside class="ff-guide__author" aria-label="Informacje o autorze">
+      <img src="/img/Zdjęcie_profilowe_small.webp" width="84" height="112" alt="mgr Paweł Kozyra – fizjoterapeuta" loading="lazy" decoding="async" />
+      <div><strong>mgr Paweł Kozyra</strong><p>Fizjoterapeuta, PWZFz 66039. Absolwent AWF we Wrocławiu. Zawodowo pracuję od 2018 roku, prowadząc fizjoterapię w&nbsp;gabinecie i&nbsp;podczas wizyt domowych.</p><a href="/o-mnie/">Więcej o&nbsp;moim wykształceniu i&nbsp;doświadczeniu</a></div>
+    </aside>
+    <nav class="ff-guide__bottom-links" aria-label="Powiązane strony">
+      <a href="/dolegliwosci/rwa-kulszowa-wroclaw/">Rwa kulszowa – objawy i&nbsp;rehabilitacja</a>
+      <a href="/dolegliwosci/dyskopatia-ledzwiowa-wroclaw/">Dyskopatia lędźwiowa</a>
+      <a href="/cennik/">Cennik wizyt</a>
+      <a href="/umow-wizyte/">Umów wizytę w&nbsp;gabinecie</a>
+      <a href="/poradnik/">Wróć do poradnika</a>
+    </nav>
+  </article>
+</Layout>

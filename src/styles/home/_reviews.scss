@@ -1,0 +1,206 @@
+@use '../base/variables' as *;
+
+main {
+    // OPINIE
+
+    .reviews {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 0 16px;
+
+        .carousel-container {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.98), rgba(245, 249, 252, 0.9));
+            width: 100%;
+            max-width: 880px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+
+            .carousel-track {
+                display: flex;
+                align-items: stretch; // Jednakowa wysokość wszystkich slajdów.
+                transition: transform 0.3s ease;
+            }
+
+            .carousel-slide {
+                position: relative;
+                display: flex;
+                flex: 0 0 100%;
+                min-height: 260px;
+                min-width: 100%;
+                padding: 16px 20px 24px;
+                line-height: 1.5;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                text-align: center;
+
+                p {
+                    font-size: 0.95rem;
+                    line-height: 1.6;
+                    max-width: 42ch;
+                    margin: 0 auto 4px;
+                }
+
+                .review-name {
+                    margin-top: auto; // Podpis zawsze pod opinią, przy dole slajdu.
+                    padding-top: 20px;
+                    font-size: 0.95rem;
+                    letter-spacing: 0.3px;
+                    font-weight: 600;
+                    align-items: center;
+                    opacity: 0.85;
+                }
+
+                .ff-review-source {
+                    min-height: 3.75rem; // Stałe miejsce na źródło, również gdy zawija się na telefonie.
+                }
+
+                .review-name::before {
+                    content: '— ';
+                }
+
+                .review-stars {
+                    margin-bottom: 12px;
+                    font-size: 1.8rem;
+                    letter-spacing: 2px;
+                    color: #d4af37;
+                    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+                }
+            }
+            .carousel-slide::before {
+                content: '“';
+                font-size: 4rem;
+                color: rgba($color-primary, 0.15);
+                position: absolute;
+                top: 10px;
+                left: 20px;
+                font-family: serif;
+            }
+        }
+
+        button.prev,
+        button.next {
+            position: absolute;
+            bottom: 0;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: none;
+            background: none;
+            cursor: pointer;
+
+            img {
+                width: 100%;
+                height: auto;
+                transition: transform 0.3s ease;
+            }
+        }
+
+        button.prev {
+            left: 10px;
+        }
+
+        button.next {
+            right: 10px;
+        }
+
+        button.prev img:hover,
+        button.next img:hover {
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 0;
+        }
+
+        .carousel-dot {
+            // Zwięzły cel dotykowy 32 px (powyżej minimum WCAG 24 px); widoczna kropka ma 8 px.
+            position: relative;
+            display: grid;
+            place-items: center;
+            flex: 0 0 32px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+
+            &::before {
+                content: '';
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: rgba($color-primary, 0.3);
+                transition: background-color 0.3s ease, transform 0.3s ease;
+            }
+        }
+
+        .carousel-dot.active::before {
+            background: rgba($color-primary, 1);
+            transform: scale(1.3);
+        }
+
+        // Telefon: nagłówek i pełna opinia zajmują mniej miejsca.
+        // Strzałki i kropki w jednym rzędzie; bez zmiany wysokości przy zmianie slajdu.
+        @media (max-width: 767px) {
+            .ff-reviews-voices-title {
+                margin-bottom: 4px;
+                padding-block: 4px;
+            }
+
+            .carousel-container {
+                margin-top: 6px;
+            }
+
+            .carousel-container .carousel-slide {
+                min-height: 0;
+                padding: 12px 14px 10px;
+
+                .review-stars { margin-bottom: 8px; }
+                .review-name { padding-top: 12px; }
+                .ff-review-source {
+                    min-height: 0;
+                    margin: 4px auto 0;
+                }
+            }
+
+            .carousel-dots {
+                min-height: 48px;
+                align-items: center;
+                padding: 4px 44px;
+                gap: 2px;
+            }
+
+            button.prev,
+            button.next {
+                bottom: 4px;
+                width: 40px;
+                height: 40px;
+                transform: none;
+            }
+
+            button.prev { left: 4px; }
+            button.next { right: 4px; }
+        }
+
+        // Niskie telefony: ograniczamy luzy i interlinię, nie przycinamy tekstu.
+        @media (max-width: 767px) and (max-height: 640px) {
+            .carousel-container .carousel-slide {
+                padding: 8px 12px;
+                p { font-size: 0.95rem; line-height: 1.45; }
+                .review-stars { font-size: 1.6rem; margin-bottom: 4px; }
+                .review-name { padding-top: 8px; }
+                .ff-review-source { font-size: 0.82rem; }
+            }
+        }
+    }
+
+}

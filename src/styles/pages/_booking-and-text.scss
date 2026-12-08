@@ -1,0 +1,13 @@
+@use '../base/variables' as *;
+
+/* Listy opisowe na podstronach, bez menu i kafelków nawigacyjnych. */
+.methods-text-content li, .aliments-text-content li, .therapies-text-content li,
+.methods-text-main li, .aliments-text-main li, .therapies-text-main li {text-align:justify;}
+
+.ff-booking-page .contact-box_booking {display:flex;flex-direction:column;padding:12px 0 20px;width:100%;max-width:none;min-width:0;}
+.ff-booking-page .contact-box_booking-title {font-size:1.25rem;text-align:center;color:#24394b;}
+.ff-booking-page .contact-box_booking-note {text-align:center;margin:8px 0 16px;}
+.ff-booking-page .contact-box_booking-frame {position:relative;min-height:600px;}
+.ff-booking-page #cal-inline {min-height:600px;width:100%;}
+.ff-booking-page .contact-box_booking-status {position:absolute;inset:0;display:flex;justify-content:center;align-items:center;text-align:center;background:#fff;color:#53677a;}
+.ff-booking-page .contact-box_booking-status[hidden] {display:none;}

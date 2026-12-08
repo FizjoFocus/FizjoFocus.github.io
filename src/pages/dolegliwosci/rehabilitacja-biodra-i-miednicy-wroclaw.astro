@@ -1,108 +1,16 @@
 ---
-    import Layout from '../../layouts/alimentslayout.astro';
+    import Layout from '../../layouts/ConditionLayout.astro';
 ---
 
 <Layout
   title="Rehabilitacja biodra i miednicy Wrocław | Fizjo Focus"
   description="Rehabilitacja biodra i miednicy we Wrocławiu. Pomoc przy bólu biodra, zmianach zwyrodnieniowych, urazach, przeciążeniach i po operacji."
-  schema='
-{
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-  "url": "https://www.fizjofocus.com/",
-  "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-  "image": [
-    "https://www.fizjofocus.com/img/og/og-image.png"
-  ],
-  "telephone": "+48661228200",
-  "priceRange": "200 PLN",
-  "founder": {
-    "@type": "Person",
-    "name": "Paweł Kozyra",
-    "jobTitle": "Fizjoterapeuta"
-  },
-  "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-    "addressLocality": "Wrocław",
-    "postalCode": "51-657",
-    "addressCountry": "PL"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 51.1039253, 
-    "longitude": 17.0862946
-  },
-  "areaServed": {
-    "@type": "City",
-    "name": "Wrocław"
-  },
-  "medicalSpecialty": [
-    "Physiotherapy"
-  ],
-  "availableService": [
-    {
-      "@type": "MedicalTherapy",
-      "name": "Rehabilitacja biodra"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Rehabilitacja miednicy"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Terapia bólu biodra"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Rehabilitacja choroby zwyrodnieniowej stawu biodrowego"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Rehabilitacja konfliktu udowo-panewkowego FAI"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Rehabilitacja po endoprotezoplastyce biodra"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Rehabilitacja po artroskopii biodra"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Rehabilitacja po urazach biodra i miednicy"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Terapia manualna"
-    },
-    {
-      "@type": "MedicalTherapy",
-      "name": "Ćwiczenia indywidualne"
-    }
-  ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-    ],
-    "opens": "07:00",
-    "closes": "21:00"
-  }
-} '
 >
 
 <section class="aliments-page-detail">
     <div class="container">
         <header class="aliments-page-header">
-            <h1>Rehabilitacja biodra i&nbsp;miednicy Wrocław</h1>
+            <h1 class="ff-page-title">Rehabilitacja biodra i&nbsp;miednicy Wrocław</h1>
         </header>
 
         <div class="aliments-text-main">           
@@ -112,7 +20,7 @@
 
             <p>Rehabilitacja biodra i&nbsp;miednicy w&nbsp;gabinecie Fizjo&nbsp;Focus we Wrocławiu rozpoczyna się od rozmowy oraz badania funkcjonalnego. Ocenie podlega nie tylko miejsce występowania bólu, ale również ruchomość biodra i&nbsp;kręgosłupa, siła mięśniowa, stabilizacja miednicy, sposób chodzenia, równowaga oraz reakcja organizmu na określone ruchy i&nbsp;obciążenia.</p>
 
-            <p>Na podstawie badania dobieram odpowiednie <a href="/#metody">metody terapii</a> oraz ćwiczenia. Celem postępowania może być zmniejszenie dolegliwości, odzyskanie swobody ruchu, poprawa siły i&nbsp;stabilizacji oraz przygotowanie pacjenta do bezpiecznego powrotu do codziennych obowiązków, pracy albo sportu.</p>
+            <p>Na podstawie badania dobieram ćwiczenia i&nbsp;techniki fizjoterapii, np. elementy <a href="/metody/dns-wroclaw/">metody DNS</a> lub <a href="/metody/trening-rehabilitacyjny-wroclaw/">treningu rehabilitacyjnego</a>. Celem postępowania może być zmniejszenie dolegliwości, odzyskanie swobody ruchu, poprawa siły i&nbsp;stabilizacji oraz przygotowanie pacjenta do bezpiecznego powrotu do codziennych obowiązków, pracy albo sportu.</p>
         </div>
 
         <div class="cta-block">
@@ -120,7 +28,7 @@
                 <p class="cta-block_title">Odczuwasz ból biodra, pachwiny lub miednicy?</p>
                 <p class="cta-block_text">Umów konsultację fizjoterapeutyczną we Wrocławiu.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
@@ -128,7 +36,7 @@
         <div class="aliments-content">
             <div class="aliments-text-content">
                 <div class="section-title">
-                    <h2>Kiedy warto zgłosić się na rehabilitację biodra i&nbsp;miednicy?</h2>
+                    <h2 class="ff-content-title">Kiedy warto zgłosić się na rehabilitację biodra i&nbsp;miednicy?</h2>
                 </div>
 
                 <p class="small-header">Konsultację z&nbsp;fizjoterapeutą warto rozważyć, gdy występują:</p>
@@ -162,7 +70,7 @@
 
         <nav class="conditions-nav" id="problemy-biodra">
             <div class="conditions-nav_header">
-                <h2>Problemy biodra leczone w&nbsp;gabinecie</h2>
+                <h2 class="ff-content-title">Problemy biodra leczone w&nbsp;gabinecie</h2>
                 <p>
                     Wybierz problem, z&nbsp;którym się zmagasz, aby przejść do informacji o&nbsp;rehabilitacji.
                 </p>
@@ -290,7 +198,7 @@
         <div class="aliments-content">
             <div class="aliments-text-content" >
                 <div class="section-title" id="niespecyficzny-bol-biodra">
-                    <h2>Niespecyficzny ból biodra</h2>
+                    <h2 class="ff-content-title">Niespecyficzny ból biodra</h2>
                 </div>
 
                 <p>Nie każdy ból biodra można jednoznacznie przypisać jednej uszkodzonej strukturze. Dolegliwości mogą wynikać ze współistnienia ograniczonej ruchomości, zmniejszonej siły, przeciążenia tkanek, zmiany poziomu aktywności oraz sposobu wykonywania codziennych czynności.</p>
@@ -316,7 +224,7 @@
                 </a>
 
                 <div class="section-title" id="koksartroza">
-                    <h2>Choroba zwyrodnieniowa stawu biodrowego – koksartroza</h2>
+                    <h2 class="ff-content-title">Choroba zwyrodnieniowa stawu biodrowego – koksartroza</h2>
                 </div>
 
                 <p>Choroba zwyrodnieniowa stawu biodrowego wiąże się ze zmianami chrząstki stawowej i&nbsp;innych struktur tworzących staw. Dolegliwości mogą rozwijać się stopniowo i&nbsp;z&nbsp;czasem coraz bardziej ograniczać codzienną aktywność.</p>
@@ -343,7 +251,7 @@
                 </a>
 
                 <div class="section-title" id="konflikt-udowo-panewkowy-fai">
-                    <h2>Konflikt udowo-panewkowy – FAI</h2>
+                    <h2 class="ff-content-title">Konflikt udowo-panewkowy – FAI</h2>
                 </div>
 
                 <p>Konflikt udowo-panewkowy, określany skrótem FAI, jest związany z&nbsp;budową kości tworzących staw biodrowy. W&nbsp;zależności od rodzaju zmiany może dotyczyć okolicy głowy i&nbsp;szyjki kości udowej, panewki albo obu tych obszarów.</p>
@@ -372,7 +280,7 @@
                 </a>
 
                 <div class="section-title" id="uszkodzenie-obrabka-stawu-biodrowego">
-                    <h2>Uszkodzenie obrąbka stawu biodrowego</h2>
+                    <h2 class="ff-content-title">Uszkodzenie obrąbka stawu biodrowego</h2>
                 </div>
 
                 <p>Obrąbek jest pierścieniem tkanki znajdującym się wokół panewki stawu biodrowego. Pomaga stabilizować staw i&nbsp;utrzymywać głowę kości udowej w&nbsp;panewce.</p>
@@ -400,7 +308,7 @@
                 </a>
 
                 <div class="section-title" id="zespol-bolowy-kretarza-wiekszego">
-                    <h2>Zespół bólowy krętarza większego i&nbsp;tendinopatia mięśni pośladkowych</h2>
+                    <h2 class="ff-content-title">Zespół bólowy krętarza większego i&nbsp;tendinopatia mięśni pośladkowych</h2>
                 </div>
 
                 <p>Ból po bocznej stronie biodra jest często określany jako zapalenie kaletki krętarzowej. W&nbsp;wielu przypadkach dolegliwości są jednak związane również ze ścięgnami mięśni pośladkowych oraz sposobem ich obciążania.</p>
@@ -428,10 +336,10 @@
                 </a>
 
                 <div class="section-title" id="tendinopatia-miesnia-biodrowo-ledzwiowego">
-                    <h2>Tendinopatia mięśnia biodrowo-lędźwiowego</h2>
+                    <h2 class="ff-content-title">Tendinopatia mięśnia biodrowo-lędźwiowego</h2>
                 </div>
 
-                <p>Mięsień biodrowo-lędźwiowy jest jednym z głównych zginaczy biodra. Jego ścięgno może być przeciążane podczas biegania, kopania, chodzenia pod górę, ćwiczeń brzucha oraz wielokrotnego unoszenia nogi.</p>
+                <p>Mięsień biodrowo-lędźwiowy jest jednym z&nbsp;głównych zginaczy biodra. Jego ścięgno może być przeciążane podczas biegania, kopania, chodzenia pod górę, ćwiczeń brzucha oraz wielokrotnego unoszenia nogi.</p>
 
                 <p class="small-header">Dolegliwości zwykle występują z&nbsp;przodu biodra lub w&nbsp;pachwinie. Mogą nasilać się podczas:</p>
 
@@ -446,14 +354,14 @@
 
                 <p>Rehabilitacja może obejmować czasową modyfikację obciążeń, stopniowane ćwiczenia zginaczy biodra, poprawę siły mięśni pośladkowych i&nbsp;tułowia oraz pracę nad kontrolą ruchu.</p>
 
-                <p>Sam ból w pachwinie nie wystarcza jednak do rozpoznania przeciążenia mięśnia biodrowo-lędźwiowego. Podobne objawy mogą występować przy problemach wewnątrz stawu biodrowego, przepuklinie, zmianach w&nbsp;obrębie narządów wewnętrznych lub innych schorzeniach wymagających diagnostyki lekarskiej.</p>
+                <p>Sam ból w&nbsp;pachwinie nie wystarcza jednak do rozpoznania przeciążenia mięśnia biodrowo-lędźwiowego. Podobne objawy mogą występować przy problemach wewnątrz stawu biodrowego, przepuklinie, zmianach w&nbsp;obrębie narządów wewnętrznych lub innych schorzeniach wymagających diagnostyki lekarskiej.</p>
 
                 <a href="#problemy-biodra" class="back-to-nav">
                     ↑ Wróć do listy problemów
                 </a>
 
                 <div class="section-title" id="biodro-trzaskajace">
-                    <h2>Biodro trzaskające</h2>
+                    <h2 class="ff-content-title">Biodro trzaskające</h2>
                 </div>
 
                 <p>Biodro trzaskające objawia się wyczuwalnym lub słyszalnym przeskakiwaniem podczas poruszania nogą. Trzask może występować z&nbsp;przodu, po bocznej stronie albo wewnątrz stawu.</p>
@@ -478,10 +386,10 @@
                 </a>
 
                 <div class="section-title" id="przeciazenie-przywodzicieli-bol-pachwiny">
-                    <h2>Przeciążenie mięśni przywodzicieli i&nbsp;ból pachwiny</h2>
+                    <h2 class="ff-content-title">Przeciążenie mięśni przywodzicieli i&nbsp;ból pachwiny</h2>
                 </div>
 
-                <p>Mięśnie przywodziciele znajdują się po wewnętrznej stronie uda i&nbsp;uczestniczą w stabilizowaniu miednicy oraz wykonywaniu ruchów bocznych. Są intensywnie obciążane w&nbsp;piłce nożnej, sportach rakietowych, bieganiu, jeździe na łyżwach i&nbsp;dyscyplinach wymagających szybkiej zmiany kierunku.</p>
+                <p>Mięśnie przywodziciele znajdują się po wewnętrznej stronie uda i&nbsp;uczestniczą w&nbsp;stabilizowaniu miednicy oraz wykonywaniu ruchów bocznych. Są intensywnie obciążane w&nbsp;piłce nożnej, sportach rakietowych, bieganiu, jeździe na łyżwach i&nbsp;dyscyplinach wymagających szybkiej zmiany kierunku.</p>
 
                 <p class="small-header">Objawy mogą obejmować:</p>
 
@@ -506,7 +414,7 @@
                 </a>
 
                 <div class="section-title" id="tendinopatia-kulszowo-goleniowych">
-                    <h2>Tendinopatia bliższego przyczepu mięśni kulszowo-goleniowych</h2>
+                    <h2 class="ff-content-title">Tendinopatia bliższego przyczepu mięśni kulszowo-goleniowych</h2>
                 </div>
 
                 <p>Ścięgna mięśni tylnej części uda przyczepiają się do guza kulszowego w&nbsp;dolnej części miednicy. Mogą być przeciążane podczas biegania, sprintu, skłonów, martwego ciągu oraz długiego siedzenia.</p>
@@ -531,7 +439,7 @@
                 </a>
 
                 <div class="section-title" id="naciagniecie-naderwanie-miesni-biodra">
-                    <h2>Naciągnięcie i&nbsp;naderwanie mięśni okolicy biodra</h2>
+                    <h2 class="ff-content-title">Naciągnięcie i&nbsp;naderwanie mięśni okolicy biodra</h2>
                 </div>
 
                 <p>Do naciągnięcia lub naderwania mięśnia może dojść podczas sprintu, gwałtownej zmiany kierunku, kopnięcia, poślizgnięcia albo wykonania ruchu przekraczającego aktualne możliwości tkanek.</p>
@@ -557,7 +465,7 @@
                 </a>
 
                 <div class="section-title" id="dysplazja-stawu-biodrowego">
-                    <h2>Dysplazja stawu biodrowego</h2>
+                    <h2 class="ff-content-title">Dysplazja stawu biodrowego</h2>
                 </div>
 
                 <p>Dysplazja biodra oznacza nieprawidłową budowę panewki, która jest zbyt płytka i&nbsp;nie zapewnia odpowiedniego podparcia głowie kości udowej. Może prowadzić do przeciążenia obrąbka i&nbsp;chrząstki oraz sprzyjać wcześniejszemu rozwojowi zmian zwyrodnieniowych.</p>
@@ -573,7 +481,7 @@
                     <li>stopniowe pogarszanie funkcji stawu.</li> 
                 </ul>
 
-                <p>Fizjoterapia nie zmienia budowy kości, ale może pomagać w poprawie siły, kontroli miednicy, stabilizacji i&nbsp;sposobu obciążania kończyny.</p>
+                <p>Fizjoterapia nie zmienia budowy kości, ale może pomagać w&nbsp;poprawie siły, kontroli miednicy, stabilizacji i&nbsp;sposobu obciążania kończyny.</p>
 
                 <p>Przy nasilonych objawach lub wyraźnej niestabilności potrzebna jest konsultacja ortopedyczna. Część pacjentów wymaga operacji poprawiającej ustawienie panewki, po której prowadzona jest wieloetapowa rehabilitacja.</p>
 
@@ -582,7 +490,7 @@
                 </a>
                 <!-- tu zacząć jałowa martwica strona 7 -->
                 <div class="section-title" id="jalowa-martwica-glowy-kosci-udowej">
-                    <h2>Jałowa martwica głowy kości udowej</h2>
+                    <h2 class="ff-content-title">Jałowa martwica głowy kości udowej</h2>
                 </div>
 
                 <p>Jałowa martwica, nazywana również osteonekrozą, rozwija się wskutek zaburzenia dopływu krwi do głowy kości udowej. Z&nbsp;czasem może prowadzić do osłabienia i&nbsp;zapadania się powierzchni stawowej.</p>
@@ -607,7 +515,7 @@
                 </a>
 
                 <div class="section-title" id="bol-stawow-krzyzowo-biodrowych">
-                    <h2>Ból okolicy stawów krzyżowo-biodrowych</h2>
+                    <h2 class="ff-content-title">Ból okolicy stawów krzyżowo-biodrowych</h2>
                 </div>
 
                 <p>Stawy krzyżowo-biodrowe łączą kość krzyżową z&nbsp;miednicą. Ból w&nbsp;ich okolicy jest najczęściej odczuwany w&nbsp;dolnej części pleców lub górnej części pośladka, zwykle po jednej stronie.</p>
@@ -636,7 +544,7 @@
                 </a>
 
                 <div class="section-title" id="bol-spojenia-lonowego">
-                    <h2>Ból spojenia łonowego i&nbsp;okolicy przedniej części miednicy</h2>
+                    <h2 class="ff-content-title">Ból spojenia łonowego i&nbsp;okolicy przedniej części miednicy</h2>
                 </div>
 
                 <p>Spojenie łonowe znajduje się w&nbsp;przedniej części miednicy. Dolegliwości w&nbsp;tej okolicy mogą rozwijać się w&nbsp;wyniku przeciążenia, urazu, intensywnego uprawiania sportu, ciąży albo problemów obejmujących mięśnie przywodziciele i&nbsp;ścianę brzucha.</p>
@@ -663,7 +571,7 @@
                 </a>
 
                 <div class="section-title" id="bol-obreczy-miednicznej">
-                    <h2>Ból obręczy miednicznej w&nbsp;ciąży i&nbsp;po porodzie</h2>
+                    <h2 class="ff-content-title">Ból obręczy miednicznej w&nbsp;ciąży i&nbsp;po porodzie</h2>
                 </div>
 
                 <p>Ból obręczy miednicznej związany z&nbsp;ciążą może być odczuwany w&nbsp;okolicy spojenia łonowego, stawów krzyżowo-biodrowych, pachwin, bioder i&nbsp;ud.</p>
@@ -689,7 +597,7 @@
                 </a>
 
                 <div class="section-title" id="bol-kosci-ogonowej">
-                    <h2>Ból kości ogonowej</h2>
+                    <h2 class="ff-content-title">Ból kości ogonowej</h2>
                 </div>
 
                 <p>Ból kości ogonowej, określany jako kokcygodynia, może pojawić się po upadku, urazie, porodzie albo długotrwałym siedzeniu na twardej powierzchni. Czasami rozwija się bez wyraźnego zdarzenia.</p>
@@ -714,7 +622,7 @@
                 </a>
 
                 <div class="section-title" id="zwichniecie-stawu-biodrowego">
-                    <h2>Zwichnięcie stawu biodrowego</h2>
+                    <h2 class="ff-content-title">Zwichnięcie stawu biodrowego</h2>
                 </div>
 
                 <p>Zwichnięcie biodra jest poważnym urazem, w&nbsp;którym głowa kości udowej przemieszcza się poza panewkę. Najczęściej powstaje podczas wypadku komunikacyjnego, upadku z&nbsp;wysokości albo silnego urazu sportowego.</p>
@@ -739,10 +647,10 @@
                 </a>
 
                 <div class="section-title" id="zlamanie-szyjki-kosci-udowej">
-                    <h2>Złamanie szyjki kości udowej i&nbsp;okolicy biodra</h2>
+                    <h2 class="ff-content-title">Złamanie szyjki kości udowej i&nbsp;okolicy biodra</h2>
                 </div>
 
-                <p>Złamania bliższego końca kości udowej najczęściej dotyczą osób starszych i&nbsp;mogą powstać nawet podczas pozornie niewielkiego upadku. U&nbsp;młodszych osób są zwykle następstwem urazu o większej energii.</p>
+                <p>Złamania bliższego końca kości udowej najczęściej dotyczą osób starszych i&nbsp;mogą powstać nawet podczas pozornie niewielkiego upadku. U&nbsp;młodszych osób są zwykle następstwem urazu o&nbsp;większej energii.</p>
 
                 <p class="small-header">Po operacji pacjent może mieć trudność z&nbsp;</p>
 
@@ -764,7 +672,7 @@
                 </a>
 
                 <div class="section-title" id="zlamania-miednicy-panewki">
-                    <h2>Złamania miednicy i&nbsp;panewki stawu biodrowego</h2>
+                    <h2 class="ff-content-title">Złamania miednicy i&nbsp;panewki stawu biodrowego</h2>
                 </div>
 
                 <p>Złamania miednicy mogą powstać w&nbsp;wyniku wypadku komunikacyjnego, upadku z&nbsp;wysokości albo urazu sportowego. U&nbsp;osób z&nbsp;osteoporozą możliwe są również złamania po niewielkim urazie lub przeciążeniu.</p>
@@ -792,7 +700,7 @@
                 </a>
 
                 <div class="section-title" id="endoprotezoplastyka-biodra">
-                    <h2>Rehabilitacja po endoprotezoplastyce stawu biodrowego</h2>
+                    <h2 class="ff-content-title">Rehabilitacja po endoprotezoplastyce stawu biodrowego</h2>
                 </div>
 
                 <p>Endoprotezoplastyka polega na zastąpieniu uszkodzonych elementów stawu biodrowego implantem. Najczęściej wykonywana jest z&nbsp;powodu zaawansowanej choroby zwyrodnieniowej, złamania albo innych zmian powodujących ból i&nbsp; znaczne ograniczenie funkcji.</p>
@@ -819,7 +727,7 @@
                 </a>
 
                 <div class="section-title" id="artroskopia-biodra">
-                    <h2>Rehabilitacja po artroskopii biodra</h2>
+                    <h2 class="ff-content-title">Rehabilitacja po artroskopii biodra</h2>
                 </div>
 
                 <p>Artroskopia biodra może być wykonywana między innymi z&nbsp;powodu konfliktu udowo-panewkowego, uszkodzenia obrąbka, zmian chrząstki albo bolesnego przeskakiwania biodra.</p>
@@ -852,9 +760,9 @@
         <div class="cta-block">
             <div class="cta-block_container">
                 <p class="cta-block_title">Nie czekaj, aż ból zacznie ograniczać Twoje codzienne życie.</p>
-                <p class="cta-block_text">Umów wizytę i sprawdź, jak mogę pomóc Ci wrócić do pełnej sprawności.</p>
+                <p class="cta-block_text">Umów wizytę i&nbsp;sprawdź, jak mogę pomóc Ci wrócić do pełnej sprawności.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Umów konsultację</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów konsultację</a>
                 </div>
             </div>
         </div>
@@ -863,66 +771,65 @@
 
         <section id="faq" class="faq">
             <div class="section-title">
-                <h2>Najczęściej zadawane pytania</h2>
+                <h2 class="ff-section-title">Najczęściej zadawane pytania</h2>
             </div>
             <div class="faq_container" id="faqContainer">
                 <div class="faq_container-item">
                     <h3>Czy na rehabilitację biodra potrzebne jest skierowanie?</h3>
-                    <button class="faq_container-item-btn" aria-label="Przeczytaj o z jakimi problemami pracuję"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy na rehabilitację biodra potrzebne jest skierowanie?" aria-expanded="false" aria-controls="faq-807ea85-1"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-807ea85-1" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Na prywatną wizytę fizjoterapeutyczną nie jest wymagane skierowanie. Po operacji, złamaniu, zwichnięciu lub poważnym urazie należy jednak zabrać dokumentację medyczną i&nbsp;zalecenia lekarza.</p>
                     </div>
                 </div>
                 <div class="faq_container-item">
                     <h3>Czy ból biodra może pochodzić od kręgosłupa?</h3>
-                    <button class="faq_container-item-btn"
-                        aria-label="Przeczytaj o dlaczego fizjoterapia często nie działa"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy ból biodra może pochodzić od kręgosłupa?" aria-expanded="false" aria-controls="faq-807ea85-2"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-807ea85-2" aria-hidden="true" inert>
                     <div class="scroll-container">
-                        <p>Tak. Dolegliwości odcinka lędźwiowego i&nbsp;podrażnienie struktur nerwowych mogą powodować ból pośladka, biodra albo uda. Dlatego badanie może obejmować zarówno biodro, jak i kręgosłup oraz układ nerwowy.</p>
+                        <p>Tak. Dolegliwości odcinka lędźwiowego i&nbsp;podrażnienie struktur nerwowych mogą powodować ból pośladka, biodra albo uda. Dlatego badanie może obejmować zarówno biodro, jak i&nbsp;kręgosłup oraz układ nerwowy.</p>
                     </div>
                 </div>
                 <div class="faq_container-item">
                     <h3>Czy przy bólu biodra należy zrezygnować z&nbsp;aktywności?</h3>
-                    <button class="faq_container-item-btn" aria-label="Przeczytaj o metody - jako narzędzia"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy przy bólu biodra należy zrezygnować z aktywności?" aria-expanded="false" aria-controls="faq-807ea85-3"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-807ea85-3" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Nie zawsze. Zwykle korzystniejsza jest czasowa modyfikacja najbardziej bolesnych czynności i&nbsp;utrzymywanie ruchu w&nbsp;tolerowanym zakresie. Po złamaniu, zwichnięciu lub operacji obowiązują jednak indywidualne ograniczenia ustalone przez lekarza.</p>
                     </div>
                 </div>
                 <div class="faq_container-item">
                     <h3>Jak przygotować się do pierwszej wizyty?</h3>
-                    <button class="faq_container-item-btn" aria-label="Przeczytaj dla kogo ta terapia nie jest"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do pierwszej wizyty?" aria-expanded="false" aria-controls="faq-807ea85-4"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-807ea85-4" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Warto założyć wygodny strój umożliwiający ocenę ruchu biodra i&nbsp;kończyny dolnej. Należy również zabrać opisy badań, wypisy ze szpitala, informacje o&nbsp;operacji oraz zalecenia dotyczące obciążania nogi.</p>
                     </div>
                 </div>
                 <div class="faq_container-item">
                     <h3>Ile trwa rehabilitacja biodra?</h3>
-                    <button class="faq_container-item-btn" aria-label="Przeczytaj dla kogo ta terapia nie jest"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile trwa rehabilitacja biodra?" aria-expanded="false" aria-controls="faq-807ea85-5"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-807ea85-5" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Czas terapii zależy od rodzaju problemu, długości trwania objawów, ogólnej sprawności oraz celu pacjenta. Inaczej przebiega rehabilitacja przeciążenia, inaczej leczenie zachowawcze choroby zwyrodnieniowej, a&nbsp;inaczej powrót do sprawności po operacji.</p>
                     </div>
                 </div>
                 <div class="faq_container-item">
                     <h3>Kiedy można odstawić kule po operacji biodra?</h3>
-                    <button class="faq_container-item-btn" aria-label="Przeczytaj dla kogo ta terapia nie jest"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy można odstawić kule po operacji biodra?" aria-expanded="false" aria-controls="faq-807ea85-6"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-807ea85-6" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Decyzja zależy od rodzaju zabiegu, sposobu gojenia, siły kończyny i&nbsp;zaleceń operatora. Kule należy odstawiać stopniowo, gdy pacjent potrafi chodzić bez wyraźnego utykania i&nbsp;bez przekraczania dozwolonego obciążenia.</p>
                     </div>

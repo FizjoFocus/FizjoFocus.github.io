@@ -1,0 +1,62 @@
+---
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const disabled = ['/404', '/404.html'].includes(path);
+---
+<button type="button" class="ff-analytics-open" data-ff-analytics-open aria-controls="ustawienia-analityki" aria-expanded="false" hidden>Ustawienia cookies</button>
+<section id="ustawienia-analityki" class="ff-analytics-settings" data-ff-analytics-settings data-dev-preview={import.meta.env.DEV ? 'true' : 'false'} data-no-track={disabled ? 'true' : 'false'} aria-labelledby="ff-consent-title" tabindex="-1" hidden>
+  <p id="ff-consent-title" class="ff-analytics-settings__title">Cookies analityczne</p>
+  <p>Google Analytics mierzy ruch i kliknięcia. Zgoda jest dobrowolna. <a href="/polityka-prywatnosci/#analityka-ga4">Polityka prywatności</a>.</p>
+  <div class="ff-analytics-settings__actions" role="group" aria-label="Wybór analityki">
+    <button type="button" data-ff-analytics-allow>Akceptuję</button>
+    <button type="button" data-ff-analytics-deny>Odrzucam</button>
+  </div>
+</section>
+<script is:inline src="/js/ff-analytics.js" defer></script>
+<style>
+  .ff-analytics-settings[hidden], .ff-analytics-open[hidden] { display: none; }
+  .ff-analytics-open { font: inherit; color: #fff; background: transparent; padding: 8px 12px; min-height: 44px; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .ff-analytics-open:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .ff-analytics-settings { position: fixed; z-index: 100003; right: 10px; bottom: calc(var(--ff-mobile-cta-height, 0px) + 8px); width: min(340px, calc(100% - 20px)); max-height: calc(100dvh - var(--ff-mobile-cta-height, 0px) - 16px); overflow: auto; padding: 8px; box-sizing: border-box; border: 1px solid #bed8e8; border-radius: 12px; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,.18); color: #263d51; font-size: .75rem; line-height: 1.3; text-align: left; }
+  .ff-analytics-settings p { margin: 0; font-size: inherit; line-height: inherit; text-align: left; text-indent: 0; color: #263d51; }
+  .ff-analytics-settings .ff-analytics-settings__title { font-size: .8125rem; font-weight: 700; margin-bottom: 3px; color: #123f5f; }
+  .ff-analytics-settings a { color: #086ba2; text-decoration: underline; }
+  .ff-analytics-settings__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0 0; }
+  .ff-analytics-settings__actions button { font: inherit; font-weight: 600; color: #fff; background: #126b9d; padding: 8px; min-height: 44px; border: 1px solid #126b9d; border-radius: 6px; cursor: pointer; transition: background .3s ease; }
+  .ff-analytics-settings__actions button[data-ff-analytics-allow]:hover { background: #0c527c; }
+  .ff-analytics-settings__actions button[data-ff-analytics-deny] { color: #126b9d; background: #fff; }
+  .ff-analytics-settings__actions button[data-ff-analytics-deny]:hover { color: #0c527c; background: #eef6fb; border-color: #0c527c; }
+  .ff-analytics-settings__actions button:focus-visible { outline: 2px solid #126b9d; outline-offset: 3px; }
+  .ff-analytics-settings__actions button:disabled { opacity: .65; cursor: default; }
+  /* Mobilny baner: wyśrodkowany, tuż nad paskiem kontaktu i rezerwacji. */
+  @media (max-width: 899px) {
+    .ff-analytics-settings {
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      bottom: calc(var(--ff-mobile-cta-height, 0px) + 3px);
+    }
+  }
+  /* Większy, czytelniejszy baner na komputerach. */
+  @media (min-width: 900px) {
+    .ff-analytics-settings {
+      right: 20px;
+      bottom: 20px;
+      width: min(440px, calc(100% - 40px));
+      padding: 16px;
+      font-size: .875rem;
+      line-height: 1.45;
+    }
+    .ff-analytics-settings .ff-analytics-settings__title {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .ff-analytics-settings__actions {
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ff-analytics-settings__actions button {
+      min-height: 46px;
+      padding: 10px 12px;
+    }
+  }
+</style>

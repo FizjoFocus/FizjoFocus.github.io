@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/MethodLayout.astro';
+import { getLatestPosts, getPostCategories, getReadingMinutes, shouldShowCategoryFilters } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+import PatientCaseCards from '../../components/PatientCaseCards.astro';
+const posts = getLatestPosts();
+const categories = getPostCategories(posts);
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric',timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout
+  title="Poradnik fizjoterapeutyczny – ból, ruch i rehabilitacja | Fizjo Focus"
+  description="Praktyczne artykuły mgr Pawła Kozyry o bólu, ćwiczeniach, rehabilitacji i świadomym przygotowaniu do wizyty fizjoterapeutycznej. Sprawdź poradnik Fizjo Focus."
+>
+  <div class="ff-simple-page ff-guide ff-guide--index">
+    <header class="ff-guide__hero">
+
+      <h1 class="ff-page-title">Poradnik fizjoterapeutyczny</h1>
+      <p class="ff-guide__lead">Dlaczego ból nawraca? Co może pomóc wrócić do aktywności? Kiedy warto zgłosić się do fizjoterapeuty, a&nbsp;kiedy do lekarza? Piszę prostym językiem o&nbsp;pytaniach, które słyszę podczas pracy z&nbsp;pacjentami.</p>
+      <p class="ff-guide__hero-note">Autor: <a href="/o-mnie/">mgr Paweł Kozyra</a>, fizjoterapeuta, PWZFz 66039. Artykuły mają charakter edukacyjny i&nbsp;nie zastępują indywidualnej oceny. <a href="/polityka-redakcyjna/">Zasady opracowywania treści</a>.</p>
+    </header>
+
+    <section aria-labelledby="ff-guide-latest" data-guide-filter>
+      <h2 id="ff-guide-latest" class="ff-content-title">Najnowsze artykuły</h2>
+      {shouldShowCategoryFilters(posts) && (
+        <div class="ff-guide__filters" data-guide-controls hidden>
+          <span class="ff-guide__filter-label" id="ff-guide-filter-label">Kategorie:</span>
+          <div class="ff-guide__filter-buttons" role="group" aria-labelledby="ff-guide-filter-label">
+            <button type="button" class="ff-button ff-button--outline" data-filter-all aria-pressed="true">Wszystkie</button>
+            {categories.map(category => <button type="button" class="ff-button ff-button--outline" data-filter-category={category} aria-pressed="false">{category}</button>)}
+          </div>
+          <p class="ff-guide__filter-status" aria-live="polite" data-filter-status></p>
+        </div>
+      )}
+      <div class="ff-guide__cards">
+        {posts.map(post => (
+          <article class="ff-guide__card" data-post-category={post.category.trim()}>
+            <p class="ff-guide__category">{post.category}</p>
+            <h3><a href={`/poradnik/${post.slug}/`}>{post.heading}</a></h3>
+            <p>{post.excerpt}</p>
+            <div class="ff-guide__card-meta">
+              <time datetime={post.published}>{formatDate(post.published)} r.</time>
+              <span aria-hidden="true">·</span>
+              <span>ok. {getReadingMinutes(post)} min czytania</span>
+            </div>
+            <a class="ff-guide__read ff-button ff-button--outline" href={`/poradnik/${post.slug}/`}>Przeczytaj artykuł <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <PatientCaseCards />
+
+    <section class="ff-guide__more" aria-labelledby="ff-guide-more-title">
+      <h2 id="ff-guide-more-title" class="ff-content-title">Szukasz informacji o&nbsp;konkretnym problemie?</h2>
+      <p>W&nbsp;serwisie są także szczegółowe strony o&nbsp;metodach i&nbsp;dolegliwościach. Nie dubluję ich tutaj - możesz przejść bezpośrednio do interesującego Cię tematu.</p>
+      <div class="ff-guide__related">
+        <a href="/metody/pdtr-wroclaw/">Metoda P-DTR – opis i&nbsp;ograniczenia dowodów</a>
+        <a href="/metody/dns-wroclaw/">DNS i&nbsp;ćwiczenia ruchowe</a>
+        <a href="/dolegliwosci/rwa-kulszowa-wroclaw/">Rwa kulszowa – objawy i&nbsp;rehabilitacja</a>
+        <a href="/cennik/">Cennik i&nbsp;przebieg pierwszej wizyty</a>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>('[data-guide-filter]')) {
+    const controls = section.querySelector<HTMLElement>('[data-guide-controls]');
+    if (!controls) continue;
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>('button')];
+    const cards = [...section.querySelectorAll<HTMLElement>('[data-post-category]')];
+    const status = controls.querySelector<HTMLElement>('[data-filter-status]');
+    controls.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const category = button.dataset.filterCategory;
+        let count = 0;
+        for (const card of cards) {
+          card.hidden = category !== undefined && card.dataset.postCategory !== category;
+          if (!card.hidden) count++;
+        }
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        if (status) status.textContent = `Wyświetlono ${count} z ${cards.length} artykułów.`;
+      });
+    }
+  }
+</script>

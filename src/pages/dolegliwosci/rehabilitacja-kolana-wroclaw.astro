@@ -1,145 +1,16 @@
 ---
-    import Layout from '../../layouts/alimentslayout.astro';
+    import Layout from '../../layouts/ConditionLayout.astro';
 ---
 
 <Layout
   title="Rehabilitacja kolana Wrocław | Fizjo Focus"
   description="Rehabilitacja kolana we Wrocławiu. Pomoc przy bólu kolana, urazach łąkotki i więzadeł, zmianach zwyrodnieniowych oraz po operacji."
-  schema='
-{
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-  "url": "https://www.fizjofocus.com/",
-  "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-  "image": [
-    "https://www.fizjofocus.com/img/og/og-image.png"
-  ],
-  "telephone": "+48661228200",
-  "priceRange": "200 PLN",
-  "founder": {
-    "@type": "Person",
-    "name": "Paweł Kozyra",
-    "jobTitle": "Fizjoterapeuta"
-  },
-  "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-    "addressLocality": "Wrocław",
-    "postalCode": "51-657",
-    "addressCountry": "PL"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 51.1039253, 
-    "longitude": 17.0862946
-  },
-  "areaServed": {
-    "@type": "City",
-    "name": "Wrocław"
-  },
-  "medicalSpecialty": [
-    "Physiotherapy"
-  ],
-  "availableService": [
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja bólu kolana"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja zespołu bólu rzepkowo-udowego"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja chondromalacji rzepki"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja tendinopatii więzadła rzepki"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja tendinopatii ścięgna mięśnia czworogłowego uda"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja uszkodzeń łąkotki"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja po uszkodzeniu ACL"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja po uszkodzeniu PCL"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja uszkodzeń więzadeł pobocznych kolana MCL i LCL"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja niestabilności i zwichnięcia rzepki"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja zespołu pasma biodrowo-piszczelowego"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja zespołu gęsiej stopki"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja choroby zwyrodnieniowej kolana"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja po artroskopii kolana"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja po rekonstrukcji ACL"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Rehabilitacja po endoprotezoplastyce kolana"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Terapia manualna"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Ćwiczenia indywidualne"
-        },
-        {
-          "@type": "MedicalTherapy",
-          "name": "Neurologia funkcjonalna"
-        }
-      ]
-    },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-    ],
-    "opens": "07:00",
-    "closes": "21:00"
-  }
-} '
 >
 
 <section class="aliments-page-detail">
     <div class="container">
         <header class="aliments-page-header">
-            <h1>Rehabilitacja kolana Wrocław</h1>
+            <h1 class="ff-page-title">Rehabilitacja kolana Wrocław</h1>
         </header>
 
         <div class="aliments-text-main">           
@@ -147,7 +18,7 @@
 
             <p>Rehabilitacja kolana w&nbsp;gabinecie Fizjo&nbsp;Focus we Wrocławiu rozpoczyna się od dokładnego wywiadu oraz badania funkcjonalnego. Ocenie podlega nie tylko bolesne miejsce, ale również ruchomość kolana, biodra i&nbsp;stawu skokowego, siła mięśniowa, stabilność, sposób chodzenia oraz kontrola kończyny podczas przysiadu, wchodzenia na stopień, biegu albo ruchów charakterystycznych dla uprawianej dyscypliny.</p>
 
-            <p>Na podstawie badania dobieram odpowiednie <a href="/#metody">metody terapii</a> i&nbsp;ćwiczenia. Celem postępowania może być zmniejszenie dolegliwości, odzyskanie zakresu ruchu i&nbsp;siły, poprawa stabilności oraz bezpieczny powrót do codziennych obowiązków, pracy i&nbsp;aktywności sportowej.</p>
+            <p>Na podstawie badania dobieram ćwiczenia i&nbsp;techniki fizjoterapii, np. elementy <a href="/metody/pnf-wroclaw/">metody PNF</a> lub <a href="/metody/trening-rehabilitacyjny-wroclaw/">treningu rehabilitacyjnego</a>. Celem postępowania może być zmniejszenie dolegliwości, odzyskanie zakresu ruchu i&nbsp;siły, poprawa stabilności oraz bezpieczny powrót do codziennych obowiązków, pracy i&nbsp;aktywności sportowej.</p>
         </div>
 
         <div class="cta-block">
@@ -155,7 +26,7 @@
                 <p class="cta-block_title">Odczuwasz ból kolana albo wracasz do sprawności po urazie lub operacji?</p>
                 <p class="cta-block_text">Umów konsultację fizjoterapeutyczną we Wrocławiu.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
@@ -163,7 +34,7 @@
         <div class="aliments-content">
             <div class="aliments-text-content">
                 <div class="section-title">
-                    <h2>Kiedy warto zgłosić się na rehabilitację kolana?</h2>
+                    <h2 class="ff-content-title">Kiedy warto zgłosić się na rehabilitację kolana?</h2>
                 </div>
 
                 <p class="small-header">Konsultację z&nbsp;fizjoterapeutą warto rozważyć, gdy występują:</p>
@@ -185,17 +56,17 @@
 
                 <p>Ból kolana nie zawsze pochodzi wyłącznie ze struktur znajdujących się w&nbsp;samym stawie. Na sposób jego obciążania mogą wpływać również ruchomość biodra i&nbsp;stawu skokowego, siła mięśni kończyny, kontrola miednicy oraz sposób poruszania się. Dolegliwości mogą być także związane z&nbsp;kręgosłupem lub układem nerwowym.</p>
 
-                <p>Jeżeli dolegliwości pojawiają się również w&nbsp;stawie biodrowym, sprawdź: <a href="/dolegliwosci/rehabilitacja-biodra-i-miednicy-wroclaw/"> Rehabilitacja biodra i &nbsp;miednicy</a>.
+                <p>Jeżeli dolegliwości pojawiają się również w&nbsp;stawie biodrowym, sprawdź: <a href="/dolegliwosci/rehabilitacja-biodra-i-miednicy-wroclaw/"> Rehabilitacja biodra i&nbsp;miednicy</a>.
                 </p>
 
-                <p>A&nbsp;jeśli w przeszłości występowały problemy ze stawem skokowym, sprawdź: <a href="/dolegliwosci/rehabilitacja-stopy-i-podudzia-wroclaw/"> Rehabilitacja stopy i&nbsp;podudzia</a>.
+                <p>A&nbsp;jeśli w&nbsp;przeszłości występowały problemy ze stawem skokowym, sprawdź: <a href="/dolegliwosci/rehabilitacja-stopy-i-podudzia-wroclaw/"> Rehabilitacja stopy i&nbsp;podudzia</a>.
                 </p>
             </div>
         </div>
 
         <nav class="conditions-nav" id="problemy-kolana">
             <div class="conditions-nav_header">
-                <h2>Problemy kolana leczone w&nbsp;gabinecie</h2>
+                <h2 class="ff-content-title">Problemy kolana leczone w&nbsp;gabinecie</h2>
                 <p>
                     Wybierz problem, z&nbsp;którym się zmagasz, aby przejść do informacji o&nbsp;rehabilitacji.
                 </p>
@@ -333,7 +204,7 @@
         <div class="aliments-content">
             <div class="aliments-text-content" >
                 <div class="section-title" id="bol-przedniej-czesci-kolana-zespol-rzepkowo-udowy">
-                    <h2>Ból przedniej części kolana i&nbsp;zespół bólu rzepkowo-udowego</h2>
+                    <h2 class="ff-content-title">Ból przedniej części kolana i&nbsp;zespół bólu rzepkowo-udowego</h2>
                 </div>
 
                 <p>Zespół bólu rzepkowo-udowego jest jedną z&nbsp;częstszych przyczyn dolegliwości w&nbsp;przedniej części kolana. Ból jest zwykle odczuwany wokół rzepki albo pod nią i&nbsp;nasila się podczas czynności zwiększających obciążenie stawu rzepkowo-udowego.</p>
@@ -359,7 +230,7 @@
                 </a>
 
                 <div class="section-title" id="chondromalacja-rzepki">
-                    <h2>Chondromalacja rzepki</h2>
+                    <h2 class="ff-content-title">Chondromalacja rzepki</h2>
                 </div>
 
                 <p>Określenie „chondromalacja rzepki” jest często używane w&nbsp;odniesieniu do bólu przedniej części kolana. Oznacza zmiany dotyczące chrząstki znajdującej się na tylnej powierzchni rzepki, jednak nie każdy ból w&nbsp;tej okolicy wynika z&nbsp;uszkodzenia chrząstki.</p>
@@ -384,7 +255,7 @@
                 </a>
 
                 <div class="section-title" id="tendinopatia-wiezadla-rzepki">
-                    <h2>Tendinopatia więzadła rzepki – kolano skoczka</h2>
+                    <h2 class="ff-content-title">Tendinopatia więzadła rzepki – kolano skoczka</h2>
                 </div>
 
                 <p>Tendinopatia więzadła rzepki jest przeciążeniowym problemem ścięgna łączącego rzepkę z&nbsp;kością piszczelową. Często występuje u&nbsp;osób wykonujących dużą liczbę skoków, sprintów, nagłych zatrzymań oraz ćwiczeń siłowych.</p>
@@ -412,7 +283,7 @@
                 </a>
 
                 <div class="section-title" id="tendinopatia-sciegna-miesnia-czworoglowego-uda">
-                    <h2>Tendinopatia ścięgna mięśnia czworogłowego uda</h2>
+                    <h2 class="ff-content-title">Tendinopatia ścięgna mięśnia czworogłowego uda</h2>
                 </div>
 
                 <p>Ścięgno mięśnia czworogłowego znajduje się powyżej rzepki. Może być przeciążane podczas ćwiczeń siłowych, biegania, skakania oraz aktywności wymagających częstego prostowania kolana.</p>
@@ -437,7 +308,7 @@
                 </a>
 
                 <div class="section-title" id="uszkodzenie-lakotki">
-                    <h2>Uszkodzenie łąkotki</h2>
+                    <h2 class="ff-content-title">Uszkodzenie łąkotki</h2>
                 </div>
 
                 <p>W&nbsp;kolanie znajdują się dwie łąkotki: przyśrodkowa i&nbsp;boczna. Pomagają one rozkładać obciążenie, stabilizować staw i&nbsp;chronić powierzchnie stawowe.</p>
@@ -467,7 +338,7 @@
                 </a>
 
                 <div class="section-title" id="uszkodzenie-acl">
-                    <h2>Uszkodzenie więzadła krzyżowego przedniego – ACL</h2>
+                    <h2 class="ff-content-title">Uszkodzenie więzadła krzyżowego przedniego – ACL</h2>
                 </div>
 
                 <p>Więzadło krzyżowe przednie stabilizuje kolano podczas hamowania, zmiany kierunku, lądowania i&nbsp;gwałtownych ruchów. Do jego uszkodzenia często dochodzi podczas sportu, ale uraz może powstać również wskutek upadku lub wypadku.</p>
@@ -496,7 +367,7 @@
                 </a>
 
                 <div class="section-title" id="uszkodzenie-pcl">
-                    <h2>Uszkodzenie więzadła krzyżowego tylnego – PCL</h2>
+                    <h2 class="ff-content-title">Uszkodzenie więzadła krzyżowego tylnego – PCL</h2>
                 </div>
 
                 <p>Więzadło krzyżowe tylne ogranicza przesuwanie kości piszczelowej do tyłu względem kości udowej. Do urazu może dojść między innymi podczas uderzenia w&nbsp;przednią część zgiętego kolana, upadku na kolano albo wypadku komunikacyjnego.</p>
@@ -521,7 +392,7 @@
                 </a>
 
                 <div class="section-title" id="uszkodzenie-mcl">
-                    <h2>Uszkodzenie więzadła pobocznego przyśrodkowego – MCL</h2>
+                    <h2 class="ff-content-title">Uszkodzenie więzadła pobocznego przyśrodkowego – MCL</h2>
                 </div>
 
                 <p>Więzadło poboczne przyśrodkowe stabilizuje wewnętrzną stronę kolana. Najczęściej zostaje uszkodzone podczas działania siły na zewnętrzną część stawu, na przykład w&nbsp;sporcie kontaktowym.</p>
@@ -539,14 +410,14 @@
 
                 <p>Wiele izolowanych uszkodzeń MCL goi się bez operacji. Początkowo może być konieczne czasowe ograniczenie obciążenia lub zastosowanie ortezy zgodnie z&nbsp;zaleceniami lekarza.</p>
 
-                <p>Rehabilitacja obejmuje stopniowe odzyskiwanie ruchomości, siły i&nbsp;stabilności. W późniejszym etapie wprowadza się bieganie, ruchy boczne, hamowanie oraz zadania związane ze sportem lub pracą pacjenta.</p>
+                <p>Rehabilitacja obejmuje stopniowe odzyskiwanie ruchomości, siły i&nbsp;stabilności. W&nbsp;późniejszym etapie wprowadza się bieganie, ruchy boczne, hamowanie oraz zadania związane ze sportem lub pracą pacjenta.</p>
 
                 <a href="#problemy-kolana" class="back-to-nav">
                     ↑ Wróć do listy problemów
                 </a>
 
                 <div class="section-title" id="uszkodzenie-lcl">
-                    <h2>Uszkodzenie więzadła pobocznego bocznego – LCL</h2>
+                    <h2 class="ff-content-title">Uszkodzenie więzadła pobocznego bocznego – LCL</h2>
                 </div>
 
                 <p>Więzadło poboczne boczne odpowiada za stabilność zewnętrznej części kolana. Jego uszkodzenie jest rzadsze niż uraz MCL i&nbsp;może współwystępować z&nbsp;uszkodzeniem innych struktur tylno-bocznej części stawu.</p>
@@ -569,7 +440,7 @@
                 </a>
 
                 <div class="section-title" id="niestabilnosc-zwichniecie-rzepki">
-                    <h2>Niestabilność i&nbsp;zwichnięcie rzepki</h2>
+                    <h2 class="ff-content-title">Niestabilność i&nbsp;zwichnięcie rzepki</h2>
                 </div>
 
                 <p>Do zwichnięcia rzepki dochodzi, gdy przemieszcza się ona poza swoje prawidłowe położenie, najczęściej w&nbsp;kierunku zewnętrznym. Uraz może powstać podczas skręcenia kolana, gwałtownej zmiany kierunku albo bezpośredniego uderzenia.</p>
@@ -596,7 +467,7 @@
                 </a>
 
                 <div class="section-title" id="zespol-pasma-biodrowo-piszczelowego">
-                    <h2>Zespół pasma biodrowo-piszczelowego</h2>
+                    <h2 class="ff-content-title">Zespół pasma biodrowo-piszczelowego</h2>
                 </div>
 
                 <p>Zespół pasma biodrowo-piszczelowego jest częstą przyczyną bólu po zewnętrznej stronie kolana u&nbsp;biegaczy i&nbsp;osób wykonujących dużą liczbę powtarzalnych ruchów zginania i&nbsp;prostowania stawu.</p>
@@ -616,14 +487,14 @@
 
                 <p>Rehabilitacja może obejmować czasową zmianę objętości biegania, ocenę techniki ruchu, ćwiczenia wzmacniające biodro i&nbsp;kończynę dolną oraz stopniowe przygotowanie do ponownego zwiększania dystansu.</p>
 
-                <p>Samo rozciąganie bocznej części uda nie zawsze wystarcza. Ważne jest określenie, jakie zmiany w treningu doprowadziły do przekroczenia tolerancji tkanek.</p>
+                <p>Samo rozciąganie bocznej części uda nie zawsze wystarcza. Ważne jest określenie, jakie zmiany w&nbsp;treningu doprowadziły do przekroczenia tolerancji tkanek.</p>
 
                 <a href="#problemy-kolana" class="back-to-nav">
                     ↑ Wróć do listy problemów
                 </a>
 
                 <div class="section-title" id="zapalenie-kaletki-przedrzepkowej">
-                    <h2>Zapalenie kaletki przedrzepkowej</h2>
+                    <h2 class="ff-content-title">Zapalenie kaletki przedrzepkowej</h2>
                 </div>
 
                 <p>Kaletka przedrzepkowa znajduje się pomiędzy skórą a&nbsp;rzepką. Może zostać podrażniona w&nbsp;wyniku długotrwałego klękania, bezpośredniego urazu albo powtarzalnego nacisku.</p>
@@ -647,7 +518,7 @@
                 </a>
 
                 <div class="section-title" id="zespol-gesiej-stopki">
-                    <h2>Zespół gęsiej stopki</h2>
+                    <h2 class="ff-content-title">Zespół gęsiej stopki</h2>
                 </div>
 
                 <p>Gęsia stopka znajduje się po wewnętrznej stronie piszczeli, poniżej stawu kolanowego. Tworzą ją przyczepy kilku ścięgien, a&nbsp;w&nbsp;jej pobliżu znajduje się również kaletka.</p>
@@ -672,7 +543,7 @@
                 </a>
 
                 <div class="section-title" id="torbiel-bakera">
-                    <h2>Torbiel Bakera</h2>
+                    <h2 class="ff-content-title">Torbiel Bakera</h2>
                 </div>
 
                 <p>Torbiel Bakera jest wypełnionym płynem uwypukleniem znajdującym się z&nbsp;tyłu kolana. Zwykle powstaje w&nbsp;związku ze zwiększoną ilością płynu w&nbsp;stawie, na przykład przy zmianach zwyrodnieniowych, uszkodzeniu łąkotki lub stanie zapalnym.</p>
@@ -697,7 +568,7 @@
                 </a>
 
                 <div class="section-title" id="gonartroza">
-                    <h2>Choroba zwyrodnieniowa stawu kolanowego – gonartroza</h2>
+                    <h2 class="ff-content-title">Choroba zwyrodnieniowa stawu kolanowego – gonartroza</h2>
                 </div>
 
                 <p>Choroba zwyrodnieniowa kolana wiąże się ze zmianami chrząstki i&nbsp;innych struktur tworzących staw. Dolegliwości mogą rozwijać się stopniowo, a&nbsp;ich natężenie może zmieniać się w&nbsp;czasie.</p>
@@ -737,7 +608,7 @@
                 </a>
 
                 <div class="section-title" id="uszkodzenia-chrzastki-stawowej">
-                    <h2>Uszkodzenia chrząstki stawowej</h2>
+                    <h2 class="ff-content-title">Uszkodzenia chrząstki stawowej</h2>
                 </div>
 
                 <p>Chrząstka pokrywa powierzchnie kości tworzących staw i&nbsp;umożliwia ich płynny ruch. Może zostać uszkodzona podczas urazu, zwichnięcia rzepki, złamania albo w&nbsp;wyniku stopniowych zmian przeciążeniowych i&nbsp;zwyrodnieniowych.</p>
@@ -762,7 +633,7 @@
                 </a>
 
                 <div class="section-title" id="osteochondritis-dissecans">
-                    <h2>Jałowa martwica chrzęstno-kostna – osteochondritis dissecans</h2>
+                    <h2 class="ff-content-title">Jałowa martwica chrzęstno-kostna – osteochondritis dissecans</h2>
                 </div>
 
                 <p>Osteochondritis dissecans jest problemem dotyczącym fragmentu kości i&nbsp;pokrywającej ją chrząstki. Najczęściej występuje u&nbsp;dzieci, młodzieży i&nbsp;młodych dorosłych, szczególnie aktywnych sportowo.</p>
@@ -787,7 +658,7 @@
                 </a>
 
                 <div class="section-title" id="choroba-osgooda-schlattera">
-                    <h2>Choroba Osgooda-Schlattera</h2>
+                    <h2 class="ff-content-title">Choroba Osgooda-Schlattera</h2>
                 </div>
 
                 <p>Choroba Osgooda-Schlattera występuje przede wszystkim u&nbsp;aktywnych dzieci i&nbsp;nastolatków w&nbsp;okresie wzrostu. Dolegliwości są odczuwane w&nbsp;okolicy guzowatości kości piszczelowej, czyli poniżej rzepki.</p>
@@ -803,7 +674,7 @@
                     <li>wchodzenia po schodach.</li> 
                 </ul>
 
-                <p>W bolesnym miejscu może być widoczne lub wyczuwalne zgrubienie. Dolegliwości są związane z&nbsp;obciążeniem rozwijającego się przyczepu więzadła rzepki.</p>
+                <p>W&nbsp;bolesnym miejscu może być widoczne lub wyczuwalne zgrubienie. Dolegliwości są związane z&nbsp;obciążeniem rozwijającego się przyczepu więzadła rzepki.</p>
 
                 <p>Postępowanie zwykle obejmuje dostosowanie poziomu aktywności, ćwiczenia poprawiające ruchomość i&nbsp;siłę oraz stopniowy powrót do sportu. Dziecko nie zawsze musi całkowicie rezygnować z&nbsp;treningów, jednak obciążenie powinno być uzależnione od nasilenia objawów.</p>
 
@@ -814,10 +685,10 @@
                 </a>
 
                 <div class="section-title" id="zlamanie-rzepki-kosci-kolana">
-                    <h2>Złamanie rzepki i&nbsp;kości tworzących staw kolanowy</h2>
+                    <h2 class="ff-content-title">Złamanie rzepki i&nbsp;kości tworzących staw kolanowy</h2>
                 </div>
 
-                <p>Złamania w obrębie kolana mogą dotyczyć rzepki, dalszej części kości udowej albo bliższej części kości piszczelowej. Powstają najczęściej wskutek upadku, bezpośredniego uderzenia lub wypadku komunikacyjnego.</p>
+                <p>Złamania w&nbsp;obrębie kolana mogą dotyczyć rzepki, dalszej części kości udowej albo bliższej części kości piszczelowej. Powstają najczęściej wskutek upadku, bezpośredniego uderzenia lub wypadku komunikacyjnego.</p>
 
                 <p class="small-header">Po urazie mogą występować:</p>
 
@@ -841,7 +712,7 @@
                 </a>
 
                 <div class="section-title" id="sztywnosc-przykurcz-kolana">
-                    <h2>Sztywność i&nbsp;przykurcz kolana po urazie lub unieruchomieniu</h2>
+                    <h2 class="ff-content-title">Sztywność i&nbsp;przykurcz kolana po urazie lub unieruchomieniu</h2>
                 </div>
 
                 <p>Po złamaniu, operacji, zastosowaniu gipsu lub dłuższym ograniczeniu aktywności może dojść do zmniejszenia zakresu zgięcia i&nbsp;wyprostu kolana.</p>
@@ -859,14 +730,14 @@
 
                 <p>Szczególnie ważne jest odzyskanie pełnego lub możliwie pełnego wyprostu, ponieważ jego brak może wpływać na chód i&nbsp;zwiększać wysiłek mięśni.</p>
 
-                <p>Rehabilitacja może obejmować ćwiczenia zakresu ruchu, mobilizację tkanek, pracę z obrzękiem oraz stopniowe wzmacnianie kończyny. Tempo terapii musi uwzględniać rodzaj urazu, etap gojenia i&nbsp;zalecenia operatora.</p>
+                <p>Rehabilitacja może obejmować ćwiczenia zakresu ruchu, mobilizację tkanek, pracę z&nbsp;obrzękiem oraz stopniowe wzmacnianie kończyny. Tempo terapii musi uwzględniać rodzaj urazu, etap gojenia i&nbsp;zalecenia operatora.</p>
 
                 <a href="#problemy-kolana" class="back-to-nav">
                     ↑ Wróć do listy problemów
                 </a>
 
                 <div class="section-title" id="artroskopia-kolana">
-                    <h2>Rehabilitacja po artroskopii kolana</h2>
+                    <h2 class="ff-content-title">Rehabilitacja po artroskopii kolana</h2>
                 </div>
 
                 <p>Artroskopia może być wykonywana między innymi z&nbsp;powodu uszkodzenia łąkotki, chrząstki, więzadeł albo obecności fragmentu ograniczającego ruch stawu.</p>
@@ -892,36 +763,19 @@
                 </a>
 
                 <div class="section-title" id="rekonstrukcja-acl">
-                    <h2>Rehabilitacja po rekonstrukcji ACL</h2>
+                    <h2 class="ff-content-title">Rehabilitacja po rekonstrukcji ACL</h2>
                 </div>
 
-                <p>Powrót do sprawności po rekonstrukcji więzadła krzyżowego przedniego jest procesem wieloetapowym. Nie powinien być planowany wyłącznie na podstawie liczby tygodni, które upłynęły od operacji.</p>
+                <p>Po rekonstrukcji ACL ważne są nie tylko zakres ruchu i&nbsp;siła, ale też kontrola ruchu i&nbsp;spełnienie kryteriów powrotu do biegania i&nbsp;sportu. Plan zależy od zaleceń operatora.</p>
+                <p><a href="/dolegliwosci/rehabilitacja-po-rekonstrukcji-acl-wroclaw/"><strong>Czytaj więcej: Rehabilitacja po rekonstrukcji ACL – etapy i&nbsp;ćwiczenia →</strong></a></p>
 
-                <p class="small-header">W kolejnych etapach rehabilitacja może obejmować:</p>
-
-                <ul> 
-                    <li>zmniejszenie bólu i&nbsp;obrzęku,</li> 
-                    <li>odzyskanie pełnego wyprostu,</li> 
-                    <li>stopniowe zwiększanie zgięcia,</li> 
-                    <li>aktywację i&nbsp;odbudowę mięśnia czworogłowego,</li> 
-                    <li>normalizację chodu,</li> 
-                    <li>ćwiczenia siły i&nbsp;stabilności,</li> 
-                    <li>trening biegu,</li> 
-                    <li>skoki i&nbsp;lądowania,</li> 
-                    <li>hamowanie i&nbsp;zmianę kierunku,</li> 
-                    <li>ćwiczenia charakterystyczne dla uprawianego sportu.</li> 
-                </ul>
-
-                <p>Powrót do sportu powinien uwzględniać nie tylko czas od zabiegu, ale także zakres ruchu, siłę, kontrolę kończyny, zdolność do wykonywania skoków i&nbsp;reakcję kolana na trening.</p>
-
-                <p>Zbyt wczesny powrót do pełnej intensywności może zwiększać ryzyko ponownego urazu.</p>
 
                 <a href="#problemy-kolana" class="back-to-nav">
                     ↑ Wróć do listy problemów
                 </a>
 
                 <div class="section-title" id="endoprotezoplastyka-kolana">
-                    <h2>Rehabilitacja po endoprotezoplastyce kolana</h2>
+                    <h2 class="ff-content-title">Rehabilitacja po endoprotezoplastyce kolana</h2>
                 </div>
 
                 <p>Endoprotezoplastyka polega na zastąpieniu uszkodzonych powierzchni stawu elementami sztucznymi. Najczęściej wykonywana jest z&nbsp;powodu zaawansowanej choroby zwyrodnieniowej, która istotnie ogranicza funkcjonowanie pacjenta.</p>
@@ -955,9 +809,9 @@
         <div class="cta-block">
             <div class="cta-block_container">
                 <p class="cta-block_title">Nie czekaj, aż ból zacznie ograniczać Twoje codzienne życie.</p>
-                <p class="cta-block_text">Umów wizytę i sprawdź, jak mogę pomóc Ci wrócić do pełnej sprawności.</p>
+                <p class="cta-block_text">Umów wizytę i&nbsp;sprawdź, jak mogę pomóc Ci wrócić do pełnej sprawności.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Umów konsultację</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów konsultację</a>
                 </div>
             </div>
         </div>
@@ -966,17 +820,17 @@
 
         <section id="faq" class="faq">
             <div class="section-title">
-                <h2>Najczęściej zadawane pytania</h2>
+                <h2 class="ff-section-title">Najczęściej zadawane pytania</h2>
             </div>
             <div class="faq_container" id="faqContainer">
 
                 <div class="faq_container-item">
                     <h3>Czy na rehabilitację kolana potrzebne jest skierowanie?</h3>
-                    <button class="faq_container-item-btn" aria-label="Rozwiń odpowiedź">
-                        <img src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki">
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy na rehabilitację kolana potrzebne jest skierowanie?" aria-expanded="false" aria-controls="faq-4b1fea6-1">
+                        <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true">
                     </button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-4b1fea6-1" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Na prywatną wizytę fizjoterapeutyczną nie jest wymagane skierowanie. Po operacji, złamaniu, zwichnięciu lub poważnym urazie warto zabrać dokumentację medyczną oraz zalecenia lekarza.</p>
                     </div>
@@ -984,47 +838,47 @@
 
                 <div class="faq_container-item">
                     <h3>Czy ból kolana zawsze oznacza uszkodzenie łąkotki?</h3>
-                    <button class="faq_container-item-btn" aria-label="Rozwiń odpowiedź">
-                        <img src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki">
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy ból kolana zawsze oznacza uszkodzenie łąkotki?" aria-expanded="false" aria-controls="faq-4b1fea6-2">
+                        <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true">
                     </button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-4b1fea6-2" aria-hidden="true" inert>
                     <div class="scroll-container">
-                        <p>Nie. Ból może wynikać z przeciążenia stawu rzepkowo-udowego, ścięgien, więzadeł, zmian zwyrodnieniowych albo problemów zlokalizowanych poza kolanem. Rozpoznanie wymaga wywiadu i badania funkcjonalnego.</p>
+                        <p>Nie. Ból może wynikać z&nbsp;przeciążenia stawu rzepkowo-udowego, ścięgien, więzadeł, zmian zwyrodnieniowych albo problemów zlokalizowanych poza kolanem. Rozpoznanie wymaga wywiadu i&nbsp;badania funkcjonalnego.</p>
                     </div>
                 </div>
 
                 <div class="faq_container-item">
                     <h3>Czy uszkodzona łąkotka zawsze wymaga operacji?</h3>
-                    <button class="faq_container-item-btn" aria-label="Rozwiń odpowiedź">
-                        <img src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki">
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy uszkodzona łąkotka zawsze wymaga operacji?" aria-expanded="false" aria-controls="faq-4b1fea6-3">
+                        <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true">
                     </button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-4b1fea6-3" aria-hidden="true" inert>
                     <div class="scroll-container">
-                        <p>Nie. Wiele uszkodzeń można leczyć zachowawczo z wykorzystaniem rehabilitacji. Operację rozważa się m.in. przy przemieszczonych uszkodzeniach lub gdy leczenie zachowawcze nie przynosi efektów.</p>
+                        <p>Nie. Wiele uszkodzeń można leczyć zachowawczo z&nbsp;wykorzystaniem rehabilitacji. Operację rozważa się m.in. przy przemieszczonych uszkodzeniach lub gdy leczenie zachowawcze nie przynosi efektów.</p>
                     </div>
                 </div>
 
                 <div class="faq_container-item">
                     <h3>Czy można ćwiczyć przy chorobie zwyrodnieniowej kolana?</h3>
-                    <button class="faq_container-item-btn" aria-label="Rozwiń odpowiedź">
-                        <img src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki">
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy można ćwiczyć przy chorobie zwyrodnieniowej kolana?" aria-expanded="false" aria-controls="faq-4b1fea6-4">
+                        <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true">
                     </button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-4b1fea6-4" aria-hidden="true" inert>
                     <div class="scroll-container">
-                        <p>Tak. Odpowiednio dobrane ćwiczenia są jednym z podstawowych elementów leczenia i pomagają poprawić sprawność oraz zmniejszyć dolegliwości.</p>
+                        <p>Tak. Odpowiednio dobrane ćwiczenia są jednym z&nbsp;podstawowych elementów leczenia i&nbsp;pomagają poprawić sprawność oraz zmniejszyć dolegliwości.</p>
                     </div>
                 </div>
 
                 <div class="faq_container-item">
                     <h3>Ile trwa rehabilitacja kolana?</h3>
-                    <button class="faq_container-item-btn" aria-label="Rozwiń odpowiedź">
-                        <img src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki">
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile trwa rehabilitacja kolana?" aria-expanded="false" aria-controls="faq-4b1fea6-5">
+                        <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true">
                     </button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-4b1fea6-5" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Czas rehabilitacji zależy od rodzaju urazu lub schorzenia, czasu trwania objawów, poziomu aktywności oraz celu terapii. Każdy przypadek wymaga indywidualnego planu.</p>
                     </div>
@@ -1032,13 +886,13 @@
 
                 <div class="faq_container-item">
                     <h3>Jak przygotować się do pierwszej wizyty?</h3>
-                    <button class="faq_container-item-btn" aria-label="Rozwiń odpowiedź">
-                        <img src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki">
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do pierwszej wizyty?" aria-expanded="false" aria-controls="faq-4b1fea6-6">
+                        <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true">
                     </button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-4b1fea6-6" aria-hidden="true" inert>
                     <div class="scroll-container">
-                        <p>Załóż wygodny strój umożliwiający ocenę kończyny oraz zabierz wyniki badań, wypisy ze szpitala, opis operacji i zalecenia dotyczące obciążania nogi.</p>
+                        <p>Załóż wygodny strój umożliwiający ocenę kończyny oraz zabierz wyniki badań, wypisy ze szpitala, opis operacji i&nbsp;zalecenia dotyczące obciążania nogi.</p>
                     </div>
                 </div>
 

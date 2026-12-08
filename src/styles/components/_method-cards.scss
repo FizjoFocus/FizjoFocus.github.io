@@ -1,0 +1,62 @@
+// Wspolny wyglad kafelkow z sekcji „Metody pracy” na stronie glownej.
+// Ten sam zestaw reguł jest uzywany na podstronach (RelatedPages.astro),
+// zeby ich style nie rozchodzily sie w kolejnych poprawkach.
+@use '../base/variables' as *;
+
+@mixin card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scroll-margin-top: 80px;
+  background: $color-light;
+  padding: 24px 32px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  flex: 0 1 100%;
+  max-width: 300px;
+  text-align: center;
+  cursor: pointer;
+}
+
+@mixin title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  img {
+    width: 30px;
+    height: 30px;
+  }
+
+  h3 {
+    width: min-content;
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 0.2px;
+    color: $color-dark;
+    margin: 0;
+  }
+}
+
+@mixin description {
+  font-size: 0.95rem;
+  color: $color-dark;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+  margin-top: auto;
+  transition: color 0.3s ease;
+}
+
+@mixin interactions {
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 4px;
+  }
+}

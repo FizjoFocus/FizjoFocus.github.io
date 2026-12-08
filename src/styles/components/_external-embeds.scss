@@ -1,0 +1,34 @@
+@use '../base/variables' as *;
+
+// Poprawka 08: zewnętrzne mapy i kalendarz wczytywane dopiero na życzenie.
+// Stan początkowy zajmuje niewiele miejsca, ale zachowuje wyraźne przyciski.
+.ff-embed-choice {
+  width: 100%;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #bcd8e9;
+  border-radius: 14px;
+  background: #f1f8fc;
+  color: #263d51;
+  text-align: center;
+  line-height: 1.55;
+}
+.ff-embed-choice[hidden] { display: none !important; }
+.ff-embed-choice h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.ff-embed-choice p { margin: 0 auto 14px; max-width: 55ch; font-size: .95rem; }
+.ff-embed-choice .ff-button { font-size: 1rem; }
+.ff-embed-choice__alternative { margin: 14px auto 0 !important; font-size: .85rem !important; color: #425d71; }
+.ff-embed-choice__alternative a { color: #086ba2; text-decoration: underline; text-underline-offset: 2px; }
+/* Akapity w polu rezerwacji: jak w niebieskich polach sekcji Kontakt. */
+.ff-booking-page .ff-embed-choice--cal p { max-width: 76ch; text-align: left; text-indent: 2em; }
+/* Linki pomocnicze pod kalendarzem wykorzystują całą szerokość pola. */
+.ff-booking-page .ff-embed-choice--cal p.ff-embed-choice__alternative { width: 100%; max-width: none; text-align: center; text-indent: 0; }
+.ff-map-on-demand__mount { width: 100%; }
+.ff-map-on-demand__mount iframe { display: block; width: 100%; height: 280px; border: 0; border-radius: 14px; }
+.ff-booking-page .contact-box_booking-frame:not(.is-active) { min-height: 0; }
+.ff-booking-page .contact-box_booking-frame:not(.is-active) #cal-inline { display: none; }
+.ff-booking-page #cal-inline[hidden] { display: none; }
+@media (max-width: 600px) {
+  .ff-embed-choice { padding: 18px 14px; }
+  .ff-embed-choice .ff-button { width: 100%; }
+  .ff-map-on-demand__mount iframe { height: 260px; }
+}

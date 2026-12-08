@@ -1,0 +1,18 @@
+@use '../base/variables' as *;
+
+.ff-footer-profiles {
+  display: flex;
+  justify-content: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  line-height: 1.5;
+}
+.ff-footer-profiles a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ff-footer-profiles a:focus-visible {
+  outline: 3px solid #f4c859;
+  outline-offset: 3px;
+}

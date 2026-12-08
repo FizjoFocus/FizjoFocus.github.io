@@ -1,0 +1,43 @@
+---
+import ConditionHead from '../components/ConditionHead.astro';
+import Nav from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import MobileContact from '../components/MobileContact.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import ArticleReview from '../components/ArticleReview.astro';
+
+const { title, description, schema } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <ConditionHead title={title} description={description} schema={schema} />
+  </head>
+  <body class="ff-conditions">
+    <a class="ff-skip-link" href="#main-content">Przejdź do treści</a>
+    <Nav />
+
+    <main id="main-content" tabindex="-1">
+      <Breadcrumbs title={title} />
+      <slot />
+      <ArticleReview />
+      <RelatedPages />
+      <RelatedArticles />
+    </main>
+
+    {Astro.url.pathname !== "/polityka-prywatnosci/" && <ContactCTA />}
+
+    <Footer />
+    <MobileContact />
+
+    <script>
+      import '../scripts/navigation'
+      import '../scripts/site-ui'
+      import '../scripts/faq'
+    </script>
+  </body>
+</html>

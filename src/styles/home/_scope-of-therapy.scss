@@ -1,0 +1,85 @@
+@use '../base/variables' as *;
+
+main {
+    // ZAKRES TERAPII
+
+    .scope-of-therapy {
+        display: flex;
+        flex-direction: column;
+
+        .scope-of-therapy-container {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .scope-of-therapy-item {
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px 60px 22px 28px;
+            text-decoration: none;
+            background: transparent;
+            border-bottom: 1px solid rgba($color-dark, 0.12);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: border-color 0.3s ease;
+
+            &.show {
+                opacity: 1;
+                transform: translateY(0);
+                transition:
+                    opacity 0.3s ease,
+                    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            &::after {
+                content: '→';
+                position: absolute;
+                right: 28px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-size: 1.5rem;
+                color: $color-primary;
+                transition: transform 0.3s ease;
+            }
+
+            &:hover {
+                border-color: $color-primary;
+
+                .methods-item-title h3 {
+                    color: $color-primary;
+                }
+
+                .methods-item-description {
+                    color: $color-dark;
+                }
+
+                &::after {
+                    transform: translate(6px, -50%);
+                }
+            }
+
+            &-title h3 {
+                font-size: 1.6rem;
+                font-weight: 600;
+                margin-bottom: 10px;
+                transition: color 0.3s;
+            }
+
+            &-description {
+                justify-content: center;
+                color: #666;
+                font-size: 0.95rem;
+                transition: color 0.3s;
+            }
+        }
+    }
+
+}

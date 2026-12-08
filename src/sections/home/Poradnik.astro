@@ -1,0 +1,29 @@
+---
+import { getLatestPosts, getReadingMinutes } from '../../data/poradnik';
+const posts = getLatestPosts().slice(0, 3);
+---
+{posts.length > 0 && (
+  <section class="ff-related ff-related--articles ff-latest-articles" id="najnowsze-artykuly" aria-labelledby="ff-latest-title">
+    <div class="ff-related__inner">
+      <div class="section-title ff-related__heading"><h2 id="ff-latest-title" class="ff-section-title">Najnowsze artykuły</h2></div>
+      <p class="ff-related__description">Praktyczna wiedza o&nbsp;fizjoterapii, bólu i&nbsp;rehabilitacji.</p>
+      <ul class="ff-related__grid">
+        {posts.map(post => (
+          <li><a class="ff-related__card" href={`/poradnik/${post.slug}/`}>
+            <div class="ff-related__card-title">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-3-2-6-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Z"/><path d="M12 6v15"/></svg>
+              <h3 class="ff-related__label">{post.heading}</h3>
+            </div>
+            <p class="ff-related__card-description">{post.excerpt}</p>
+            <p class="ff-latest-articles__meta">ok. {getReadingMinutes(post)}&nbsp;min czytania</p>
+          </a></li>
+        ))}
+      </ul>
+      <div class="ff-latest-articles__all"><a class="ff-button ff-button--outline" href="/poradnik/">Zobacz cały poradnik</a></div>
+    </div>
+  </section>
+)}
+<style>
+  .ff-latest-articles__meta { font-size: .88rem; color: #4d6371; margin: 0; text-align: center; }
+  .ff-latest-articles__all { display: flex; justify-content: center; }
+</style>

@@ -1,0 +1,86 @@
+@use '../base/variables' as *;
+
+/* Podstrona O mnie: układ, typografia i galeria; nadpisania bez ingerencji w inne widoki. */
+.ff-about-page { max-width: var(--ff-layout-max); }
+.ff-about-page__header { margin-bottom: 28px; }
+.ff-about-page__lead { font-size:clamp(1.12rem,2vw,1.32rem);line-height:1.52;color:#3e586e; }
+.ff-about-page__intro { grid-template-columns:minmax(220px,310px) 1fr;gap:clamp(24px,4vw,42px);margin-bottom:32px; }
+.ff-about-page__portrait { margin:0;max-width:310px; }
+.ff-about-page__portrait img { aspect-ratio:488/650;object-fit:cover;border-radius:14px;box-shadow:0 8px 22px rgba(8,42,70,.13); }
+.ff-about-page__portrait figcaption { margin-top:8px;font-size:.82rem;color:#60778b; }
+.ff-about-page__intro-copy p { margin-bottom:15px; }
+/* O mnie: wcięcie pierwszego wiersza jak w tekstach na stronie fizjoterapii.
+   Dotyczy tylko zwykłych akapitów; wyróżniona licencja, nagłówek,
+   opisy etapów, biogramy w osi czasu i opisy kart pozostają bez zmian. */
+.ff-about-page__intro-copy > p:not(.ff-about-page__license),
+.ff-about-page > section > p {
+  text-align: justify;
+  text-indent: 2em;
+}
+@media (max-width: 767px) {
+  .ff-about-page__intro-copy > p:not(.ff-about-page__license),
+  .ff-about-page > section > p {
+    text-align: justify;
+    text-indent: 0;
+  }
+}
+.ff-about-page__license { padding:14px 16px;border-left:4px solid #178ac7;background:#eef7fd;border-radius:0 8px 8px 0; }
+.ff-about-page__license { text-align:left;text-indent:0; }
+.ff-about-page__license-heading { display:flex;align-items:center;gap:10px;line-height:1.45; }
+.ff-about-page__license-icon { flex-shrink:0;color:#178ac7; }
+.ff-about-page__license-links { display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 24px;margin-top:5px; }
+.ff-about-page__license a { display:block;width:fit-content;max-width:100%;font-size:.94rem; }
+.ff-about-page__license a:focus-visible { outline:2px solid #1976ba;outline-offset:3px; }
+.ff-about-page__quicklinks { display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 4px; }
+.ff-about-page > section { margin:32px 0; }
+.ff-about-page__list { padding-left:25px;margin:10px 0 18px; }
+.ff-about-page__list li { margin-bottom:8px; }
+.ff-about-page__steps { padding-left:24px;display:grid;gap:12px;margin:12px 0 18px; }
+.ff-about-page__steps li { padding-left:5px; }
+.ff-about-page__timeline { list-style:none;margin:0;padding:0;display:grid; }
+.ff-about-page__timeline li { display:grid;grid-template-columns:minmax(155px,225px) 1fr;gap:18px;border-bottom:1px solid #e0e9f0;padding:15px 0; }
+.ff-about-page__timeline li:last-child {border-bottom:0;}
+.ff-about-page__timeline h3 { font-size:1.02rem;line-height:1.45;margin:0 0 5px;color:#153e5d; }
+.ff-about-page__timeline p {font-size:.97rem;margin:0;color:#3c5366;}
+.ff-about-page__period {font-size:.88rem;color:#0d6b9c;font-weight:700;}
+
+/* Certyfikaty obok kursów – tylko strona „O mnie”. */
+.ff-about-page__course-row {display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:18px;min-width:0;}
+.ff-about-page__course-description {min-width:0;}
+.ff-about-page__certificate {display:flex;flex-direction:column;align-items:center;gap:5px;justify-self:end;width:96px;padding:5px;border:1px solid #cadbe7;border-radius:9px;background:#fff;text-decoration:none;transition:border-color 0.3s ease,box-shadow 0.3s ease;}
+.ff-about-page__certificate img {display:block;width:100%;height:108px;object-fit:contain;object-position:center;background:#fff;border-radius:4px;}
+.ff-about-page__certificate span {font-size:.73rem;line-height:1.25;color:#145b86;font-weight:700;}
+.ff-about-page__certificate:hover,.ff-about-page__certificate:focus-visible {border-color:#1388c6;box-shadow:0 4px 12px rgba(13,73,108,.14);}
+.ff-about-page__certificate:focus-visible {outline:3px solid #1976ba;outline-offset:3px;}
+.ff-about-page__certificate-dialog {position:fixed;inset:0;margin:auto;border:0;border-radius:13px;padding:20px;max-width:min(94vw,1100px);max-height:94dvh;width:max-content;min-width:0;background:#fff;box-shadow:0 15px 55px rgba(0,0,0,.28);overflow:auto;}
+.ff-about-page__certificate-dialog::backdrop {background:rgba(7,19,34,.82);}
+.ff-about-page__certificate-dialog-inner {display:flex;flex-direction:column;align-items:center;gap:10px;}
+.ff-about-page__certificate-close {position:sticky;top:0;align-self:flex-end;z-index:1;width:42px;height:42px;border-radius:50%;border:0;background:#163e5d;color:white;font-size:1.7rem;line-height:1;cursor:pointer;}
+.ff-about-page__certificate-close:focus-visible {outline:3px solid #1c83c1;outline-offset:3px;}
+.ff-about-page__certificate-large {display:block;max-width:100%;max-height:calc(94dvh - 135px);width:auto;height:auto;object-fit:contain;}
+.ff-about-page__certificate-caption {margin:0;text-align:center;color:#193b53;font-size:.94rem;}
+@media (max-width:480px) {
+  .ff-about-page__course-row {grid-template-columns:minmax(0,1fr) 78px;gap:10px;}
+  .ff-about-page__certificate {width:78px;padding:4px;}
+  .ff-about-page__certificate img {height:92px;}
+  .ff-about-page__certificate span {font-size:.68rem;}
+  .ff-about-page__certificate-dialog {padding:10px;max-width:96vw;}
+}
+
+.ff-about-page__education {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.ff-about-page__education > div {padding:18px;background:#edf6fc;border-radius:10px;}
+.ff-about-page__education p { margin:5px 0 0; }
+.ff-about-page__gallery {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.ff-about-page__gallery figure { margin:0; }
+.ff-about-page__gallery img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;}
+.ff-about-page__gallery figcaption {font-size:.84rem;color:#587083;padding:7px 2px;}
+.ff-about-page__profiles {padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ff-about-page__profiles li { display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #d7e6f0;border-radius:10px; }
+.ff-about-page__profiles li a {font-weight:700;}
+.ff-about-page__profiles li span {color:#546b7c;font-size:.87rem;}
+@media(max-width:720px) {
+  .ff-about-page__intro {grid-template-columns:1fr;}
+  .ff-about-page__portrait {width:min(100%,300px);justify-self:center;margin-inline:auto;}
+  .ff-about-page__timeline li {grid-template-columns:1fr;gap:4px;padding:13px 0;}
+  .ff-about-page__education,.ff-about-page__profiles,.ff-about-page__gallery {grid-template-columns:1fr;}
+}

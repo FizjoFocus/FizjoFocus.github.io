@@ -1,0 +1,134 @@
+@use 'variables' as *;
+
+// Jeden system nagłówków. Klasy oznaczają rolę wizualną, nie zmieniają hierarchii HTML.
+$heading-ink: #123f5f;
+$heading-gradient: linear-gradient(120deg, rgba($color-primary, .9), rgba(12, 63, 95, .9));
+
+@mixin gradient-text {
+  color: $heading-ink;
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    background: var(--ff-heading-gradient, #{$heading-gradient});
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@mixin accent-line($alignment: center) {
+  &::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    @if $alignment == center { margin: 6px auto 0; }
+    @else { margin: 6px 0 0; }
+    background: var(--ff-heading-accent, #{$color-primary});
+    border-radius: 2px;
+  }
+}
+
+@mixin section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  position: relative;
+  display: inline-block;
+  padding: 0 12px;
+  @include gradient-text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, .25);
+  @include accent-line;
+}
+
+// H1 podstron, bez ograniczania szerokości i bez kapitalików.
+main h1.ff-page-title {
+  width: 100%;
+  max-width: none;
+  display: block;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+  text-align: center;
+  margin: 0 0 24px;
+  @include gradient-text;
+  @include accent-line;
+}
+
+// Dolegliwości i zakres terapii: H1 pisany wielkimi literami.
+body:is(.ff-conditions, .ff-therapies) main h1.ff-page-title {
+  text-transform: uppercase;
+}
+
+// Główne sekcje terapii, FAQ i powiązane materiały.
+body:not(.ff-home) main h2.ff-section-title {
+  @include section-title;
+  display: block;
+  width: 100%;
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+body:not(.ff-home) main .section-title > h2.ff-section-title,
+body:not(.ff-home) main .ff-related__heading > h2.ff-section-title {
+  margin: 0;
+}
+
+// Zwykłe nagłówki tekstu, bez wielkich liter i bez cienia.
+main h2.ff-content-title {
+  display: block;
+  width: 100%;
+  font-size: clamp(1.4rem, 2.8vw, 1.8rem);
+  line-height: 1.35;
+  font-weight: 700;
+  text-transform: none;
+  text-align: left;
+  margin: 0 0 14px;
+  padding: 0;
+  border-bottom: 0;
+  @include gradient-text;
+  @include accent-line(left);
+}
+
+// Przygotowanie i przebieg wizyty na podstronach metod: wyrównanie do lewej.
+main .methods-page-detail .method-accordion-faq > h2.ff-content-title {
+  width: 100%;
+  text-align: left;
+}
+
+// H3 treści oraz proste nagłówki dokumentów – bez dekoracji.
+main .ff-subtitle {
+  color: $heading-ink;
+  text-align: left;
+  font-weight: 700;
+  text-transform: none;
+  cursor: auto;
+}
+main h3.ff-subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.45;
+  padding: 0;
+  margin: 20px 0 10px;
+}
+main h2.ff-subtitle {
+  font-size: clamp(1.4rem, 2.8vw, 1.8rem);
+  line-height: 1.35;
+  margin: 28px 0 10px;
+}
+
+// Ostrzeżenia nadal mają odrębny kolor, ale korzystają z tej samej typografii.
+.ff-condition__safety, .ff-guide__safety {
+  --ff-heading-gradient: linear-gradient(120deg, #a42f3b, #78202b);
+  --ff-heading-accent: #a42f3b;
+}
+
+// Etykieta kategorii wyłącznie w artykułach poradnika.
+main .ff-guide p.ff-eyebrow {
+  color: #096b9e;
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  text-indent: 0;
+  margin: 0 0 10px;
+}

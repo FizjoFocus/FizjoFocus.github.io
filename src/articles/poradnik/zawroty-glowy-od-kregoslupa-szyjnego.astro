@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/MethodLayout.astro';
+import { getPoradnikPost } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+const post = getPoradnikPost(Astro.url.pathname)!;
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout title={post.title} description={post.description}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow">Poradnik Fizjohttps://www.cylex-polska.pl/admin/edit-user/user-dashboard/Focus · {post.category}</p>
+      <h1 class="ff-page-title">{post.heading}</h1>
+      <p class="ff-guide__lead">Zawroty głowy mogą współwystępować zhttps://www.cylex-polska.pl/admin/edit-user/user-dashboard/bólem lub sztywnością karku, jednak nie dowodzi to, że pochodzą zhttps://www.cylex-polska.pl/admin/edit-user/user-dashboard/kręgosłupa szyjnego. Objawy wywoływane ruchem głowy często mają inne przyczyny, na przykład przedsionkowe. Zanim rozpocznie się terapię szyi, trzeba ocenić charakter dolegliwości ihttps://www.cylex-polska.pl/admin/edit-user/user-dashboard/wykluczyć sytuacje wymagające pilnej pomocy medycznej.</p>
+      <div class="ff-guide__byline">
+        <a href="/o-mnie/" aria-label="Poznaj autora artykułu"><img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="54" height="72" loading="lazy" decoding="async" /></a>
+        <div>
+          <strong><a href="/o-mnie/">mgr Paweł Kozyra</a></strong>
+          <span>Fizjoterapeuta · PWZFz 66039</span>
+          <span>Opublikowano: <time datetime={post.published}>{formatDate(post.published)} r.</time> · ok. {post.minutes} min czytania</span>
+        </div>
+      </div>
+    </header>
+    <aside class="ff-guide__summary" aria-labelledby="skrot-title">
+      <h2 id="skrot-title" class="ff-content-title">W skrócie</h2>
+      <p><strong>Nowe, nagłe ihttps://www.cylex-polska.pl/admin/edit-user/user-dashboard/nasilone zawroty głowy zhttps://www.cylex-polska.pl/admin/edit-user/user-dashboard/zaburzeniami chodu, mowy, widzenia lub niedowładem wymagają natychmiastowej pomocy.</strong> Zadzwoń pod numer 112 lub 999.</p>
+      <p>Szyjne pochodzenie zawrotów pozostaje przedmiotem dyskusji naukowej. Nie można go potwierdzić samym badaniem napięcia mięśni karku.</p>
+    </aside>
+    <nav class="ff-guide__toc" aria-label="Spis treści">
+      <strong>Whttps://www.cylex-polska.pl/admin/edit-user/user-dashboard/tym artykule:</strong>
+      <a href="#bezpieczenstwo">Kiedy zawroty głowy wymagają pilnej pomocy?</a>
+      <a href="#rodzaje">Czy każdy rodzaj zawrotów oznacza to samo?</a>
+      <a href="#szyja">Czy napięty kark może powodować zawroty?</a>
+      <a href="#rehabilitacja">Kiedy fizjoterapia może być odpowiednia?</a>
+      <a href="#wywiad">Co zapisać przed konsultacją?</a>
+      <a href="#faq">Najczęstsze pytania</a>
+    </nav>
+    <section class="ff-guide__safety" id="bezpieczenstwo" aria-labelledby="bezpieczenstwo-title">
+      <h2 id="bezpieczenstwo-title" class="ff-content-title">Kiedy zawroty głowy wymagają pilnej pomocy?</h2>
+      <p>Nie czekaj na wizytę u&nbsp;fizjoterapeuty, gdy nagłym zawrotom towarzyszy którykolwiek z&nbsp;poniższych objawów:</p>
+      <ul>
+        <li>Nowe osłabienie lub drętwienie kończyny albo twarzy, trudność w&nbsp;mówieniu lub połykaniu.</li>
+        <li>Podwójne widzenie, nagła utrata widzenia lub znaczne zaburzenie koordynacji.</li>
+        <li>Nagła niemożność samodzielnego stania lub chodzenia, utrata świadomości.</li>
+        <li>Nagły silny, nietypowy ból głowy lub szyi, szczególnie wraz z&nbsp;nowymi objawami neurologicznymi.</li>
+      </ul>
+      <p>Wezwij pomoc pod numerem 112 lub 999, także jeśli objawy neurologiczne już ustąpiły. Nie prowadź samochodu. Pierwszy epizod nagłych, silnych i&nbsp;utrzymujących się zawrotów również wymaga pilnej oceny lekarskiej, nawet bez typowych objawów udaru.</p>
+    </section>
+    <section id="rodzaje" aria-labelledby="rodzaje-title">
+      <h2 id="rodzaje-title" class="ff-content-title">Czy każdy rodzaj zawrotów oznacza to samo?</h2>
+      <p>Niektórzy pacjenci opisują wirowanie otoczenia, inni kołysanie, niestabilność lub uczucie zbliżającego się omdlenia. Samo określenie „zawroty głowy” jest zbyt szerokie, by ustalić przyczynę. Istotne są czas trwania, sytuacja wyzwalająca, objawy towarzyszące i&nbsp;przebieg epizodów.</p>
+      <p>Krótkie wirowanie po zmianie pozycji głowy może sugerować łagodne napadowe położeniowe zawroty głowy (BPPV). Nawracające epizody mogą wiązać się m.in. z&nbsp;migreną przedsionkową. Uczucie omdlenia po wstaniu wymaga rozważenia innych mechanizmów, na przykład spadku ciśnienia. To przykłady, nie rozpoznania do samodzielnego postawienia.</p>
+    </section>
+    <section id="szyja" aria-labelledby="szyja-title">
+      <h2 id="szyja-title" class="ff-content-title">Czy napięty kark może powodować zawroty?</h2>
+      <p>Ból szyi i&nbsp;zawroty mogą pojawiać się jednocześnie, także wtedy, gdy napięcie karku jest reakcją na unikanie ruchu głową. Stanowisko Bárány Society z&nbsp;2022 roku wskazuje, że dowody na mechanistyczny związek typowych zawrotów wirowych z&nbsp;patologią szyi są niewystarczające. Nie ustalono wiarygodnych kryteriów diagnostycznych do rutynowego stosowania.</p>
+      <p>Dlatego krótkotrwała poprawa po masażu albo zmiana zakresu ruchu szyi nie potwierdza źródła zawrotów. W&nbsp;zależności od objawów potrzebna bywa ocena lekarza, w&nbsp;tym laryngologiczna lub neurologiczna.</p>
+    </section>
+    <section id="rehabilitacja" aria-labelledby="rehabilitacja-title">
+      <h2 id="rehabilitacja-title" class="ff-content-title">Kiedy fizjoterapia może być odpowiednia?</h2>
+      <p>Fizjoterapia może pomóc w&nbsp;odpowiednio rozpoznanych zaburzeniach przedsionkowych lub współistniejącym problemie narządu ruchu. Przy potwierdzonej obwodowej hipofunkcji przedsionkowej stosuje się między innymi indywidualnie dobrane ćwiczenia stabilizacji spojrzenia, równowagi i&nbsp;chodu. Przy BPPV wykorzystuje się odpowiednie manewry po potwierdzeniu rozpoznania.</p>
+      <p>Jeśli dominuje ból karku, zakres fizjoterapii ustalamy osobno na podstawie badania. Nie wykonuj gwałtownych manipulacji szyją ani przypadkowych ćwiczeń prowokujących zawroty bez oceny ich przyczyny.</p>
+    </section>
+    <section id="wywiad" aria-labelledby="wywiad-title">
+      <h2 id="wywiad-title" class="ff-content-title">Co zapisać przed konsultacją?</h2>
+      <ul>
+        <li>Kiedy pojawił się pierwszy epizod i&nbsp;jak długo trwa każdy kolejny?</li>
+        <li>Czy objawy zaczynają się po wstaniu, zmianie pozycji w&nbsp;łóżku czy także w&nbsp;bezruchu?</li>
+        <li>Czy występują ból głowy, szum w&nbsp;uchu, pogorszenie słuchu, nudności albo problemy ze wzrokiem?</li>
+        <li>Czy doszło niedawno do urazu szyi, zmian leków lub omdlenia?</li>
+      </ul>
+      <p>Jeżeli zawroty są nowe, utrzymują się lub nawracają bez rozpoznania, zacznij od konsultacji medycznej.</p>
+    </section>
+    <section class="faq ff-guide__faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="ff-section-title">Najczęstsze pytania</h2>
+      <div class="faq_container" id="faq-title-container">
+        <div class="faq_container-item">
+          <h3>Czy rezonans szyi potwierdzi przyczynę zawrotów?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy rezonans szyi potwierdzi przyczynę zawrotów?" aria-expanded="false" aria-controls="faq-title-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Zmiany w&nbsp;obrazie szyi mogą występować także bez zawrotów. Wynik należy interpretować razem z&nbsp;badaniem i&nbsp;wywiadem.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy mogę ćwiczyć podczas zawrotów?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę ćwiczyć podczas zawrotów?" aria-expanded="false" aria-controls="faq-title-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Zależy to od przyczyny. Przy nowych lub niewyjaśnionych objawach nie prowokuj ich samodzielnie przed oceną medyczną.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy wszystkie zawroty leczy fizjoterapeuta?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy wszystkie zawroty leczy fizjoterapeuta?" aria-expanded="false" aria-controls="faq-title-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Część przyczyn wymaga diagnostyki lub leczenia lekarskiego; fizjoterapia ma określone wskazania.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ff-guide__references" aria-labelledby="zrodla-title">
+      <h2 id="zrodla-title" class="ff-content-title">Źródła i&nbsp;sposób ich interpretacji</h2>
+      <ol>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/36404562/" target="_blank" rel="noopener noreferrer">Bárány Society (2022) – stanowisko dotyczące zawrotów szyjnych</a> – ograniczenia dowodów na szyjne pochodzenie zawrotów oraz trudności w&nbsp;rozpoznawaniu.</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/34864777/" target="_blank" rel="noopener noreferrer">Hall i&nbsp;wsp. (2022) – rehabilitacja przedsionkowa</a> – wytyczne dla obwodowej hipofunkcji przedsionkowej, nie dla wszystkich zawrotów głowy.</li>
+        <li><a href="https://pacjent.gov.pl/zapobiegaj/niespodziewany-udar" target="_blank" rel="noopener noreferrer">Pacjent.gov.pl – niespodziewany udar</a> – objawy i&nbsp;pilna pomoc w&nbsp;podejrzeniu udaru.</li>
+      </ol>
+      <p class="ff-guide__disclaimer">Artykuł ma charakter edukacyjny, nie służy do samodzielnej diagnozy i&nbsp;nie zastępuje indywidualnej konsultacji medycznej. Informacje organizacyjne mogą ulec zmianie.</p>
+    </section>
+    <aside class="ff-guide__author" aria-label="Informacje o autorze">
+      <img src="/img/Zdjęcie_profilowe_small.webp" width="84" height="112" alt="mgr Paweł Kozyra – fizjoterapeuta" loading="lazy" decoding="async" />
+      <div><strong>mgr Paweł Kozyra</strong><p>Fizjoterapeuta, PWZFz 66039. Absolwent AWF we Wrocławiu. Zawodowo pracuję od 2018 roku, prowadząc fizjoterapię w&nbsp;gabinecie i&nbsp;podczas wizyt domowych.</p><a href="/o-mnie/">Więcej o&nbsp;moim wykształceniu i&nbsp;doświadczeniu</a></div>
+    </aside>
+    <nav class="ff-guide__bottom-links" aria-label="Powiązane strony">
+      <a href="/dolegliwosci/zawroty-glowy-a-kregoslup-szyjny-wroclaw/">Zawroty głowy a&nbsp;kręgosłup szyjny</a>
+      <a href="/dolegliwosci/rehabilitacja-glowy-i-karku-wroclaw/">Rehabilitacja głowy i&nbsp;karku</a>
+      <a href="/cennik/">Cennik wizyt</a>
+      <a href="/umow-wizyte/">Umów wizytę w&nbsp;gabinecie</a>
+      <a href="/poradnik/">Wróć do poradnika</a>
+    </nav>
+  </article>
+</Layout>

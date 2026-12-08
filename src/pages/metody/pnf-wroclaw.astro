@@ -1,202 +1,257 @@
 ---
-    import Layout from '../../layouts/methodslauout.astro';
+import CertificateDialog from '../../components/CertificateDialog.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/pnf-wroclaw/';
+const description = `Metoda PNF we Wrocławiu: indywidualne ćwiczenia koordynacji, chodu i funkcji kończyn. Poznaj przebieg terapii. Wizyta ${officeVisitPrice} zł/60 min.`;
+const schema = makeMethodServiceSchema(path, { title: "PNF Wrocław – torowanie nerwowo-mięśniowe w rehabilitacji", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-title="Metoda PNF Wrocław – Rehabilitacja Neurologiczna | Fizjo Focus"
-  description="Profesjonalna rehabilitacja metodą PNF we Wrocławiu. Skuteczna terapia wzorców ruchowych w neurologii i ortopedii. Odzyskaj sprawność z Fizjo Focus."
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "Neurology"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/pnf-wroclaw/#therapy",
-      "name": "Rehabilitacja metodą PNF (Proprioceptive Neuromuscular Facilitation)",
-      "description": "Profesjonalna rehabilitacja neurologiczna i ortopedyczna metodą PNF we Wrocławiu. Skuteczne torowanie prawidłowych wzorców ruchowych, przywracanie siły mięśniowej i koordynacji.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/pnf-wroclaw/"
-      },
-      "aspect": [
-        "proprioceptywne torowanie nerwowo-mięśniowe",
-        "stymulacja układu nerwowego",
-        "nauka prawidłowych wzorców ruchu",
-        "wzmacnianie propriocepcji"
-      ],
-      "indication": [
-        "Udar mózgu",
-        "Stwardnienie rozsiane (SM)",
-        "Choroba Parkinsona",
-        "Uszkodzenie rdzenia kręgowego",
-        "Złamania",
-        "Skręcenia",
-        "Zwichnięcia",
-        "Dolegliwości bólowe",
-        "Przeciążenia",
-        "Wady postawy",
-        "Rehabilitacja pooperacyjna",
-        "Urazy sportowe",
-        "Zaburzenia koordynacji ruchowej",
-        "Zaburzenia równowagi",
-        "Ograniczenia zakresu ruchu",
-        "Osłabienie siły mięśniowej",
-        "Napięcia mięśniowe"
-      ]
-    }
-  ]
-}'
->
-
- <section class="methods-page-detail">
+<Layout title="PNF Wrocław – torowanie nerwowo-mięśniowe | Fizjo Focus" description={description} schema={schema}>
+<section class="methods-page-detail">
             <div class="container">
 
                 <header class="methods-page-header">
                     <img src="/icons/methods-icons/pnf-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-                    <h1>Metoda PNF</h1>
-                    <p class="subheader-detail">Toruj prawidłowe wzorce</p>
+                    <h1 class="ff-page-title">PNF Wrocław – torowanie nerwowo-mięśniowe w&nbsp;rehabilitacji</h1>
+                    <p class="subheader-detail">Ćwiczenia ukierunkowane na konkretną funkcję</p>
                 </header>
 
-                <div class="methods-text-main">
-                    <p>PNF (Proprioceptive Neuromuscular Facilitation), czyli Proprioceptywna Nerwowo-mięśniowa
-                        Facilitacja / torowanie ruchu to metoda, której celem jest poprawa zakresu ruchu, siły
-                        mięśniowej, koordynacji ruchowej, zaburzonych wzorców ruchowych oraz powrót do samodzielnego
-                        funkcjonowania. Została opracowana w&nbsp;latach 40. XX wieku przez amerykańskiego lekarza,
-                        dr Hermanna Kabata, i&nbsp;jego współpracowników. Bazuje na stymulacji układu nerwowego
-                        i&nbsp;mięśniowego za pomocą naturalnych wzorców ruchowych, które angażują wiele grup
-                        mięśniowych jednocześnie. Metoda wykorzystuje propriocepcję, kontakt dotykowy i&nbsp;komendy
-                        werbalne, aby pomóc pacjentowi w&nbsp;przywracaniu prawidłowych funkcji ruchowych.
-                    </p>
+                <div class="methods-text-main method-article-lead">
+                  <p>PNF (Proprioceptive Neuromuscular Facilitation), czyli proprioceptywne torowanie nerwowo-mięśniowe, to podejście do rehabilitacji ruchowej rozwijane od połowy XX wieku przez Hermana Kabata i&nbsp;współpracowników. Wykorzystuje m.in. wielopłaszczyznowe wzorce ruchu, kontakt manualny, opór oraz wskazówki słowne, aby ułatwiać wykonanie zadania.</p>
+                  <p>W&nbsp;Fizjo&nbsp;Focus korzystam z&nbsp;elementów PNF w&nbsp;pracy z&nbsp;osobami po urazach i&nbsp;z&nbsp;wybranymi trudnościami neurologicznymi. Nie jest to jednak jedna procedura działająca tak samo u&nbsp;wszystkich. Dobieram ćwiczenia do obecnej sprawności, możliwości uczenia się ruchu i&nbsp;celu pacjenta - na przykład bezpieczniejszego wstawania, sięgania, chodzenia lub pracy ręką.</p>
                 </div>
 
-                <div class="methods-text-content">
-                    <h2 class="small-header">👉 Zastosowanie metody PNF w&nbsp;fizjoterapii:</h2>
-                    <div class="table pnf">
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <th scope="row">Neurologia</th>
-                                    <td>udar mózgu, stwardnienie rozsiane (SM), choroba Parkinsona, uszkodzenie rdzenia
-                                        kręgowego</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Ortopedia</th>
-                                    <td>złamania, skręcenia, zwichnięcia, dolegliwości bólowe, przeciążenia, wady
-                                        postawy, rehabilitacja pooperacyjna</td>
-                                </tr>
-                                <tr class="pnf-table">
-                                    <th scope="row" class="pnf-table">Sport</th>
-                                    <td class="pnf-table">poprawa elastyczności tkanek, koordynacji, siły, szybkości,
-                                        zakresu ruchomości, równowagi</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                <div class="methods-content">
+                  <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+                    <section aria-labelledby="pnf-zasady">
+                      <h2 class="small-header ff-content-title" id="pnf-zasady">Na czym polega ta metoda?</h2>
+                      <p>Podczas ćwiczeń PNF terapeuta może prowadzić ruch kończyny w&nbsp;określonym kierunku, stosować stopniowany opór i&nbsp;prosić o&nbsp;wykonanie zadania w&nbsp;konkretnym rytmie. Wykorzystuje się również pracę tułowia, zmianę pozycji i&nbsp;przejścia między czynnościami.</p>
+                      <p>Nie chodzi wyłącznie o&nbsp;zwiększenie siły jednego mięśnia. Często ćwiczymy współpracę wielu segmentów ciała oraz zdolność przeniesienia ruchu na codzienną aktywność. Nazwa „torowanie” opisuje koncepcję treningową; nie oznacza, że w&nbsp;trakcie sesji da się bezpośrednio zobaczyć lub „naprawić” określoną drogę nerwową.</p>
+                    </section>
 
-                    <h2 class="small-header">👉 Główne korzyści z&nbsp;terapii metodą PNF:</h2>
-                    <ul>
-                        <li>zwiększenie siły mięśniowej</li>
-                        <li>przywracanie funkcji ruchowych</li>
-                        <li>poprawa koordynacji i&nbsp;równowagi</li>
-                        <li>poprawa zakresu ruchu i&nbsp;elastyczności</li>
-                        <li>redukcja bólu i&nbsp;napięcia mięśniowego</li>
-                        <li>wzmacnianie propriocepcji</li>
-                    </ul>
+                    <section aria-labelledby="pnf-problemy">
+                      <h2 class="small-header ff-content-title" id="pnf-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+                      <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+                      <ul>
+                        <li><a href="/dolegliwosci/rehabilitacja-reki-wroclaw/">Ograniczona funkcja ręki</a> – gdy ćwiczymy chwyt, sięganie lub koordynację.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-stopy-i-podudzia-wroclaw/">Trudności w&nbsp;poruszaniu po urazie kończyny dolnej</a> – gdy celem jest bezpieczny chód i&nbsp;kontrola podporu.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-kolana-wroclaw/">Rehabilitacja po urazie kolana</a> – gdy trzeba odbudować funkcję w&nbsp;siadzie, staniu i&nbsp;ruchu.</li>
+                        <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Ćwiczenie stabilności tułowia</a> – gdy ważna jest współpraca kończyn z&nbsp;tułowiem podczas codziennych czynności.</li>
+                      </ul>
+                    </section>
+
+                    <section aria-labelledby="pnf-wizyta">
+                      <h2 class="small-header ff-content-title" id="pnf-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+                      <ol class="ff-process-steps">
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Ustalenie celu</h3>
+                            <span class="ff-process-steps__description">Rozmawiamy o&nbsp;tym, co chcesz odzyskać: np. wejście po schodach, utrzymanie równowagi, używanie dłoni czy samodzielne wstawanie.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Ocena zadania</h3>
+                            <span class="ff-process-steps__description">Sprawdzam zakres ruchu, siłę, koordynację i&nbsp;sposób wykonywania konkretnej czynności. U&nbsp;osób neurologicznych uwzględniam dokumentację i&nbsp;zalecenia lekarza.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Terapia ruchem</h3>
+                            <span class="ff-process-steps__description">Wprowadzam wybrane wzorce PNF, kontakt manualny lub opór w&nbsp;zakresie możliwym do bezpiecznego wykonania.</span>
+                          </div>
+                        </li>
+                        <li class="ff-process-steps__item">
+                          <div class="ff-process-steps__content">
+                            <h3 class="ff-process-steps__title">Przeniesienie efektu</h3>
+                            <span class="ff-process-steps__description">Ćwiczymy zadanie zbliżone do sytuacji codziennej i&nbsp;ustalamy, co możesz samodzielnie powtarzać między spotkaniami.</span>
+                          </div>
+                        </li>
+                      </ol>
+                      <div class="method-visit-panel">
+                        <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                        <div class="ff-contact-cta__actions">
+                          <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                          <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section class="faq method-accordion-faq" aria-labelledby="pnf-informacje">
+                      <h2 class="small-header ff-content-title" id="pnf-informacje">
+                        Przygotowanie, przebieg i&nbsp;bezpieczeństwo wizyty
+                      </h2>
+                      <div class="faq_container" id="faq-pnf-informacje">
+                        <div class="faq_container-item" id="pnf-przygotowanie">
+                          <h3>Jak przygotować się do wizyty?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-pnf-informacje-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-informacje-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Załóż wygodny strój i&nbsp;zabierz ważne wyniki oraz zalecenia pooperacyjne. W&nbsp;razie trudności z&nbsp;poruszaniem można przyjść z&nbsp;osobą pomagającą, jeśli tak jest Ci wygodniej.</p>
+                            <p>Terapia bywa aktywna: wykonujesz ruch samodzielnie, z&nbsp;pomocą terapeuty albo z&nbsp;niewielkim oporem. Nie chodzi o&nbsp;forsowanie ograniczeń za wszelką cenę. Obciążenie powinno być wyzwaniem możliwym do wykonania bez niekontrolowanego nasilania objawów.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="pnf-praktyka">
+                          <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-pnf-informacje-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-informacje-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Podczas pracy z&nbsp;pacjentem neurologicznym samo przeprowadzenie kończyny po wzorcu PNF nie jest jeszcze osiągnięciem celu. Warto sprawdzić, czy łatwiej wykonuje on zadanie poza kozetką: chwyta przedmiot, przesuwa się w&nbsp;łóżku, wstaje lub bezpieczniej chodzi. Właśnie taki transfer wyznacza sens wyboru techniki.</p>
+                            <p>W&nbsp;rehabilitacji ortopedycznej wykorzystuję podobną zasadę. Jeżeli poprawiła się kontrola ręki podczas ćwiczenia z&nbsp;oporem, kolejnym etapem może być sięganie po przedmiot, przenoszenie ciężaru lub powrót do pracy. Program powinien uwzględniać poziom zmęczenia, bezpieczeństwo oraz możliwość samodzielnego powtarzania zadania.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="pnf-efekty">
+                          <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-pnf-informacje-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-informacje-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>U&nbsp;części osób celem będzie samodzielniejszy ruch, u&nbsp;innych większa siła czy lepsza koordynacja. Nie zawsze postęp oznacza pełny powrót do sprawności sprzed choroby; czasami ważne są drobne, mierzalne zmiany w&nbsp;codziennym funkcjonowaniu.</p>
+                            <p>Nie podaję jednej liczby wizyt PNF dla wszystkich. Plan po udarze, złamaniu czy długotrwałym unieruchomieniu może być bardzo różny. Tempo zależy od rozpoznania, etapu rehabilitacji, możliwości treningowych i&nbsp;systematycznej pracy.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item" id="pnf-bezpieczenstwo">
+                          <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-pnf-informacje-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-informacje-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Po urazach i&nbsp;operacjach obowiązują ograniczenia wynikające z&nbsp;procesu gojenia. Przy narastającym osłabieniu, nowych objawach neurologicznych, ostrym bólu lub niestabilnym stanie ogólnym konieczna jest odpowiednia konsultacja medyczna.</p>
+                            <p>PNF nie zastępuje leczenia choroby podstawowej, a&nbsp;w&nbsp;rehabilitacji neurologicznej powinno być elementem szerszego programu obejmującego zadania funkcjonalne, trening i&nbsp;ocenę bezpieczeństwa.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                    <section aria-labelledby="pnf-szkolenia">
+                      <h2 class="small-header ff-content-title" id="pnf-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+                      <p>Ukończyłem szkolenie PNF na poziomie podstawowym.</p>
+                      <div class="method-certificate-wrap">
+                        <div class="method-certificate-list">
+                          <a class="method-certificate" href="/img/Kursy_w_WebP/PNF_Podstawowy_page-0001.webp" data-certificate-title="PNF – kurs podstawowy" aria-label="Powiększ certyfikat szkolenia: PNF – kurs podstawowy">
+                            <img src="/img/Kursy_w_WebP_miniatury/PNF_Podstawowy_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: PNF – kurs podstawowy" />
+                            <span>Otwórz certyfikat: PNF – kurs podstawowy</span>
+                          </a>
+                        </div>
+                      </div>
+                      <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+                    </section>
+
+                    <section class="faq method-accordion-faq" aria-labelledby="pnf-faq">
+                      <h2 class="small-header ff-section-title" id="pnf-faq">Najczęstsze pytania pacjentów</h2>
+                      <div class="faq_container" id="faq-pnf-pacjenci">
+                        <div class="faq_container-item">
+                          <h3>Czy PNF to ćwiczenia tylko po udarze?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy PNF to ćwiczenia tylko po udarze?" aria-expanded="false" aria-controls="faq-pnf-pacjenci-1">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-pacjenci-1" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie. Podejście jest wykorzystywane także w&nbsp;rehabilitacji ortopedycznej, jednak rodzaj ćwiczeń należy dobrać do konkretnego problemu.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy podczas PNF terapeuta porusza moją ręką lub nogą?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy podczas PNF terapeuta porusza moją ręką lub nogą?" aria-expanded="false" aria-controls="faq-pnf-pacjenci-2">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-pacjenci-2" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Czasem pomaga prowadzić ruch, ale celem jest możliwie aktywny udział pacjenta i&nbsp;stopniowe zwiększanie samodzielności.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy ćwiczenia PNF bolą?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy ćwiczenia PNF bolą?" aria-expanded="false" aria-controls="faq-pnf-pacjenci-3">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-pacjenci-3" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie powinny wymagać forsowania ostrego bólu. Opór i&nbsp;zakres ruchu dostosowuje się do tolerancji oraz celu.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Ile trwa rehabilitacja PNF?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile trwa rehabilitacja PNF?" aria-expanded="false" aria-controls="faq-pnf-pacjenci-4">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-pacjenci-4" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Nie ma jednej odpowiedzi. Zależy od rozpoznania, etapu rehabilitacji i&nbsp;postępu w&nbsp;konkretnych zadaniach.</p>
+                          </div>
+                        </div>
+                        <div class="faq_container-item">
+                          <h3>Czy mogę ćwiczyć samodzielnie?</h3>
+                          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy mogę ćwiczyć samodzielnie?" aria-expanded="false" aria-controls="faq-pnf-pacjenci-5">
+                            <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div class="faq_container-item-text" id="faq-pnf-pacjenci-5" aria-hidden="true" inert>
+                          <div class="scroll-container">
+                            <p>Zwykle tak, ale zadania domowe trzeba dostosować do poziomu bezpieczeństwa, równowagi i&nbsp;możliwości pacjenta.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </section>
+
+                  </article>
                 </div>
+
+                <CertificateDialog />
+
+
 
                 <div class="cta-block">
                     <div class="cta-block_container">
-                        <h2 class="cta-block_title">Chcesz odzyskać pełną sprawność i&nbsp;siłę mięśniową?</h2>
-                        <p class="cta-block_text">
-                            Wykorzystajmy torowanie nerwowo-mięśniowe, aby obudzić osłabione partie ciała, poprawić
-                            koordynację i&nbsp;na nowo nauczyć Twój układ nerwowy prawidłowych wzorców ruchu.
-                        </p>
+                        <h2 class="cta-block_title">Chcesz omówić swój problem podczas wizyty?</h2>
+                        <p class="cta-block_text">Najpierw sprawdzimy objawy i&nbsp;funkcję, a&nbsp;następnie dobierzemy postępowanie do Twoich potrzeb.</p>
                         <div class="cta-block_actions">
-                            <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                            <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                         </div>
                     </div>
                 </div>
 
             <div class="other-methods">
-              <h2 class="other-methods_title">Torowanie ruchu to tylko część sukcesu. Aby Twój układ nerwowy czuł się bezpiecznie, potrzebujemy solidnej stabilizacji i&nbsp;uwolnienia starych napięć:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W&nbsp;zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                 <a href="/metody/dns-wroclaw/" class="methods-item" id="D-N-S">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/dns-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/dns-blue.svg" alt="" aria-hidden="true">
                         <h3 class="dns-header">DNS</h3>
                     </div>
                     <p class="methods-item-description">Odzyskaj kontrolę ruchu</p>
                 </a>
-    
+
                   <a href="/metody/terapia-miesniowo-powieziowa-wroclaw/" class="methods-item" id="terapia-miesniowo-powieziowa">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/myofascial-therapy-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/myofascial-therapy-blue.svg" alt="" aria-hidden="true">
                         <h3 class="tm-header">Terapia Mięśniowo-Powięziowa</h3>
                     </div>
-                    <p class="methods-item-description">Odzyskaj harmonię w&nbsp;ciele</p>
+                    <p class="methods-item-description">Praca nad komfortem ruchu</p>
                 </a>
                 </div>
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
             </div>

@@ -1,0 +1,7 @@
+---
+import '../styles/pages/conditions.scss';
+import SeoHead from './SeoHead.astro';
+interface Props { title: string; description: string; schema?: string; }
+const { title, description, schema } = Astro.props;
+---
+<SeoHead title={title} description={description} schema={schema} preloadLogo={false} />

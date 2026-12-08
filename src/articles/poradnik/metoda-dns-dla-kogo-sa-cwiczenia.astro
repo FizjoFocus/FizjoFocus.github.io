@@ -1,0 +1,120 @@
+---
+import Layout from '../../layouts/MethodLayout.astro';
+import { getPoradnikPost } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+const post = getPoradnikPost(Astro.url.pathname)!;
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout title={post.title} description={post.description}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow">Poradnik Fizjo&nbsp;Focus · {post.category}</p>
+      <h1 class="ff-page-title">{post.heading}</h1>
+      <p class="ff-guide__lead">DNS, czyli Dynamic Neuromuscular Stabilization, to koncepcja ćwiczeń rozwijana w&nbsp;praskiej szkole rehabilitacji, związana z&nbsp;pracą Pavla Kolářa. Wykorzystuje między innymi pozycje inspirowane rozwojem ruchowym dziecka, kontrolę oddechu i&nbsp;koordynację tułowia z&nbsp;ruchem kończyn. Celem jest poprawa wykonywania zadań ruchowych, a&nbsp;nie utrzymanie jednego idealnego ustawienia ciała przez cały dzień.</p>
+      <div class="ff-guide__byline">
+        <a href="/o-mnie/" aria-label="Poznaj autora artykułu"><img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="54" height="72" loading="lazy" decoding="async" /></a>
+        <div>
+          <strong><a href="/o-mnie/">mgr Paweł Kozyra</a></strong>
+          <span>Fizjoterapeuta · PWZFz 66039</span>
+          <span>Opublikowano: <time datetime={post.published}>{formatDate(post.published)} r.</time> · ok. {post.minutes} min czytania</span>
+        </div>
+      </div>
+    </header>
+    <aside class="ff-guide__summary" aria-labelledby="skrot-title">
+      <h2 id="skrot-title" class="ff-content-title">W&nbsp;skrócie</h2>
+      <p><strong>DNS może być jednym ze sposobów prowadzenia ćwiczeń terapeutycznych.</strong> O&nbsp;wyborze decydują cele, badanie i&nbsp;możliwości pacjenta.</p>
+      <p>Nie ma podstaw, aby uznać DNS za konieczny element każdej rehabilitacji lub metodę automatycznie lepszą od wszystkich innych programów ćwiczeń.</p>
+    </aside>
+    <nav class="ff-guide__toc" aria-label="Spis treści">
+      <strong>W&nbsp;tym artykule:</strong>
+      <a href="#definicja">Na czym polega metoda DNS?</a>
+      <a href="#dla-kogo">Komu mogą przydać się ćwiczenia DNS?</a>
+      <a href="#wizyta">Jak wygląda nauka ćwiczeń podczas wizyty?</a>
+      <a href="#dowody">Czy DNS działa lepiej niż zwykłe ćwiczenia?</a>
+      <a href="#dom">Czy DNS można ćwiczyć samodzielnie?</a>
+      <a href="#faq">Najczęstsze pytania</a>
+    </nav>
+    <section id="definicja" aria-labelledby="definicja-title">
+      <h2 id="definicja-title" class="ff-content-title">Na czym polega metoda DNS?</h2>
+      <p>W&nbsp;koncepcji DNS zwraca się uwagę na sposób współpracy mięśni podczas ruchu, organizację podporu oraz koordynację oddychania z&nbsp;zadaniem. Punktem odniesienia są między innymi obserwacje rozwoju motorycznego. Terapeuta może wykorzystać pozycje leżenia, podporu lub klęku i&nbsp;stopniowo przechodzić do bardziej wymagających czynności.</p>
+      <p>Pozycje rozwojowe nie oznaczają, że dorosły musi nauczyć się poruszać dokładnie tak samo jak niemowlę. Są narzędziem do zmiany warunków ćwiczenia i&nbsp;obserwacji reakcji.</p>
+    </section>
+    <section id="dla-kogo" aria-labelledby="dla-kogo-title">
+      <h2 id="dla-kogo-title" class="ff-content-title">Komu mogą przydać się ćwiczenia DNS?</h2>
+      <p>Podejście można rozważyć u&nbsp;osób, u&nbsp;których celem jest poprawa kontroli ruchu, koordynacji lub stopniowy powrót do obciążeń. Przykładowo pacjent z&nbsp;bólem krzyża może potrzebować łatwiejszego wariantu zadania, zanim wróci do dźwigania. Osoba aktywna może wykorzystać ćwiczenia jako element przygotowania do bardziej wymagającego treningu.</p>
+      <p>To nie są wskazania niezależne od rozpoznania. Po operacji, w&nbsp;ostrym urazie albo przy objawach neurologicznych zakres ruchu i&nbsp;obciążenia wymaga szczególnego dopasowania.</p>
+    </section>
+    <section id="wizyta" aria-labelledby="wizyta-title">
+      <h2 id="wizyta-title" class="ff-content-title">Jak wygląda nauka ćwiczeń podczas wizyty?</h2>
+      <ul>
+        <li>Najpierw ustalamy zadanie, które chcesz wykonywać sprawniej, np. wstawanie, noszenie zakupów czy powrót do biegania.</li>
+        <li>Oceniam ruch i&nbsp;dobieram pozycję ćwiczenia, w&nbsp;której możesz pracować bez nadmiernego nasilenia objawów.</li>
+        <li>Omawiamy sposób oddychania i&nbsp;ruchu, a&nbsp;następnie zmieniamy trudność zależnie od reakcji.</li>
+        <li>Sprawdzamy, czy zmiana przekłada się na właściwe zadanie i&nbsp;ustalamy ćwiczenia do wykonania w&nbsp;domu.</li>
+      </ul>
+      <p>Nie chodzi o&nbsp;to, aby każde powtórzenie wyglądało identycznie. W&nbsp;codziennym życiu potrzebujemy różnych strategii ruchowych, a&nbsp;ćwiczenie ma pomóc odzyskać potrzebne możliwości.</p>
+    </section>
+    <section id="dowody" aria-labelledby="dowody-title">
+      <h2 id="dowody-title" class="ff-content-title">Czy DNS działa lepiej niż zwykłe ćwiczenia?</h2>
+      <p>Publikacje opisujące założenia DNS pomagają zrozumieć sposób pracy, ale sam opis teoretyczny nie dowodzi przewagi klinicznej. Przegląd systematyczny dotyczący przewlekłego bólu kręgosłupa (2026) wskazuje na możliwą poprawę funkcji, ale ograniczone efekty przeciwbólowe i&nbsp;niską pewność dowodów. Dobre wytyczne dotyczące np. przewlekłego pierwotnego bólu krzyża zalecają odpowiednio dobrane ćwiczenia; nie wynika z&nbsp;nich, że każdy pacjent powinien stosować akurat DNS.</p>
+      <p>Wybierając program, warto porównywać nie tylko zmianę w&nbsp;pojedynczym teście, ale również tolerancję aktywności, regularność samodzielnej pracy i&nbsp;osiąganie konkretnych celów. Czasami bardziej odpowiedni jest prosty trening siłowy, ćwiczenia wytrzymałościowe albo inna forma rehabilitacji.</p>
+    </section>
+    <section id="dom" aria-labelledby="dom-title">
+      <h2 id="dom-title" class="ff-content-title">Czy DNS można ćwiczyć samodzielnie?</h2>
+      <p>Tak, jeśli ćwiczenia są dostosowane do stanu zdrowia i&nbsp;rozumiesz sposób ich wykonania. Nie potrzebujesz zawsze specjalistycznego sprzętu. Lepiej rozpocząć od kilku zrozumiałych zadań niż od rozbudowanego programu, którego nie jesteś w&nbsp;stanie regularnie realizować.</p>
+      <p>Jeśli pojawiają się nowe objawy, nasilający się ból lub nie jesteś pewien ograniczeń pooperacyjnych, ustal dalsze postępowanie z&nbsp;osobą prowadzącą rehabilitację.</p>
+    </section>
+    <section class="faq ff-guide__faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="ff-section-title">Najczęstsze pytania</h2>
+      <div class="faq_container" id="faq-title-container">
+        <div class="faq_container-item">
+          <h3>Czy DNS to trening mięśni głębokich?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy DNS to trening mięśni głębokich?" aria-expanded="false" aria-controls="faq-title-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>To szersza koncepcja pracy nad koordynacją i&nbsp;stabilizacją podczas ruchu. Nie sprowadza się do izolowanego napinania jednego mięśnia.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy DNS wymaga specjalnego sprzętu?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy DNS wymaga specjalnego sprzętu?" aria-expanded="false" aria-controls="faq-title-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie zawsze. Wiele pozycji i&nbsp;zadań można wykonywać na macie lub z&nbsp;wykorzystaniem zwykłych podpór.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy trzeba rezerwować osobną wizytę DNS?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy trzeba rezerwować osobną wizytę DNS?" aria-expanded="false" aria-controls="faq-title-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="faq-title-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. Dobór ćwiczeń jest częścią konsultacji fizjoterapeutycznej.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ff-guide__references" aria-labelledby="zrodla-title">
+      <h2 id="zrodla-title" class="ff-content-title">Źródła i&nbsp;sposób ich interpretacji</h2>
+      <ol>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/23439921/" target="_blank" rel="noopener noreferrer">Frank i&nbsp;wsp. (2013) – Dynamic neuromuscular stabilization &amp; sports rehabilitation</a> – opis koncepcji i&nbsp;jej zastosowań, nie dowód przewagi nad innymi programami.</li>
+        <li><a href="https://www.who.int/news/item/07-12-2023-who-releases-guidelines-on-chronic-low-back-pain" target="_blank" rel="noopener noreferrer">WHO (2023) – przewlekły pierwotny ból krzyża</a> – zalecenia dla dorosłych z&nbsp;przewlekłym pierwotnym bólem krzyża, a&nbsp;nie wszystkich schorzeń.</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/42852979/" target="_blank" rel="noopener noreferrer">Dynamic neuromuscular stabilization in the management of chronic spinal pain (2026)</a> – przegląd systematyczny i&nbsp;metaanaliza; niska pewność dowodów.</li>
+      </ol>
+      <p class="ff-guide__disclaimer">Artykuł ma charakter edukacyjny, nie służy do samodzielnej diagnozy i&nbsp;nie zastępuje indywidualnej konsultacji medycznej. Informacje organizacyjne mogą ulec zmianie.</p>
+    </section>
+    <aside class="ff-guide__author" aria-label="Informacje o autorze">
+      <img src="/img/Zdjęcie_profilowe_small.webp" width="84" height="112" alt="mgr Paweł Kozyra – fizjoterapeuta" loading="lazy" decoding="async" />
+      <div><strong>mgr Paweł Kozyra</strong><p>Fizjoterapeuta, PWZFz 66039. Absolwent AWF we Wrocławiu. Zawodowo pracuję od 2018 roku, prowadząc fizjoterapię w&nbsp;gabinecie i&nbsp;podczas wizyt domowych.</p><a href="/o-mnie/">Więcej o&nbsp;moim wykształceniu i&nbsp;doświadczeniu</a></div>
+    </aside>
+    <nav class="ff-guide__bottom-links" aria-label="Powiązane strony">
+      <a href="/metody/dns-wroclaw/">DNS we Wrocławiu – opis metody</a>
+      <a href="/metody/trening-rehabilitacyjny-wroclaw/">Trening rehabilitacyjny</a>
+      <a href="/cennik/">Cennik wizyt</a>
+      <a href="/umow-wizyte/">Umów wizytę w&nbsp;gabinecie</a>
+      <a href="/poradnik/">Wróć do poradnika</a>
+    </nav>
+  </article>
+</Layout>

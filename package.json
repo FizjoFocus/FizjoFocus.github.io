@@ -7,13 +7,24 @@
 	},
 	"scripts": {
 		"dev": "astro dev",
+		"prebuild": "npm run check:poradnik && npm run check:seo && npm run check:analytics && npm run check:links",
 		"build": "astro build",
 		"preview": "astro preview",
-		"astro": "astro"
+		"check:poradnik": "node --experimental-strip-types scripts/check-poradnik.mjs",
+		"check:content": "node --experimental-strip-types scripts/check-content.mjs",
+		"astro": "astro",
+		"check:seo": "node --experimental-strip-types scripts/check-seo.mjs",
+		"check:analytics": "node scripts/check-analytics.mjs",
+		"check:links": "node scripts/check-links.mjs",
+		"check:html": "node scripts/check-links.mjs --dist",
+		"postbuild": "npm run check:html && npm run check:publication",
+		"check:http": "node scripts/check-http.mjs",
+		"check:publication": "node --experimental-strip-types scripts/check-publication.mjs",
+		"check:structure": "node scripts/check-structure.mjs"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.3",
-		"astro": "latest"
+		"astro": "7.4.14"
 	},
 	"devDependencies": {
 		"sass": "^1.101.0"

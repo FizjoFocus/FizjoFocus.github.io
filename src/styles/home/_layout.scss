@@ -1,0 +1,7 @@
+@use '../base/variables' as *;
+
+main {
+    max-width: var(--ff-layout-max);
+    margin: 0 auto;
+
+}

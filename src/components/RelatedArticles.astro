@@ -1,0 +1,40 @@
+---
+import { poradnikPosts } from '../data/poradnik';
+import { getRelatedArticles } from '../data/relatedArticles';
+
+const related = getRelatedArticles(Astro.url.pathname, poradnikPosts);
+const cards = related.slice(0, 3);
+---
+{cards.length > 0 && (
+  <aside class="ff-related ff-related--articles" aria-labelledby="ff-related-articles-title">
+    <div class="ff-related__inner">
+      <div class="section-title ff-related__heading">
+        <h2 id="ff-related-articles-title" class={Astro.url.pathname.startsWith('/terapie/') ? 'ff-content-title' : 'ff-section-title'}>Powiązane artykuły</h2>
+      </div>
+      <ul class="ff-related__grid">
+        {cards.map(post => (
+          <li>
+            <a class="ff-related__card" href={`/poradnik/${post.slug}/`}>
+              <div class="ff-related__card-title">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M12 6c-3-2-6-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Z" />
+                  <path d="M12 6v15" />
+                </svg>
+                <h3 class="ff-related__label">{post.heading}</h3>
+              </div>
+              <p class="ff-related__card-description">{post.excerpt}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {related.length > 3 && (
+        <div class="ff-related__all">
+          <a class="ff-button ff-button--outline" href="/poradnik/">Zobacz wszystkie artykuły</a>
+        </div>
+      )}
+    </div>
+  </aside>
+)}
+<style>
+  .ff-related__all { display: flex; justify-content: center; margin: 0 auto; }
+</style>

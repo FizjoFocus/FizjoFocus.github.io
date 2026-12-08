@@ -1,0 +1,78 @@
+@use '../base/variables' as *;
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('/fonts/roboto_woff2/Roboto-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('/fonts/roboto_woff2/Roboto-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('/fonts/roboto_woff2/Roboto-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    --ff-layout-max: 1200px;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+}
+
+body {
+    font-family: $font-main;
+    margin: 0 auto;
+    min-width: 320px;
+}
+
+body.menu-open {
+    /* Zablokuj przewijanie strony, nie przewijanie otwartego menu. */
+    overflow: hidden;
+}
+
+body.desktop-menu-open {
+    padding-right: 15px;
+    overflow: hidden;
+    touch-action: none;
+}
+
+section {
+    scroll-margin-top: $section-offset-mobile;
+    margin-bottom: 10px;
+
+    &:last-child {
+        margin-bottom: 80px;
+    }
+}

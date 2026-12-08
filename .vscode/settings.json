@@ -1,0 +1,14 @@
+{
+  "files.encoding": "utf8",
+  "editor.formatOnSave": false,
+  "editor.detectIndentation": true,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.astro": true,
+    "**/package-lock.json": true
+  },
+  "files.associations": {
+    "*.astro": "astro"
+  }
+}

@@ -13,6 +13,9 @@ function GALLERY() {
 
 	let currentIndex = -1
 	let isOpen = false
+	let opener = null
+	let oldOverflow = ""
+	let background = []
 
 	function openAt(index) {
 		if (index < 0 || index >= thumbs.length) return
@@ -36,6 +39,13 @@ function GALLERY() {
 	}
 
 	function showLightbox() {
+		if (isOpen) return
+		opener = thumbs[currentIndex] ?? document.activeElement
+		oldOverflow = document.body.style.overflow
+		background = Array.from(document.body.children).filter(el => el !== lightbox && !el.contains(lightbox) && !el.inert && !['SCRIPT','STYLE'].includes(el.tagName))
+		background.forEach(el => { el.inert = true })
+		lightbox.inert = false
+		lightbox.setAttribute('aria-hidden', 'false')
 		lightbox.classList.add('is-open')
 		document.body.style.overflow = 'hidden'
 		isOpen = true
@@ -44,11 +54,15 @@ function GALLERY() {
 
 	function closeLightbox() {
 		lightbox.classList.remove('is-open')
-		document.body.style.overflow = ''
+		document.body.style.overflow = oldOverflow
+		background.forEach(el => { el.inert = false })
+		background = []
+		lightbox.inert = true
 		isOpen = false
 		lightbox.setAttribute('aria-hidden', 'true')
 
-		if (thumbs[currentIndex]) thumbs[currentIndex].focus()
+		if (opener?.isConnected) opener.focus()
+		opener = null
 		currentIndex = -1
 	}
 
@@ -65,6 +79,8 @@ function GALLERY() {
 
 	thumbs.forEach((t, i) => {
 		t.setAttribute('tabindex', '0')
+		t.setAttribute('role', 'button')
+		t.setAttribute('aria-label', `Powiększ: ${t.alt}`)
 		t.addEventListener('click', () => openAt(i))
 		t.addEventListener('keydown', e => {
 			if (e.key === 'Enter' || e.key === ' ') {
@@ -92,6 +108,12 @@ function GALLERY() {
 
 	window.addEventListener('keydown', e => {
 		if (!isOpen) return
+		if (e.key === 'Tab') {
+			const controls = [closeBtn, prevBtn, nextBtn]
+			const index = controls.indexOf(document.activeElement)
+			e.preventDefault()
+			controls[(index + (e.shiftKey ? -1 : 1) + controls.length) % controls.length].focus()
+		}
 		if (e.key === 'Escape') closeLightbox()
 		if (e.key === 'ArrowRight') showNext()
 		if (e.key === 'ArrowLeft') showPrev()

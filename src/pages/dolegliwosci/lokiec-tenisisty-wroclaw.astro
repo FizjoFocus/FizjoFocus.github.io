@@ -1,0 +1,157 @@
+---
+import { businessPhone, businessPhoneLocal, officeVisitPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/ConditionLayout.astro';
+---
+<Layout title="Łokieć tenisisty Wrocław – rehabilitacja i ćwiczenia | Fizjo Focus" description={`Łokieć tenisisty we Wrocławiu: dlaczego boli przy chwytaniu, jak wygląda fizjoterapia i ćwiczenia? Wizyta 60 min, ${officeVisitPrice} zł.`}>
+  <article class="aliments-page-detail ff-condition">
+    <div class="container">
+      <header class="aliments-page-header">
+        <h1 class="ff-page-title">Łokieć tenisisty – rehabilitacja we Wrocławiu</h1>
+        <p class="ff-condition__subtitle">Badanie funkcjonalne • indywidualny plan • Fizjo&nbsp;Focus, Wrocław</p>
+      </header>
+
+      <div class="ff-condition__intro">
+        <p>Łokieć tenisisty to potoczna nazwa bólu bocznej części łokcia, często związanego z&nbsp;przeciążeniem ścięgien mięśni prostujących nadgarstek. Wbrew nazwie problem dotyczy także osób pracujących przy komputerze, narzędziach, wykonujących pracę manualną i&nbsp;trening siłowy.</p>
+        <p>Nie każdy ból łokcia jest jednak tendinopatią. W&nbsp;badaniu sprawdzam, czy dolegliwości pochodzą z&nbsp;tkanek łokcia, czy mogą mieć związek z&nbsp;nerwami, stawem lub innymi obszarami kończyny.</p>
+      </div>
+
+      <nav class="ff-condition__toc" aria-label="Spis treści artykułu">
+        <strong>Na tej stronie</strong>
+        <a href="#objawy">Objawy</a>
+        <a href="#pierwsza-wizyta">Badanie</a>
+        <a href="#fizjoterapia">Fizjoterapia</a>
+        <a href="#bezpieczenstwo">Kiedy do lekarza?</a>
+        <a href="#pytania">Pytania</a>
+      </nav>
+
+      <section class="ff-condition__section" id="objawy" aria-labelledby="objawy-heading">
+        <h2 id="objawy-heading" class="ff-content-title">Objawy i&nbsp;sytuacje, z którymi zgłaszają się pacjenci</h2>
+        <p>Przykładowe problemy, które warto omówić podczas konsultacji:</p>
+        <ul>
+          <li>ból po zewnętrznej stronie łokcia podczas chwytania lub podnoszenia</li>
+          <li>dyskomfort przy odkręcaniu słoika, przenoszeniu zakupów i&nbsp;uścisku dłoni</li>
+          <li>nasilenie bólu po pracy narzędziami lub serii ćwiczeń na przedramię</li>
+          <li>osłabienie chwytu związane z&nbsp;bólem</li>
+          <li>objawy utrzymujące się tygodniami mimo ograniczenia aktywności</li>
+        </ul>
+        <p class="ff-condition__note">Lista nie stanowi rozpoznania. Podobne dolegliwości mogą mieć różne przyczyny.</p>
+      </section>
+
+      <section class="ff-condition__section" id="pierwsza-wizyta" aria-labelledby="badanie-heading">
+        <h2 id="badanie-heading" class="ff-content-title">Jak wygląda badanie podczas pierwszej wizyty?</h2>
+        <p>Pytam o&nbsp;ilość powtarzalnej pracy, zmiany w&nbsp;treningu, dominującą rękę, rodzaj bólu i&nbsp;jego wpływ na funkcję. Badam siłę chwytu, tolerancję oporu w&nbsp;ruchach nadgarstka i&nbsp;łokcia oraz inne struktury mogące powodować podobne objawy.</p>
+        <p>W&nbsp;wybranych sytuacjach potrzebna jest konsultacja lekarska, np. przy urazie, dużym obrzęku, nietypowym drętwieniu lub objawach związanych z&nbsp;uciskiem nerwu.</p>
+      </section>
+
+      <section class="ff-condition__section" id="fizjoterapia" aria-labelledby="terapia-heading">
+        <h2 id="terapia-heading" class="ff-content-title">Jak może wyglądać fizjoterapia?</h2>
+        <p>Postępowanie dobieram do wyników badania, celu pacjenta i&nbsp;ewentualnych zaleceń lekarskich. W&nbsp;zależności od sytuacji może obejmować:</p>
+        <ol>
+          <li>Modyfikacja aktywności tak, by ograniczyć najbardziej prowokujące obciążenia bez całkowitego wyłączania ręki z&nbsp;użycia.</li>
+          <li>Stopniowane ćwiczenia mięśni przedramienia i&nbsp;prostowników nadgarstka, dobierane do aktualnej tolerancji.</li>
+          <li>Praca nad siłą chwytu, funkcją barku i&nbsp;całej kończyny, jeśli ma to znaczenie dla zadania pacjenta.</li>
+          <li>Powrót do pracy, gry rakietowej lub ćwiczeń siłowych poprzez stopniowanie częstotliwości i&nbsp;intensywności.</li>
+        </ol>
+      </section>
+
+      <section class="ff-condition__section" id="samodzielnie" aria-labelledby="rady-heading">
+        <h2 id="rady-heading" class="ff-content-title">Co można zrobić przed wizytą?</h2>
+        <ul>
+          <li>Ogranicz chwilowo ruchy wyraźnie nasilające objawy, ale nie traktuj odpoczynku jako jedynej terapii.</li>
+          <li>Rób przerwy podczas powtarzalnej pracy, zmieniaj chwyt i&nbsp;dobieraj narzędzia do możliwości ręki.</li>
+          <li>Jeżeli pojawia się nasilające drętwienie, zaburzenia czucia lub utrata funkcji, zgłoś się na badanie.</li>
+        </ul>
+        <p class="ff-condition__note">Są to informacje ogólne, a&nbsp;nie indywidualny program ćwiczeń ani instrukcja samodzielnego leczenia.</p>
+      </section>
+
+      <section class="ff-condition__section ff-condition__safety" id="bezpieczenstwo" aria-labelledby="alarm-heading">
+        <h2 id="alarm-heading" class="ff-content-title">Kiedy potrzebna jest pilna konsultacja lekarska?</h2>
+        <p>Ból po upadku z&nbsp;deformacją, nagły duży obrzęk, zaczerwienienie z&nbsp;gorączką albo wyraźna utrata siły po urazie wymagają oceny medycznej.</p>
+        <p>Przewlekły ból bocznej strony łokcia może współistnieć z&nbsp;problemami neurologicznymi, dlatego nie warto samodzielnie zakładać diagnozy.</p>
+        <p>W&nbsp;stanach nagłych nie czekaj na wizytę fizjoterapeutyczną - skorzystaj z&nbsp;pilnej pomocy medycznej.</p>
+      </section>
+
+      <section class="ff-condition__section" id="organizacja" aria-labelledby="czas-heading">
+        <h2 id="czas-heading" class="ff-content-title">Ile trwa wizyta i&nbsp;czego się spodziewać?</h2>
+        <p>Tendinopatia zwykle wymaga stopniowego budowania tolerancji na obciążenie, a&nbsp;nie jednego zabiegu. Tempo poprawy jest indywidualne i&nbsp;zależy m.in. od długości trwania problemu oraz codziennych obciążeń.</p>
+        <p>Pierwsza wizyta trwa 60 minut. Ustalimy konkretne cele: od swobodnego podnoszenia kubka po powrót do pracy lub sportu.</p>
+        <p>W&nbsp;gabinecie: <strong>60 minut – {officeVisitPrice}&nbsp;zł</strong>. Możliwa jest też <a href="/wizyty-domowe-wroclaw/">fizjoterapia z&nbsp;dojazdem</a> w&nbsp;uzgodnionym obszarze.</p>&nbsp;        <div class="ff-condition__actions ff-contact-cta__actions">
+          <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów wizytę online</a>
+          <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń: {businessPhoneLocal}</a>
+        </div>
+      </section>
+
+      <section class="ff-condition__section faq" id="pytania" aria-labelledby="faq-heading">
+        <div class="section-title">
+          <h2 id="faq-heading" class="ff-section-title">Najczęściej zadawane pytania</h2>
+        </div>
+        <div class="faq_container" id="faqContainer">
+          <div class="faq_container-item">
+            <h3>Czy łokieć tenisisty trzeba unieruchomić?</h3>
+            <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy łokieć tenisisty trzeba unieruchomić?" aria-expanded="false" aria-controls="faq-condition-1">
+              <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+            </button>
+          </div>
+          <div class="faq_container-item-text" id="faq-condition-1" aria-hidden="true" inert>
+            <div class="scroll-container">
+              <p>Zwykle nie. Ważniejsze jest rozważne dawkowanie obciążenia i&nbsp;praca nad tolerancją tkanek, ale po urazie zalecenia mogą być inne.</p>
+            </div>
+          </div>
+          <div class="faq_container-item">
+            <h3>Czy masaż sam wystarczy?</h3>
+            <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy masaż sam wystarczy?" aria-expanded="false" aria-controls="faq-condition-2">
+              <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+            </button>
+          </div>
+          <div class="faq_container-item-text" id="faq-condition-2" aria-hidden="true" inert>
+            <div class="scroll-container">
+              <p>Nie traktuję masażu jako uniwersalnego rozwiązania. Program rehabilitacji zazwyczaj uwzględnia stopniowane ćwiczenia i&nbsp;modyfikację obciążeń.</p>
+            </div>
+          </div>
+          <div class="faq_container-item">
+            <h3>Ile trwa rehabilitacja łokcia tenisisty?</h3>
+            <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile trwa rehabilitacja łokcia tenisisty?" aria-expanded="false" aria-controls="faq-condition-3">
+              <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+            </button>
+          </div>
+          <div class="faq_container-item-text" id="faq-condition-3" aria-hidden="true" inert>
+            <div class="scroll-container">
+              <p>Nie ma stałej liczby wizyt. Postęp oceniam na podstawie bólu podczas funkcji, siły chwytu i&nbsp;możliwości powrotu do wybranych czynności.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="ff-condition__section ff-condition__links" aria-label="Powiązane strony">
+        <h2 class="ff-content-title">Powiązane informacje</h2>
+        <p><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">← Rehabilitacja barku i&nbsp;łokcia – przegląd wszystkich problemów</a></p>
+      </nav>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .ff-condition { padding-bottom: 1.75rem; }
+  .ff-condition .aliments-page-header { margin-bottom: 1.35rem; }
+  .ff-condition__subtitle { color: #425469; font-size: 1rem; text-align: center; margin: .25rem 0 0; }
+  .ff-condition__intro { max-width: var(--ff-layout-max); margin: 0 auto 1.4rem; font-size: 1.08rem; line-height: 1.8; }
+  .ff-condition__toc { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.15rem; max-width: var(--ff-layout-max); background: #f1f8fc; border: 1px solid #d5e8f5; border-radius: 14px; padding: 1rem 1.25rem; margin: 1.5rem auto; }
+  .ff-condition__toc strong { color: #103a56; }
+  .ff-condition__section { max-width: var(--ff-layout-max); margin: 2.5rem auto 0; scroll-margin-top: 95px; }
+  .ff-condition__section p,.ff-condition__intro p { margin: 0 0 1rem; line-height: 1.75; text-align: justify; }
+  .ff-condition__section li { text-align: justify; line-height: 1.7; margin: .45rem 0; padding-left: .2rem; }
+  .ff-condition__section ul,.ff-condition__section ol { padding-left: 1.5rem; margin: .75rem 0 1.1rem; }
+  .ff-condition__section a,.ff-condition__toc a { color: #0d5d8a; text-underline-offset: 3px; }
+  .ff-condition__section a:hover,.ff-condition__toc a:hover { color: #083e60; }
+  .ff-condition__note { font-size: .92rem; color: #465568; }
+  .ff-condition__safety { border-left: 4px solid #aa3941; background: #fff7f7; border-radius: 0 12px 12px 0; padding: 1.25rem 1.4rem; }
+  .ff-condition__actions { margin: .25rem 0 1rem; }
+  .ff-condition__actions .ff-button { min-width: 0; }
+  .ff-condition__links { border-top: 1px solid #dce6ed; padding-top: 1.5rem; }
+  @media (max-width: 600px) {
+    .ff-condition__intro,.ff-condition__section { padding-inline: .1rem; }
+    .ff-condition__safety { padding: 1rem; }
+    .ff-condition__toc { gap: .4rem .85rem; }
+    .ff-condition__actions .ff-button { flex: 1 1 100%; }
+  }
+</style>

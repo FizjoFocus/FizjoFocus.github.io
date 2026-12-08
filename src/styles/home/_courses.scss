@@ -1,0 +1,42 @@
+@use '../base/variables' as *;
+
+main {
+    // KURSY
+
+    .courses {
+        display: flex;
+        flex-direction: column;
+
+        &_gallery {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(2, auto);
+            justify-content: center;
+            align-items: start;
+            padding: 12px;
+        }
+
+        &_gallery > .thumb:last-child {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: 70%;
+        }
+
+        .thumb {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            cursor: pointer;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            user-select: none;
+        }
+
+        .thumb:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+    }
+
+}

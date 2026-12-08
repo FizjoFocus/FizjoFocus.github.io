@@ -1,0 +1,27 @@
+---
+import { businessPhone, businessPhoneDisplay, businessAddressDisplay, officeVisitPrice, homeVisitPrice, visitsByAppointment, householdVisitPrice } from '../lib/siteIdentity';
+---
+<section class="ff-contact-cta" aria-labelledby="ff-cta-heading">
+  <div class="ff-contact-cta__inner">
+    <div class="ff-contact-cta__intro">
+      <p class="ff-contact-cta__eyebrow">Fizjo&nbsp;Focus • Wrocław</p>
+      <h2 id="ff-cta-heading">Umów wizytę u&nbsp;fizjoterapeuty</h2>
+      <p>Konsultacja i&nbsp;indywidualnie dobrana fizjoterapia w&nbsp;gabinecie lub po uzgodnieniu z&nbsp;dojazdem do pacjenta.</p>
+    </div>
+    <div class="ff-contact-cta__facts">
+      <p><strong>Telefon:</strong> <a href={`tel:${businessPhone}`}>{businessPhoneDisplay}</a></p>
+      <p><strong>Wizyta w&nbsp;gabinecie:</strong> {officeVisitPrice}&nbsp;zł · 60 minut</p>
+      <p><strong>Adres:</strong> {businessAddressDisplay}</p>
+      <p><strong>Godziny:</strong> {visitsByAppointment}</p>
+      <p><strong>Wizyta domowa:</strong> 60 minut, {homeVisitPrice}&nbsp;zł z&nbsp;dojazdem; każdy kolejny domownik: {householdVisitPrice}&nbsp;zł</p>
+    </div>
+    <div class="ff-contact-cta__actions">
+      <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+      <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+    </div>
+    <div class="ff-contact-cta__author">
+      <a href="/o-mnie/">mgr Paweł Kozyra, fizjoterapeuta, PWZFz 66039</a>
+      <span>Informacje o&nbsp;gabinecie zaktualizowane: 19.11.2026</span>
+    </div>
+  </div>
+</section>

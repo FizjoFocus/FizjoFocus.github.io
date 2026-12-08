@@ -1,0 +1,28 @@
+@use '../base/variables' as *;
+
+/* Strona główna zachowuje własną paletę przycisków i CTA.
+   Nawigacja jest wspólna dla wszystkich stron w global.scss. */
+body.ff-home .ff-button--outline {
+  border-color: #127cb8;
+  color: #127cb8 !important;
+}
+body.ff-home .ff-contact-cta__eyebrow { color: #147bb5; }
+body.ff-home .ff-contact-cta__actions .ff-button--outline { border-color: #127cb8; }
+
+
+/* Tekstowa alternatywa dla klikalnego modelu na telefonie i tablecie. */
+@media (max-width: 899px) {
+  body main .aliments .aliments-container { flex-direction: column-reverse; gap: 16px; width: 100%; }
+  body main .aliments .aliments-container .body-map { max-width: 400px; }
+  body main .aliments .aliments-container .body-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+  body main .aliments .aliments-container .body-links a { color: #126b9d; background: #f8fbfd; border: 1px solid #a7c7db; border-radius: 8px; padding: 9px 12px; min-height: 44px; display: inline-flex; align-items: center; text-align: center; }
+  body main .aliments .aliments-container .body-links a:is(:hover, :focus-visible) { background: #e8f4fa; color: #075c94; }
+}
+body main .aliments .body-info a { color: #126b9d; }
+@media (min-width: 900px) {
+  body main .aliments .aliments-container .body-links a:is(:hover, .active) { background: #126b9d; color: #fff; }
+}
+body main :is(.methods-item, .scope-of-therapy-item):focus-within { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  body main :is(.methods-item, .scope-of-therapy-item) { opacity: 1; transform: none; }
+}

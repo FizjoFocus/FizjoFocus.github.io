@@ -1,0 +1,13 @@
+---
+import { poradnikPosts } from '../../data/poradnik';
+
+// Statyczne strony istnieją tylko dla artykułów dopuszczonych przez rejestr.
+export function getStaticPaths() {
+  return poradnikPosts.filter(post => post.scheduled).map(post => ({ params: { slug: post.slug } }));
+}
+const articles = import.meta.glob('../../articles/poradnik/*.astro');
+const load = articles[`../../articles/poradnik/${Astro.params.slug}.astro`];
+if (!load) throw new Error(`Brak treści artykułu: ${Astro.params.slug}`);
+const { default: Article } = await load() as { default: any };
+---
+<Article />

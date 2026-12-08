@@ -1,0 +1,152 @@
+---
+import { officeVisitPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/MethodLayout.astro';
+import { getPoradnikPost } from '../../data/poradnik';
+import '../../styles/pages/poradnik.scss';
+const post = getPoradnikPost(Astro.url.pathname)!;
+const formatDate = (date: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(date + 'T12:00:00Z'));
+---
+<Layout title={post.title} description={post.description}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow">Poradnik Fizjo&nbsp;Focus · Metody i&nbsp;badania naukowe</p>
+      <h1 class="ff-page-title">P-DTR – co to jest i&nbsp;czy działa?</h1>
+      <p class="ff-guide__lead">P-DTR bywa przedstawiana jako sposób pracy z&nbsp;reakcjami układu nerwowego na bodźce. Co właściwie oznacza ta nazwa, jak wygląda badanie i&nbsp;czy istnieją badania wskazujące, że metoda pomaga? Oddzielam tu założenia koncepcji od tego, co dotychczas sprawdzono naukowo.</p>
+      <div class="ff-guide__byline">
+        <a href="/o-mnie/" aria-label="Poznaj autora artykułu"><img src="/img/Zdjęcie_profilowe_small.webp" alt="" width="54" height="72" loading="lazy" decoding="async" /></a>
+        <div>
+          <strong><a href="/o-mnie/">mgr Paweł Kozyra</a></strong>
+          <span>Fizjoterapeuta · PWZFz 66039</span>
+          <span>Opracowano: <time datetime={post.published}>{formatDate(post.published)} r.</time> · ok. {post.minutes} min czytania</span>
+        </div>
+      </div>
+    </header>
+
+    <aside class="ff-guide__summary" aria-labelledby="pdtr-w-skrocie">
+      <h2 id="pdtr-w-skrocie" class="ff-content-title">W skrócie</h2>
+      <p><strong>P-DTR to koncepcja badania i&nbsp;pracy manualnej</strong> rozwijana przez dr. José Palomara. Terapeuta obserwuje zmiany w&nbsp;reakcjach mięśni podczas stosowania różnych bodźców czuciowych.</p>
+      <p><strong>Czy działa?</strong> Istnieją wstępne publikacje, w&nbsp;tym małe badanie porównawcze z&nbsp;2025 roku, lecz nie wystarczają one do potwierdzenia skuteczności całego protokołu ani jego przewagi nad sprawdzonymi metodami rehabilitacji. P-DTR nie zastępuje diagnostyki medycznej ani odpowiednio dobranych ćwiczeń.</p>
+    </aside>
+
+    <nav class="ff-guide__toc" aria-label="Spis treści">
+      <strong>W&nbsp;tym artykule:</strong>
+      <a href="#co-to">Co to jest P-DTR?</a>
+      <a href="#wizyta">Jak wygląda wizyta?</a>
+      <a href="#badania">Czy P-DTR działa? Stan badań</a>
+      <a href="#ocena">Jak ocenić efekty?</a>
+      <a href="#bezpieczenstwo">Bezpieczeństwo i&nbsp;ograniczenia</a>
+      <a href="#faq">Najczęstsze pytania</a>
+    </nav>
+
+    <section id="co-to" aria-labelledby="pdtr-co-to-title">
+      <h2 id="pdtr-co-to-title" class="ff-content-title">P-DTR – co to jest i&nbsp;skąd wzięła się ta metoda?</h2>
+      <p>Skrót P-DTR pochodzi od angielskiego <em>Proprioceptive – Deep Tendon Reflex</em>. Koncepcję opracował dr José Palomar. Nawiązuje ona do neurofizjologii czucia, odruchów i&nbsp;kontroli ruchu. W&nbsp;praktyce terapeuta wykorzystuje testy mięśniowe i&nbsp;różne bodźce, np. dotyk czy ucisk, a&nbsp;następnie obserwuje zmianę reakcji podczas powtórzenia testu.</p>
+      <p>Podstawowe pojęcia, takie jak propriocepcja i&nbsp;przetwarzanie bodźców czuciowych przez układ nerwowy, są dobrze opisane w&nbsp;nauce. <strong>Nie oznacza to jednak, że wszystkie wyjaśnienia proponowane przez P-DTR są potwierdzone</strong>. Zwłaszcza wnioskowanie o&nbsp;konkretnym „zaburzonym receptorze” na podstawie pojedynczego testu mięśniowego wymaga mocnej, odrębnej walidacji.</p>
+      <p>Metoda nie jest tożsama z&nbsp;masażem, treningiem siłowym ani standardowym badaniem neurologicznym. Jej charakterystyczną cechą jest sekwencja sprawdzania reakcji mięśni na określone bodźce. Szerszy opis praktyki znajdziesz na stronie <a href="/metody/pdtr-wroclaw/">P-DTR we Wrocławiu – przebieg wizyty i&nbsp;zastosowanie</a>.</p>
+    </section>
+
+    <section id="wizyta" aria-labelledby="pdtr-wizyta-title">
+      <h2 id="pdtr-wizyta-title" class="ff-content-title">Jak może wyglądać pierwsza wizyta, podczas której używam P-DTR?</h2>
+      <ol class="ff-guide__steps">
+        <li><strong>Rozmowa o&nbsp;problemie.</strong> Pytam, kiedy pojawiły się dolegliwości, co je nasila lub łagodzi, co już próbowano zrobić i&nbsp;jakie są cele pacjenta. Sprawdzam także objawy alarmowe oraz wskazania do dodatkowej konsultacji.</li>
+        <li><strong>Badanie funkcjonalne.</strong> Oceniam potrzebne ruchy, siłę, tolerancję obciążenia i&nbsp;inne elementy zależne od problemu. Jeżeli ma to sens, uzupełniam ocenę o&nbsp;testy używane w&nbsp;P-DTR.</li>
+        <li><strong>Dobór postępowania.</strong> Mogę wykorzystać określone bodźce czuciowe, ćwiczenia, techniki manualne i&nbsp;edukację. Nie każdy pacjent potrzebuje P-DTR, a&nbsp;pojedyncza reakcja mięśniowa nie stanowi samodzielnej diagnozy.</li>
+        <li><strong>Ocena po interwencji.</strong> Powtarzamy to samo zadanie i&nbsp;sprawdzamy, czy zmienił się komfort, zakres ruchu lub wykonanie konkretnej czynności. Ustalamy, co obserwować poza gabinetem.</li>
+      </ol>
+      <p>Wizyta gabinetowa w&nbsp;Fizjo&nbsp;Focus trwa <strong>60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł</strong>. To cena konsultacji fizjoterapeutycznej, nie osobny cennik każdej zastosowanej techniki. Możesz zobaczyć <a href="/cennik/">pełny cennik i&nbsp;przebieg pierwszej wizyty</a>.</p>
+    </section>
+
+    <section id="badania" aria-labelledby="pdtr-badania-title">
+      <h2 id="pdtr-badania-title" class="ff-content-title">Czy P-DTR działa? Co rzeczywiście mówią badania?</h2>
+      <p>Najpierw warto rozdzielić trzy pytania: czy terapia może u&nbsp;niektórych osób zmniejszyć ból, czy specyficzne testy P-DTR trafnie identyfikują przyczynę problemu oraz czy P-DTR daje lepsze i&nbsp;trwalsze efekty niż inne metody. To <strong>nie jest to samo pytanie naukowe</strong>, a&nbsp;pozytywna odpowiedź na pierwsze nie potwierdza automatycznie pozostałych.</p>
+      <h3 class="ff-subtitle">Małe badanie porównawcze z&nbsp;2025 roku</h3>
+      <p>Iftimie i&nbsp;współautorzy opublikowali w&nbsp;czasopiśmie <em>Balneo and PRM Research Journal</em> porównanie kinezyterapii z&nbsp;P-DTR u&nbsp;<strong>30 osób</strong> z&nbsp;podostrym lub przewlekłym bólem krzyża i&nbsp;objawami rwy kulszowej (po 15 osób w&nbsp;każdej grupie). Po sześciu tygodniach w&nbsp;obu grupach odnotowano poprawę; w&nbsp;przedstawionych wynikach grupa P-DTR osiągnęła większe zmniejszenie bólu i&nbsp;poprawę wybranych testów ruchowych.</p>
+      <p><strong>Dlaczego nie wystarczy to do wniosku, że P-DTR jest skuteczniejsza?</strong> Badanie miało charakter porównawczy, obserwacyjny, <strong>bez losowego przydziału</strong>, z&nbsp;małą liczbą uczestników i&nbsp;krótką obserwacją. Takie wyniki są interesujące, ale mogą zależeć m.in. od różnic między grupami, oczekiwań i&nbsp;innych czynników, których nie udało się odpowiednio kontrolować. Badanie nie oceniało trwałości rezultatów po dłuższym czasie i&nbsp;nie sprawdzało wszystkich zastosowań P-DTR.</p>
+      <p>Źródło: <a href="https://doi.org/10.12680/balneo.2025.904" target="_blank" rel="noopener noreferrer">Iftimie i&nbsp;wsp., 2025 – badanie porównawcze P-DTR i&nbsp;kinezyterapii</a>.</p>
+      <h3 class="ff-subtitle">Inne publikacje i&nbsp;ograniczenia testów mięśniowych</h3>
+      <p>Publikowane są również prace opisujące założenia teoretyczne P-DTR oraz pojedyncze przypadki. Opis koncepcji albo poprawa u&nbsp;jednej osoby nie są jednak tym samym co wiarygodne potwierdzenie skuteczności dla szerokiej grupy pacjentów. Do mocniejszych wniosków potrzebne byłyby niezależne, większe badania z&nbsp;randomizacją, oceną długoterminową oraz porównaniem z&nbsp;odpowiednią terapią kontrolną.</p>
+      <p>W&nbsp;2025 roku opublikowano również przegląd dotyczący <em>manual muscle testing</em> stosowanego w&nbsp;kinezjologii stosowanej. Wyniki oceny powtarzalności były bardzo zróżnicowane. <strong>Nie jest to badanie bezpośrednio oceniające P-DTR</strong>, lecz przypomina, że testy mięśniowe używane jako narzędzia diagnostyczne wymagają dokładnego sprawdzania powtarzalności i&nbsp;trafności.</p>
+      <p>Źródło: <a href="https://pubmed.ncbi.nlm.nih.gov/41236460/" target="_blank" rel="noopener noreferrer">Przegląd systematyczny wiarygodności testowania mięśni w&nbsp;kinezjologii stosowanej (2025)</a>.</p>
+      <h3 class="ff-subtitle">Co z&nbsp;zaleceniami fizjoterapii opartymi na dowodach?</h3>
+      <p>Przy wielu problemach narządu ruchu istnieją lepiej zbadane sposoby postępowania: indywidualnie dobrana aktywność, progresja ćwiczeń, edukacja i&nbsp;- w&nbsp;określonych wskazaniach - terapia manualna jako część szerszego programu. Na przykład wytyczne NICE dla bólu krzyża zalecają rozważanie terapii manualnej w&nbsp;pakiecie z&nbsp;ćwiczeniami, a&nbsp;nie jako zamiennika aktywnej rehabilitacji.</p>
+      <p>Źródło: <a href="https://www.nice.org.uk/guidance/ng59/chapter/recommendations" target="_blank" rel="noopener noreferrer">NICE NG59 – ból krzyża i&nbsp;rwa kulszowa</a>. Wytyczne dotyczą tego problemu klinicznego, a&nbsp;nie oceny P-DTR jako metody.</p>
+      <p><strong>Podsumowując:</strong> nie można uczciwie powiedzieć, że P-DTR „nie ma żadnych badań”, ale obecny stan dowodów nie uzasadnia obiecywania wyleczenia ani przewagi nad standardową fizjoterapią.</p>
+    </section>
+
+    <section id="ocena" aria-labelledby="pdtr-ocena-title">
+      <h2 id="pdtr-ocena-title" class="ff-content-title">Po czym poznać, że postępowanie rzeczywiście pomaga?</h2>
+      <p>Ważniejsza od samego wyniku testu jest dla mnie zmiana, którą pacjent może zauważyć w&nbsp;funkcjonowaniu: łatwiejsze sięganie po przedmiot, chodzenie, wykonywanie pracy, trening albo lepsza tolerancja określonego ruchu. Krótkotrwała zmiana podczas wizyty jest wskazówką do dalszej oceny, a&nbsp;nie gwarancją utrzymania efektu.</p>
+      <p>Przy przewlekłym bólu warto obserwować także obciążenie, sen, stres i&nbsp;tolerancję aktywności - bez sugerowania, że objawy mają jedną ukrytą przyczynę. Jeśli postępy są niewielkie lub dolegliwości wracają, rozsądnie jest ponownie przeanalizować rozpoznanie i&nbsp;plan. Zobacz również artykuł <a href="/poradnik/dlaczego-bol-wraca-mimo-cwiczen-i-masazu/">dlaczego ból powraca mimo ćwiczeń i&nbsp;masażu</a>.</p>
+    </section>
+
+    <section class="ff-guide__safety" id="bezpieczenstwo" aria-labelledby="pdtr-bezpieczenstwo-title">
+      <h2 id="pdtr-bezpieczenstwo-title" class="ff-content-title">Kiedy P-DTR nie powinno zastępować konsultacji lekarskiej?</h2>
+      <p>Przy nagłym lub narastającym niedowładzie, zaburzeniach kontroli pęcherza albo jelit, drętwieniu okolicy krocza, gorączce z&nbsp;silnym bólem, bólu po poważnym urazie czy innych nowych objawach neurologicznych konieczna może być pilna pomoc medyczna. Testy mięśniowe P-DTR nie wykluczają chorób wymagających diagnostyki.</p>
+      <p>Przy problemach przewlekłych wybór postępowania powinien zależeć od badania klinicznego i&nbsp;aktualnej wiedzy medycznej. Jeżeli objawy się utrzymują lub zmieniają, potrzebna może być dodatkowa konsultacja.</p>
+    </section>
+
+    <section class="faq ff-guide__faq" id="faq" aria-labelledby="pdtr-faq-title">
+      <h2 id="pdtr-faq-title" class="ff-section-title">Najczęstsze pytania o&nbsp;P-DTR</h2>
+      <div class="faq_container" id="pdtr-faq-title-container">
+        <div class="faq_container-item">
+          <h3>Czy P-DTR to masaż?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy P-DTR to masaż?" aria-expanded="false" aria-controls="pdtr-faq-title-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="pdtr-faq-title-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie. To odrębna koncepcja testowania reakcji mięśni na bodźce i&nbsp;pracy manualnej. W&nbsp;trakcie wizyty mogą jednak pojawiać się różne techniki fizjoterapeutyczne.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy P-DTR jest metodą naukowo udowodnioną?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy P-DTR jest metodą naukowo udowodnioną?" aria-expanded="false" aria-controls="pdtr-faq-title-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="pdtr-faq-title-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Są dostępne wstępne publikacje kliniczne, ale jakość i&nbsp;zakres badań nie pozwalają obecnie traktować całego protokołu jako metody o&nbsp;potwierdzonej skuteczności dla wielu różnych schorzeń.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy na P-DTR muszę umawiać się osobno?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy na P-DTR muszę umawiać się osobno?" aria-expanded="false" aria-controls="pdtr-faq-title-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="pdtr-faq-title-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>W&nbsp;Fizjo&nbsp;Focus pierwsza konsultacja obejmuje wywiad i&nbsp;badanie. Dobór metod następuje podczas wizyty, zależnie od problemu. Rezerwacja odbywa się przez zwykły <a href="/umow-wizyte/">kalendarz fizjoterapii</a>.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Ile spotkań potrzeba, aby odczuć poprawę?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile spotkań potrzeba, aby odczuć poprawę?" aria-expanded="false" aria-controls="pdtr-faq-title-answer-4"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="pdtr-faq-title-answer-4" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Nie ma rzetelnej liczby wizyt odpowiedniej dla każdego. Zależy to od rozpoznania, czasu trwania problemu, tolerancji obciążenia i&nbsp;reakcji na plan rehabilitacji.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ff-guide__references" aria-labelledby="pdtr-zrodla-title">
+      <h2 id="pdtr-zrodla-title" class="ff-content-title">Źródła i&nbsp;sposób ich interpretacji</h2>
+      <ol>
+        <li><a href="https://p-dtr.org/about-p-dtr/" target="_blank" rel="noopener noreferrer">Oficjalny opis koncepcji P-DTR</a> – źródło autorów metody, nie niezależna ocena jej skuteczności.</li>
+        <li><a href="https://doi.org/10.12680/balneo.2025.904" target="_blank" rel="noopener noreferrer">Iftimie i&nbsp;wsp. (2025)</a> – niewielkie, nierandomizowane badanie porównawcze u&nbsp;30 osób.</li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/41236460/" target="_blank" rel="noopener noreferrer">Reliability of Manual Muscle Testing in Applied Kinesiology (2025)</a> – przegląd testów w&nbsp;kinezjologii stosowanej, nie badanie P-DTR.</li>
+        <li><a href="https://www.nice.org.uk/guidance/ng59/chapter/recommendations" target="_blank" rel="noopener noreferrer">NICE NG59</a> – zalecenia dla bólu krzyża i&nbsp;rwy kulszowej; nie stanowią dowodu działania P-DTR.</li>
+      </ol>
+      <p class="ff-guide__disclaimer">Artykuł ma charakter edukacyjny, nie służy do samodzielnej diagnozy i&nbsp;nie zastępuje badania lekarskiego ani fizjoterapeutycznego. Informacje o&nbsp;badaniach dotyczą stanu wiedzy na dzień opracowania.</p>
+    </section>
+
+    <aside class="ff-guide__author" aria-label="Informacje o autorze">
+      <img src="/img/Zdjęcie_profilowe_small.webp" width="84" height="112" alt="mgr Paweł Kozyra – fizjoterapeuta" loading="lazy" decoding="async" />
+      <div><strong>mgr Paweł Kozyra</strong><p>Fizjoterapeuta, PWZFz 66039. Absolwent AWF we Wrocławiu, zawodowo pracuję od 2018 roku. Ukończyłem P-DTR Basic, Intermediate i&nbsp;Advanced oraz dwudniowe warsztaty MasterClass w&nbsp;lutym 2026 roku.</p><a href="/o-mnie/">Więcej o&nbsp;moim wykształceniu i&nbsp;doświadczeniu</a></div>
+    </aside>
+    <nav class="ff-guide__bottom-links" aria-label="Powiązane strony">
+      <a href="/metody/pdtr-wroclaw/">Jak wygląda praca metodą P-DTR?</a>
+      <a href="/cennik/">Cennik wizyt</a>
+      <a href="/umow-wizyte/">Umów wizytę</a>
+      <a href="/poradnik/">Wróć do poradnika</a>
+    </nav>
+  </article>
+</Layout>

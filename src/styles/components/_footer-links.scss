@@ -1,0 +1,4 @@
+@use '../base/variables' as *;
+
+.ff-footer-quick {display:flex;justify-content:center;flex-wrap:wrap;gap:14px 25px;max-width:880px;line-height:1.5;}
+.ff-footer-quick a {color:white;text-decoration:underline;text-underline-offset:3px;}

@@ -1,174 +1,248 @@
 ---
-import Layout from '../../layouts/methodslauout.astro';
+import CertificateDialog from '../../components/CertificateDialog.astro';
+import Layout from '../../layouts/MethodLayout.astro';
+import { makeMethodServiceSchema } from '../../lib/structuredData';
+const path = '/metody/masaz-wroclaw/';
+const description = "Masaż we Wrocławiu – leczniczy, klasyczny i sportowy. Sprawdź, kiedy masaż może przynieść ulgę, jak wygląda sesja, przeciwwskazania i dowody naukowe.";
+const schema = makeMethodServiceSchema(path, { title: "Masaż leczniczy Wrocław – rodzaje, przebieg i wskazania", meta: description });
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
 ---
 
-<Layout 
-  title="Masaż Leczniczy i Klasyczny Wrocław – Fizjo Focus Paweł Kozyra"
-  description="Profesjonalny masaż we Wrocławiu: leczniczy, klasyczny, sportowy i tensegracyjny. Zredukuj ból, rozluźnij spięte mięśnie i przyspiesz regenerację organizmu."
-  schema='{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "MedicalBusiness",
-      "@id": "https://www.fizjofocus.com/#business",
-      "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-      "url": "https://www.fizjofocus.com/",
-      "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-      "image": [
-        "https://www.fizjofocus.com/img/og/og-image.png"
-      ],
-      "telephone": "+48661228200",
-      "priceRange": "PLN 200",
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-        "addressLocality": "Wrocław",
-        "postalCode": "51-657",
-        "addressCountry": "PL"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 51.1039253, 
-        "longitude": 17.0862946
-      },
-      "areaServed": {
-        "@type": "City",
-        "name": "Wrocław"
-      },
-      "medicalSpecialty": [
-        "Physiotherapy",
-        "ManipulativeTherapy"
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "07:00",
-        "closes": "21:00"
-      }
-    },
-    {
-      "@type": "MedicalTherapy",
-      "@id": "https://www.fizjofocus.com/metody/masaz-wroclaw/#therapy",
-      "name": "Masaż Wrocław",
-      "description": "Profesjonalne masaże we Wrocławiu. Oferujemy m.in. masaż leczniczy, klasyczny, sportowy oraz tensegracyjny. Skuteczna ulga w bólu, redukcja napięć mięśniowych i regeneracja po wysiłku.",
-      "provider": {
-        "@id": "https://www.fizjofocus.com/#business"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "200",
-        "priceCurrency": "PLN",
-        "availability": "https://schema.org/InStock",
-        "url": "https://www.fizjofocus.com/metody/masaz-wroclaw/"
-      },
-      "aspect": [
-        "masaż leczniczy",
-        "masaż klasyczny",
-        "masaż klasyczny kręgosłupa",
-        "masaż sportowy",
-        "masaż tensegracyjny"
-      ],
-      "indication": [
-        "Przewlekłe napięcia mięśniowe",
-        "Stres i przemęczenie",
-        "Bóle kręgosłupa i karku",
-        "Przeciążenia po treningu sportowym",
-        "Zaburzenia snu i brak regeneracji",
-        "Dolegliwości bólowe po urazach"
-      ]
-    }
-  ]
-}'
->
-
+<Layout title="Masaż leczniczy Wrocław | Fizjo Focus" description={description} schema={schema}>
 <section class="methods-page-detail">
     <div class="container">
 
         <header class="methods-page-header">
             <img src="/icons/methods-icons/massage-blue.svg" alt="" aria-hidden="true" class="methods-icon">
-            <h1>Masaż</h1>
-            <p class="subheader-detail">Rozluźnienie, regeneracja i&nbsp;ulga w bólu</p>
+            <h1 class="ff-page-title">Masaż leczniczy Wrocław – rodzaje, przebieg i&nbsp;wskazania</h1>
+                    <p class="subheader-detail">Masaż dopasowany do celu i&nbsp;potrzeb pacjenta</p>
         </header>
 
-        <div class="methods-text-main">
-            <p>Masaż to jedna z&nbsp;najstarszych i&nbsp;najbardziej uniwersalnych form terapii narządu ruchu. 
-                W&nbsp;zależności od zastosowanych technik i&nbsp;indywidualnych potrzeb pacjenta, może działać 
-                leczniczo, relaksacyjnie lub przygotowywać ciało do intensywnego wysiłku fizycznego. 
-                Dobrze wykonany masaż nie tylko przynosi natychmiastową ulgę spiętym mięśniom, ale również 
-                pozytywnie wpływa na układ nerwowy, krążeniowy i&nbsp;limfatyczny, stymulując organizm do głębokiej regeneracji.
-            </p>
+        <div class="methods-text-main method-article-lead">
+          <p>Masaż jest formą pracy manualnej obejmującą różne techniki kontaktu z&nbsp;tkankami miękkimi. Może służyć relaksacji, zmniejszeniu przejściowego poczucia sztywności oraz wspomaganiu fizjoterapii. Odczucia po masażu zależą od osoby, rodzaju technik i&nbsp;charakteru dolegliwości.</p>
+          <p>W&nbsp;Fizjo&nbsp;Focus we Wrocławiu dobieram masaż do celu wizyty, a&nbsp;nie tylko do nazwy zabiegu. Inaczej postępuję, gdy pacjent chce odpocząć po okresie dużego napięcia, a&nbsp;inaczej, gdy zgłasza ból przy chodzeniu, podnoszeniu czy pracy. Jeśli potrzebne są ćwiczenia, dodatkowe badanie lub konsultacja lekarska, sam masaż nie powinien tego zastępować.</p>
         </div>
 
-        <div class="methods-text-content">
-            <h2 class="small-header">👉 W&nbsp;moim gabinecie oferuję m.in.:</h2>
-            <ul>
-                <li>Masaż leczniczy</li>
-                <li>Masaż klasyczny</li>
-                <li>Masaż klasyczny kręgosłupa</li>
-                <li>Masaż sportowy</li>
-                <li>Masaż tensegracyjny</li>
-            </ul>
+        <div class="methods-content">
+          <article class="methods-text-content method-expanded" aria-label="Informacje o metodzie">
+            <section aria-labelledby="masaz-zasady">
+              <h2 class="small-header ff-content-title" id="masaz-zasady">Na czym polega ta metoda?</h2>
+              <p>Masaż klasyczny wykorzystuje m.in. głaskanie, rozcieranie i&nbsp;ugniatanie. Masaż sportowy może być dopasowany do charakteru treningów i&nbsp;etapu regeneracji. Masaż leczniczy oznacza przede wszystkim pracę związaną z&nbsp;konkretnym problemem funkcjonalnym, poprzedzoną oceną i&nbsp;kwalifikacją.</p>
+              <p>Nie należy przypisywać masażowi „wypłukiwania zakwasów”, usuwania toksyn czy trwałego korygowania postawy. Możliwe korzyści dotyczą głównie komfortu i&nbsp;krótkoterminowego zmniejszenia niektórych objawów. Przy przewlekłym bólu liczy się również aktywność, sen, stres, obciążenie i&nbsp;sposób reagowania na dolegliwości.</p>
+            </section>
 
-            <h2 class="small-header">👉 Główne zastosowanie masażu:</h2>
-            <ul>
-                <li>przewlekłe napięcia mięśniowe wywołane stresem, pracą siedzącą lub fizyczną</li>
-                <li>zmęczenie organizmu, trudności z&nbsp;relaksacją i&nbsp;zaburzenia snu</li>
-                <li>bóle kręgosłupa (odcinek szyjny, piersiowy, lędźwiowy), sztywność karku i&nbsp;ramion</li>
-                <li>przygotowanie mięśni do intensywnych treningów i&nbsp;zawodów (masaż sportowy przedwysiłkowy)</li>
-                <li>przyspieszenie regeneracji powysiłkowej, usuwanie tzw. "zakwasów" i&nbsp;metabolitów ze zmęczonych mięśni (masaż sportowy powysiłkowy)</li>
-                <li>wspomaganie leczenia stanów pourazowych, przeciążeniowych oraz problemów z&nbsp;układem ruchu (masaż leczniczy i&nbsp;tensegracyjny)</li>
-            </ul>
+            <section aria-labelledby="masaz-problemy">
+              <h2 class="small-header ff-content-title" id="masaz-problemy">W&nbsp;jakich problemach rozważam tę formę pracy?</h2>
+              <p>O&nbsp;zastosowaniu technik decyduje badanie i&nbsp;indywidualny cel, a&nbsp;nie sama nazwa rozpoznania. Przykładowe sytuacje, z&nbsp;którymi pracuję:</p>
+              <ul>
+                <li><a href="/dolegliwosci/rehabilitacja-glowy-i-karku-wroclaw/">Sztywność karku po pracy siedzącej</a> – jeśli nie ma objawów wymagających innego postępowania.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Ból pleców związany z&nbsp;przeciążeniem</a> – jako uzupełnienie aktywnej rehabilitacji.</li>
+                <li><a href="/dolegliwosci/rehabilitacja-barku-i-lokcia-wroclaw/">Uczucie napięcia w&nbsp;barkach</a> – gdy praca manualna może poprawić komfort.</li>
+                <li><a href="/metody/trening-rehabilitacyjny-wroclaw/">Zmęczenie mięśniowe po wysiłku</a> – z&nbsp;uwzględnieniem właściwej regeneracji i&nbsp;stopnia obciążenia.</li>
+              </ul>
+            </section>
 
-            <h2 class="small-header">👉 Główne efekty i&nbsp;korzyści:</h2>
-            <ul>
-                <li>Głębokie rozluźnienie spiętych struktur mięśniowych</li>
-                <li>Poprawa krążenia krwi i&nbsp;limfy, co przekłada się na lepsze odżywienie i&nbsp;dotlenienie tkanek</li>
-                <li>Znaczna redukcja poziomu stresu i&nbsp;poprawa samopoczucia psychofizycznego</li>
-                <li>Przyspieszona regeneracja organizmu, szczególnie u&nbsp;osób aktywnych fizycznie</li>
-                <li>Zniesienie lub odczuwalne złagodzenie dolegliwości bólowych kręgosłupa i&nbsp;stawów</li>
-            </ul>
+            <section aria-labelledby="masaz-wizyta">
+              <h2 class="small-header ff-content-title" id="masaz-wizyta">Jak wygląda pierwsza wizyta krok po kroku?</h2>
+              <ol class="ff-process-steps">
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Krótki wywiad</h3>
+                    <span class="ff-process-steps__description">Rozmawiamy o&nbsp;celu masażu, zdrowiu ogólnym, wcześniejszych urazach, lekach i&nbsp;przeciwwskazaniach.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Dobór technik</h3>
+                    <span class="ff-process-steps__description">Ustalamy obszar pracy, intensywność i&nbsp;preferencje. Nie zakładam, że mocniejszy ucisk będzie skuteczniejszy.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Masaż</h3>
+                    <span class="ff-process-steps__description">Techniki są dostosowane do tolerancji i&nbsp;sytuacji klinicznej. Możesz w&nbsp;każdej chwili zgłosić dyskomfort i&nbsp;poprosić o&nbsp;zmianę.</span>
+                  </div>
+                </li>
+                <li class="ff-process-steps__item">
+                  <div class="ff-process-steps__content">
+                    <h3 class="ff-process-steps__title">Zalecenia</h3>
+                    <span class="ff-process-steps__description">Gdy masaż jest częścią rehabilitacji, omawiamy proste ćwiczenia lub zmiany w&nbsp;obciążeniu, które mogą pomóc w&nbsp;codziennym funkcjonowaniu.</span>
+                  </div>
+                </li>
+              </ol>
+              <div class="method-visit-panel">
+                <p class="method-visit-facts"><strong>Informacje organizacyjne:</strong> wizyta w&nbsp;gabinecie trwa 60 minut i&nbsp;kosztuje {officeVisitPrice}&nbsp;zł. Termin umawiasz wcześniej.</p>
+                <div class="ff-contact-cta__actions">
+                  <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów termin online</a>
+                  <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zadzwoń</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="masaz-informacje">
+              <h2 class="small-header ff-content-title" id="masaz-informacje">
+                Przygotowanie, przebieg i&nbsp;bezpieczeństwo masażu
+              </h2>
+              <div class="faq_container" id="faq-masaz-informacje">
+                <div class="faq_container-item" id="masaz-przygotowanie">
+                  <h3>Jak przygotować się do wizyty?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do wizyty?" aria-expanded="false" aria-controls="faq-masaz-informacje-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-informacje-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Na wizytę najlepiej przyjść w wygodnym ubraniu. Poinformuj o&nbsp;świeżych urazach, siniakach, infekcjach, chorobach skóry, ciąży, lekach przeciwkrzepliwych i&nbsp;innych ważnych stanach zdrowotnych.</p>
+                    <p>Zakres masażu uzgadniamy przed rozpoczęciem. Pacjent może odmówić pracy w&nbsp;danym obszarze. Komfort i&nbsp;poszanowanie granic są ważniejsze niż realizowanie sztywnego schematu zabiegu.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="masaz-praktyka">
+                  <h3>Jak łączę tę metodę z&nbsp;codzienną aktywnością?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak łączę tę metodę z codzienną aktywnością?" aria-expanded="false" aria-controls="faq-masaz-informacje-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-informacje-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Jeśli celem jest odpoczynek i&nbsp;komfort, zabieg może mieć spokojniejsze tempo i&nbsp;mniejszą intensywność. Jeśli pacjent zgłasza ból podczas ruchu, przed masażem warto ocenić, czy objawy są związane z&nbsp;obciążeniem, ruchem czy inną przyczyną. Wówczas dobór technik i&nbsp;zaleceń może być całkiem inny.</p>
+                    <p>Masaż nie musi być jedynym elementem wizyty. Czasem połączymy go z&nbsp;krótką nauką ćwiczeń lub ustaleniem przerw w&nbsp;pracy i&nbsp;sposobu stopniowania wysiłku. W&nbsp;przypadku nasilających się, nietypowych objawów ważniejsze od kolejnego zabiegu może być skierowanie na odpowiednią diagnostykę.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="masaz-efekty">
+                  <h3>Czego się spodziewać i&nbsp;ile wizyt potrzeba?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czego się spodziewać i ile wizyt potrzeba?" aria-expanded="false" aria-controls="faq-masaz-informacje-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-informacje-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Po masażu niektórzy odczuwają odprężenie lub zmniejszenie dolegliwości. Inni mają przejściową tkliwość i&nbsp;nie uzyskują dużej zmiany. Nie jest to dowód, że zabieg został źle wykonany - reakcja jest indywidualna.</p>
+                    <p>Jeśli dolegliwości powracają, warto ustalić plan obejmujący aktywność, tolerancję obciążenia i&nbsp;ewentualne ćwiczenia. Nie ma uniwersalnej liczby masaży potrzebnych na ból karku lub pleców. Najważniejsza jest obserwacja, czy poprawia się codzienne funkcjonowanie.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item" id="masaz-bezpieczenstwo">
+                  <h3>Kiedy ta metoda może nie być odpowiednia?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Kiedy ta metoda może nie być odpowiednia?" aria-expanded="false" aria-controls="faq-masaz-informacje-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-informacje-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Masażu nie wykonuje się rutynowo przy podejrzeniu zakrzepicy, ostrym zakażeniu, gorączce, świeżym złamaniu czy aktywnej zmianie skórnej w&nbsp;miejscu zabiegu. Przy nowym, silnym, niewyjaśnionym bólu najpierw trzeba ustalić jego przyczynę.</p>
+                    <p>Ostrożność jest konieczna przy zaburzeniach czucia, krzepnięcia, istotnych chorobach naczyniowych i&nbsp;niektórych stanach pooperacyjnych. W&nbsp;takich sytuacjach bezpieczniejszy może być inny rodzaj aktywności niż intensywny masaż.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section aria-labelledby="masaz-szkolenia">
+              <h2 class="small-header ff-content-title" id="masaz-szkolenia">Moje przygotowanie i&nbsp;szkolenia</h2>
+              <p>Jestem magistrem fizjoterapii. W&nbsp;ramach studiów odbyłem zajęcia z&nbsp;masażu klasycznego i&nbsp;masażu tensegracyjnego. Ukończyłem również szkolenie z&nbsp;masażu tkanek głębokich. Wiedzę zdobytą podczas studiów i&nbsp;szkoleń wykorzystuję przy indywidualnym doborze technik.</p>
+              <div class="method-certificate-wrap">
+                <div class="method-certificate-list">
+                  <a class="method-certificate" href="/img/Kursy_w_WebP/Masaż_Tkanek_Głębokich_page-0001.webp" data-certificate-title="Masaż tkanek głębokich – certyfikat" aria-label="Powiększ certyfikat szkolenia: Masaż tkanek głębokich – certyfikat">
+                    <img src="/img/Kursy_w_WebP_miniatury/Masaż_Tkanek_Głębokich_page-0001.webp" width="220" height="155" loading="lazy" decoding="async" alt="Miniatura certyfikatu: Masaż tkanek głębokich – certyfikat" />
+                    <span>Otwórz certyfikat: Masaż tkanek głębokich – certyfikat</span>
+                  </a>
+                </div>
+              </div>
+              <p>Więcej informacji o&nbsp;moich szkoleniach znajdziesz w&nbsp;sekcji <a href="/o-mnie/#ff-about-courses">„Kursy, szkolenia i&nbsp;rozwój zawodowy”</a> na stronie „O&nbsp;mnie”. Wybrane certyfikaty można również zobaczyć w&nbsp;<a href="/#kursy">galerii kursów</a> na stronie głównej.</p>
+            </section>
+
+            <section class="faq method-accordion-faq" aria-labelledby="masaz-faq">
+              <h2 class="small-header ff-section-title" id="masaz-faq">Najczęstsze pytania pacjentów</h2>
+              <div class="faq_container" id="faq-masaz-pacjenci">
+                <div class="faq_container-item">
+                  <h3>Jaki masaż wybrać na ból pleców?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jaki masaż wybrać na ból pleców?" aria-expanded="false" aria-controls="faq-masaz-pacjenci-1">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-pacjenci-1" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Najpierw warto ocenić problem. Rodzaj techniki zależy od objawów i&nbsp;celu; przy bólu przewlekłym zwykle wskazany jest również program aktywny.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy masaż powinien być mocny?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy masaż powinien być mocny?" aria-expanded="false" aria-controls="faq-masaz-pacjenci-2">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-pacjenci-2" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Nie. Silny ucisk nie jest warunkiem skuteczności i&nbsp;nie powinien powodować konieczności zaciskania zębów z&nbsp;bólu.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy masaż usuwa zakwasy?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy masaż usuwa zakwasy?" aria-expanded="false" aria-controls="faq-masaz-pacjenci-3">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-pacjenci-3" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Nie jest to precyzyjne wyjaśnienie mechanizmu jego działania. Może poprawiać samopoczucie, ale nie należy obiecywać „wypłukiwania” produktów przemiany materii.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy masaż sportowy można wykonać w&nbsp;dniu treningu?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy masaż sportowy można wykonać w dniu treningu?" aria-expanded="false" aria-controls="faq-masaz-pacjenci-4">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-pacjenci-4" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>To zależy od celu, intensywności i&nbsp;rodzaju treningu. Przed ważnym wysiłkiem intensywna praca może nie być najlepszym wyborem.</p>
+                  </div>
+                </div>
+                <div class="faq_container-item">
+                  <h3>Czy po masażu trzeba odpoczywać?</h3>
+                  <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy po masażu trzeba odpoczywać?" aria-expanded="false" aria-controls="faq-masaz-pacjenci-5">
+                    <img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="faq_container-item-text" id="faq-masaz-pacjenci-5" aria-hidden="true" inert>
+                  <div class="scroll-container">
+                    <p>Zwykle można wrócić do codziennych zajęć, dostosowując aktywność do samopoczucia i&nbsp;ewentualnych zaleceń związanych z&nbsp;urazem.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </article>
         </div>
+
+        <CertificateDialog />
+
+
 
         <div class="cta-block">
             <div class="cta-block_container">
-                <h2 class="cta-block_title">Potrzebujesz głębokiego rozluźnienia?</h2>
-                <p class="cta-block_text">
-                    Zadbaj o&nbsp;swoje ciało i&nbsp;pozwól sobie na regenerację. Pozbądźmy się bólu i&nbsp;przewlekłego napięcia, abyś odzyskał pełnię sił i&nbsp;dobre samopoczucie.
-                </p>
+                <h2 class="cta-block_title">Chcesz omówić swój problem podczas wizyty?</h2>
+                <p class="cta-block_text">Najpierw sprawdzimy objawy i&nbsp;funkcję, a&nbsp;następnie dobierzemy postępowanie do Twoich potrzeb.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
 
                     <div class="other-methods">
-              <h2 class="other-methods_title">Rozluźnienie to świetny punkt wyjścia. Jeśli zmagasz się z&nbsp;przewlekłym bólem lub chcesz trwale wzmocnić ciało po masażu, sprawdź te rozwiązania:</h2>
+              <h2 class="other-methods_title ff-section-title">Powiązane metody</h2>
+              <p class="other-methods_intro">W&nbsp;zależności od wyniku badania mogę łączyć różne narzędzia fizjoterapii.</p>
               <div class="methods-container">
-    
+
                 <a href="/metody/mtg-wroclaw/" class="methods-item" id="M-T-G">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/mtg-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/mtg-blue.svg" alt="" aria-hidden="true">
                         <h3 class="mtg-header">MTG</h3>
                     </div>
-                    <p class="methods-item-description">Uwolnij głębokie napięcia</p>
+                    <p class="methods-item-description">Praca z&nbsp;tkankami</p>
                 </a>
-    
+
                 <a href="/metody/trening-rehabilitacyjny-wroclaw/" class="methods-item" id="trening-rehabilitacyjny">
                     <div class="methods-item-title">
-                        <img src="/icons/methods-icons/training-blue.svg" aria-hidden="true">
+                        <img src="/icons/methods-icons/training-blue.svg" alt="" aria-hidden="true">
                         <h3 class="tm-header">Trening rehabilitacyjny</h3>
                     </div>
                     <p class="methods-item-description">Zbuduj siłę i&nbsp;sprawność</p>
@@ -177,7 +251,7 @@ import Layout from '../../layouts/methodslauout.astro';
             </div>
 
                 <div class="back-actions">
-                    <a href="/#metody" class="btn-back">← Powrót do metod</a>
+                    <a href="/#metody" class="ff-button ff-button--outline">← Powrót do metod</a>
                 </div>
 
     </div>

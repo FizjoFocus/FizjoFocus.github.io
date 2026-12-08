@@ -1,0 +1,25 @@
+@use '../base/variables' as *;
+
+.ff-breadcrumbs {max-width:var(--ff-layout-max); margin: 75px auto -65px; padding: 0 20px;display:flex; flex-wrap:wrap;gap:9px;align-items:center;color:#53677a;font-size:.85rem;line-height:1.5;}
+.ff-breadcrumbs a {color:#0f70ac;text-decoration:underline;text-underline-offset:2px;}
+.ff-simple-page {max-width:var(--ff-layout-max);margin:0 auto;padding:110px 20px 30px;line-height:1.7;color:#263d51;}
+.ff-simple-page h2 {font-size:1.35rem;margin:28px 0 10px;}
+.ff-simple-page p {margin:0 0 16px;}
+.ff-simple-page a:not(.ff-button) {color:#086ba2;text-decoration:underline;}
+/* Polityka prywatności – wspólny układ strony redakcyjnej, z formatowaniem daty i listy. */
+.ff-privacy-page .ff-privacy-page__updated {color:#6b7887;font-size:.85rem;margin-bottom:24px;}
+.ff-privacy-page ul {padding-inline-start:22px;margin:0 0 16px;}
+.ff-privacy-page li {margin-bottom:8px;text-align:justify;}
+body main .ff-simple-page.ff-privacy-page :is(p, li) a:not(.ff-button) {
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+
+.ff-simple-page .contact-box_booking {max-width:900px;margin:20px auto;}
+.ff-simple-page .contact-box_booking-frame {min-height:600px;}
+.ff-about-page__intro {display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:26px;align-items:start;}
+.ff-about-page__intro img {display:block;width:100%;height:auto;border-radius:12px;}
+.ff-home-booking-prompt {background:#edf7fe;padding:24px;border-radius:12px;max-width:520px;line-height:1.6;}
+.ff-home-booking-prompt h3,.ff-home-booking-prompt p {margin-bottom:12px;}
+/* Wycentrowanie przycisku rezerwacji online wyłącznie w sekcji Kontakt strony głównej. */
+.ff-home-booking-prompt > .ff-button {display:flex;width:fit-content;max-width:100%;margin-inline:auto;text-align:center;}

@@ -1,0 +1,198 @@
+@use '../base/variables' as *;
+
+// Poprawka 74: przewidywalna sekcja Kontakt na stronie głównej.
+// Nie stosujemy tu dawnych kolumn dla osadzonego kalendarza (widget jest już
+// na /umow-wizyte/). Równe karty i odstępy działają przy każdej szerokości.
+main #kontakt .contact-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  justify-content: stretch;
+  gap: clamp(16px, 2vw, 24px);
+  width: 100%;
+  max-width: var(--ff-layout-max);
+  margin-inline: auto;
+  padding: clamp(16px, 2.2vw, 28px);
+  overflow: visible;
+}
+
+main #kontakt .contact-box > * {
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+main #kontakt .contact-box_side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  background: #fff;
+  border: 1px solid #d5e7ef;
+  border-radius: 14px;
+}
+
+main #kontakt .contact-box_contact-links {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+  gap: 12px;
+}
+
+main #kontakt .contact-box_contact-links .contact-item {
+  min-width: 0;
+}
+
+main #kontakt .contact-box_contact-links .contact-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+main #kontakt .contact-box_places {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  gap: 12px;
+}
+
+main #kontakt .contact-box_places hr {
+  margin: 8px auto;
+}
+
+main #kontakt .ff-home-route,
+main #kontakt .ff-home-booking-prompt,
+main #kontakt .contact-box_map {
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid #d5e7ef;
+  border-radius: 14px;
+  background: #f8fcfe;
+  color: #25495c;
+  line-height: 1.55;
+}
+
+main #kontakt .ff-home-route {
+  flex: none;
+}
+
+main #kontakt .ff-home-booking-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+main #kontakt .ff-home-route h3,
+main #kontakt .ff-home-booking-prompt h3,
+main #kontakt .ff-embed-choice--map h3 {
+  margin: 0 0 10px;
+  padding: 0;
+  color: #174669;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  text-align: left;
+}
+
+main #kontakt .ff-home-route p,
+main #kontakt .ff-home-booking-prompt p,
+main #kontakt .ff-embed-choice--map p {
+  margin: 0 0 12px;
+  max-width: none;
+  font-size: .94rem;
+  line-height: 1.6;
+  text-align: left;
+  text-indent: 2em;
+}
+
+main #kontakt .ff-home-booking-prompt > .ff-button {
+  width: 100%;
+  margin: auto 0 0;
+  text-align: center;
+}
+
+// Mapa ma taki sam zewnętrzny kafelek jak dojazd i rezerwacja.
+// Wewnętrzne obramowanie zgody na Google Maps jest zbędne.
+main #kontakt .contact-box_map {
+  flex: none;
+  overflow: hidden;
+}
+
+main #kontakt .contact-box_map .ff-embed-choice--map {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+
+main #kontakt .ff-embed-choice--map > .ff-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+main #kontakt .ff-embed-choice--map .ff-embed-choice__alternative {
+  margin: 12px 0 0 !important;
+  font-size: .85rem !important;
+}
+
+main #kontakt .contact-box_map iframe {
+  width: 100%;
+  max-width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 10px;
+}
+
+// Tablet: dwie równe części dla danych kontaktowych; wszystkie trzy
+// kafelki informacyjne nadal zajmują pełną, jednakową szerokość.
+@media (min-width: 700px) {
+  main #kontakt .contact-box_side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  main #kontakt .contact-box_places {
+    padding-left: 24px;
+    border-left: 1px solid #d5e7ef;
+  }
+}
+
+// Od 900 px: kolejność czytania zgodna z układem mobilnym — najpierw
+// rezerwacja (lewa góra), następnie dojazd (prawa kolumna) i mapa
+// (lewy dół). Bez pustej kolumny po usuniętym widżecie Cal.com.
+@media (min-width: 900px) {
+  main #kontakt .contact-box {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main #kontakt .contact-box_side {
+    grid-column: 1 / -1;
+  }
+
+  main #kontakt .ff-home-booking-prompt {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  main #kontakt .ff-home-route {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+
+  main #kontakt .contact-box_map {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}

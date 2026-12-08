@@ -1,0 +1,94 @@
+---
+import { businessPhone, officeVisitPrice } from '../../lib/siteIdentity';
+import Layout from '../../layouts/MethodLayout.astro';
+import '../../styles/pages/local.scss';
+---
+<Layout
+  title="Fizjoterapeuta Biskupin, Sępolno i Dąbie Wrocław | Fizjo Focus"
+  description={`Fizjoterapia dla mieszkańców Biskupina, Sępolna i Dąbia. Gabinet Fizjo Focus: Dom Studencki T-22, ul. Wróblewskiego 25. Wizyta 60 min, ${officeVisitPrice} zł. Sprawdź dojazd i rezerwację.`}
+>
+  <article class="ff-simple-page ff-local">
+    <header class="ff-local__hero">
+
+      <h1 class="ff-page-title">Fizjoterapeuta – Biskupin, Sępolno i&nbsp;Dąbie</h1>
+      <p class="ff-local__lead">Szukasz fizjoterapeuty w&nbsp;pobliżu Biskupina, Sępolna lub Dąbia? Przyjmuję w&nbsp;gabinecie Fizjo&nbsp;Focus przy <strong>ul. Zygmunta Wróblewskiego 25, w&nbsp;Domu Studenckim T-22</strong>, na osiedlu akademickim Wittigowo. Możesz tu umówić wizytę w&nbsp;związku z&nbsp;bólem, urazem, ograniczeniem ruchu lub trudnym powrotem do sprawności.</p>
+      <div class="ff-local__actions">
+        <a class="ff-button ff-button--primary" href="/umow-wizyte/">Umów wizytę w&nbsp;gabinecie</a>
+        <a class="ff-button ff-button--outline" href="#dojazd-biskupin">Jak dojechać?</a>
+      </div>
+      <div class="ff-local__facts">
+        <p><strong>60 min</strong><span>Czas wizyty</span></p>
+        <p><strong>{officeVisitPrice}&nbsp;zł</strong><span>Cena gabinetowa</span></p>
+        <p><strong>Dom Studencki T-22</strong><span>Wróblewskiego 25</span></p>
+      </div>
+    </header>
+
+    <section aria-labelledby="ff-biskupin-approach">
+      <h2 id="ff-biskupin-approach" class="ff-content-title">Kiedy warto umówić fizjoterapię?</h2>
+      <p>Pracuję zarówno z&nbsp;typowymi problemami ortopedycznymi, jak i&nbsp;z&nbsp;dolegliwościami, które wracają lub nie ustępują mimo wcześniejszych prób terapii. Pierwszą wizytę zaczynam od rozmowy i&nbsp;badania funkcjonalnego. Dopiero na tej podstawie proponuję ćwiczenia, terapię manualną lub inne odpowiednio dobrane postępowanie.</p>
+      <ul>
+        <li><a href="/dolegliwosci/rehabilitacja-kregoslupa-wroclaw/">Bóle kręgosłupa</a>, w&nbsp;tym przewlekłe i&nbsp;nawracające.</li>
+        <li><a href="/dolegliwosci/bol-barku-wroclaw/">Ból barku</a>, dolegliwości łokcia i&nbsp;przeciążenia związane z&nbsp;pracą lub aktywnością.</li>
+        <li><a href="/dolegliwosci/rehabilitacja-kolana-wroclaw/">Rehabilitacja kolana</a> oraz powrót do aktywności po urazach i&nbsp;zabiegach.</li>
+        <li>Utrzymujące się napięcie mięśniowe, ograniczenia ruchu i&nbsp;brak oczekiwanego postępu rehabilitacji.</li>
+      </ul>
+      <p>Nie zakładam, że każdy ból ma jedną prostą przyczynę. Jeśli objawy wymagają konsultacji lekarskiej lub dalszych badań, omawiam to z&nbsp;pacjentem.</p>
+    </section>
+
+    <section id="dojazd-biskupin" aria-labelledby="ff-biskupin-route">
+      <h2 id="ff-biskupin-route" class="ff-content-title">Dojazd z&nbsp;Biskupina, Sępolna i&nbsp;Dąbia</h2>
+      <p><strong>Adres:</strong> Dom Studencki T-22, ul. Zygmunta Wróblewskiego 25, Wrocław. Budynek należy do zespołu akademików Politechniki Wrocławskiej na Wittigowie.</p>
+      <h3 class="ff-subtitle">Komunikacją miejską</h3>
+      <p>Wzdłuż ul. Wróblewskiego kursują tramwaje w&nbsp;kierunku Biskupina; w&nbsp;rejonie akademików znajduje się przystanek <strong>Tramwajowa</strong>. Zależnie od miejsca startu na Biskupinie lub Sępolnie możesz skorzystać z&nbsp;tramwaju albo dojść pieszo.</p>
+      <h3 class="ff-subtitle">Samochodem lub pieszo</h3>
+      <p>Jadąc samochodem, wpisz dokładny adres budynku T-22 w&nbsp;nawigacji. Obecnie szlaban przy wjeździe na teren akademików jest otwarty i&nbsp;można tam parkować bezpłatnie, jeśli są wolne miejsca. Jeśli ich zabraknie, możesz zaparkować przy ul. Pugeta, zgodnie z&nbsp;oznakowaniem.</p>
+      <div class="ff-local__actions">
+        <a class="ff-button ff-button--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Fizjo%20Focus%20Fizjoterapia%20-%20Pawe%C5%82%20Kozyra%2C%20Zygmunta%20Wr%C3%B3blewskiego%2025%2C%2051-627%20Wroc%C5%82aw%2C%20Polska&amp;destination_place_id=ChIJPRsCtzjpD0cRU27RyAVdQeg" target="_blank" rel="noopener noreferrer">Wyznacz trasę w&nbsp;Google Maps</a>
+        <a class="ff-button ff-button--outline" href={`tel:${businessPhone}`}>Zapytaj o&nbsp;lokalizację</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="ff-biskupin-visit">
+      <h2 id="ff-biskupin-visit" class="ff-content-title">Jak wygląda pierwsza wizyta w&nbsp;Fizjo&nbsp;Focus?</h2>
+      <p>Na spotkanie rezerwuję <strong>60 minut</strong>. Rozpoczynam od zebrania informacji o&nbsp;dolegliwościach, historii urazów i&nbsp;dotychczasowym leczeniu. Następnie przeprowadzam badanie ruchu i&nbsp;wybrane testy funkcjonalne, wyjaśniam wnioski oraz - jeśli nie ma przeciwwskazań - dobieram postępowanie. Pierwsza i&nbsp;kolejna wizyta kosztują tyle samo: <strong>{officeVisitPrice}&nbsp;zł</strong>. Możesz zapłacić gotówką lub przelewem BLIK na telefon.</p>
+      <p>Przygotuj wygodne ubranie i&nbsp;posiadaną dokumentację medyczną, jeżeli dotyczy Twojego problemu. Więcej informacji znajdziesz w&nbsp;<a href="/cennik/">cenniku i&nbsp;opisie pierwszej wizyty</a>.</p>
+    </section>
+
+    <section class="faq ff-local__faq" aria-labelledby="ff-biskupin-faq">
+      <h2 id="ff-biskupin-faq" class="ff-section-title">Pytania mieszkańców okolicy</h2>
+      <div class="faq_container" id="ff-biskupin-faq-container">
+        <div class="faq_container-item">
+          <h3>Czy gabinet znajduje się na Biskupinie?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy gabinet znajduje się na Biskupinie?" aria-expanded="false" aria-controls="ff-biskupin-faq-answer-1"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-biskupin-faq-answer-1" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Gabinet mieści się przy ul. Wróblewskiego 25, w&nbsp;budynku T-22 na Wittigowie, w&nbsp;sąsiedztwie Biskupina i&nbsp;Sępolna. Podaję dokładny adres, żeby nie sugerować innej lokalizacji.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>Czy można umówić wizytę bez skierowania?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy można umówić wizytę bez skierowania?" aria-expanded="false" aria-controls="ff-biskupin-faq-answer-2"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-biskupin-faq-answer-2" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Na prywatną wizytę fizjoterapeutyczną co do zasady nie jest wymagane skierowanie. Po operacji lub przy poważnej chorobie warto zabrać zalecenia lekarza.</p>
+          </div>
+        </div>
+        <div class="faq_container-item">
+          <h3>A&nbsp;jeśli nie mogę dojechać do gabinetu?</h3>
+          <button class="faq_container-item-btn" type="button" aria-label="Pytanie: A jeśli nie mogę dojechać do gabinetu?" aria-expanded="false" aria-controls="ff-biskupin-faq-answer-3"><img src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
+        </div>
+        <div class="faq_container-item-text" id="ff-biskupin-faq-answer-3" aria-hidden="true" inert>
+          <div class="scroll-container">
+            <p>Po ustaleniu terminu możliwa jest także <a href="/wizyty-domowe-wroclaw/">wizyta domowa we Wrocławiu</a>. W&nbsp;tej sprawie najlepiej skontaktować się telefonicznie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="ff-local__related" aria-label="Inne obszary dojazdu">
+      <p>Interesuje Cię wizyta domowa dalej od gabinetu? <a href="/okolice/psie-pole-zakrzow-wroclaw/">Psie Pole i&nbsp;Zakrzów</a> · <a href="/okolice/kielczow-wilczyce/">Kiełczów i&nbsp;Wilczyce</a></p>
+    </nav>
+  </article>
+</Layout>

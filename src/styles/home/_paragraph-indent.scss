@@ -1,0 +1,12 @@
+@use '../base/variables' as *;
+
+/* Wcięcia akapitów na telefonach. */
+@media (max-width: 767px) {
+  main .faq_container-item-text p {
+    text-indent: 0;
+  }
+  main .about-me-text p {
+    text-align: justify;
+    text-indent: 0;
+  }
+}

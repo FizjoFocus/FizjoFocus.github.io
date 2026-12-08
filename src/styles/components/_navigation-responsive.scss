@@ -1,0 +1,386 @@
+@use '../base/variables' as *;
+
+/* Poprawka 81: stabilny i dostępny nav na wszystkich szerokościach. */
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+    outline: 3px solid #ffda62;
+    outline-offset: 3px;
+}
+
+/* Kompaktowe menu mobilne; przewijanie tylko awaryjnie przy bardzo małej
+   wysokości ekranu lub powiększeniu tekstu. */
+@media (width < 900px) {
+  .navbar .navbar_nav-container {
+    max-height: calc(100dvh - #{$section-offset-mobile});
+  }
+  .navbar .navbar_nav {
+    padding: 8px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .navbar .navbar_nav > li > a {
+    min-height: 46px;
+    padding: 9px 12px;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    letter-spacing: .3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .navbar .navbar_nav > li > .navbar_dropdown-btn {
+    grid-template-columns: 24px auto 24px;
+    gap: 8px;
+  }
+  .navbar .navbar_dropdown-btn .arrow-next {
+    width: 18px;
+    height: 18px;
+  }
+  .navbar .navbar_nav > li.navbar_nav-cta {
+    padding: 12px 20px 4px;
+  }
+  .navbar .navbar_nav > li.navbar_nav-cta > a {
+    width: min(100%, 320px);
+    min-height: 50px;
+    margin-inline: auto;
+    border-radius: 8px;
+    background: #fff;
+    color: #064d78;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  .navbar .navbar_nav > li.navbar_nav-cta > a:hover,
+  .navbar .navbar_nav > li.navbar_nav-cta > a:focus-visible {
+    background: #b8e8ff;
+    color: #003c5f;
+  }
+  .navbar .navbar_nav-cta-desktop { display: none; }
+  .navbar .navbar_dropdown-menu {
+    min-height: calc(100dvh - #{$section-offset-mobile});
+    height: calc(100dvh - #{$section-offset-mobile});
+    padding: 8px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .navbar .navbar_dropdown-menu li { flex-shrink: 0; }
+  .navbar .navbar_dropdown-menu .li-dropdown-menu,
+  .navbar .methods .li-dropdown-menu {
+    padding: 0;
+    justify-content: center;
+  }
+  .navbar .navbar_dropdown-menu .li-content {
+    gap: 12px;
+    max-width: 100%;
+    min-height: 44px;
+  }
+  .navbar .navbar_dropdown-menu li a {
+    max-width: 100%;
+    padding: 6px 12px;
+  }
+  /* Metody i dolegliwości: wspólna oś ikon jak przed kompaktowaniem menu.
+     Stała kolumna ikony i elastyczna kolumna tekstu również na 320 px. */
+  .navbar :is(.methods-list, .treatment-list) li .li-dropdown-menu .li-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30px;
+    align-items: center;
+    width: min(calc(100% - 24px), 320px);
+    min-height: 44px;
+    padding: 6px 12px;
+    gap: 16px;
+  }
+  .navbar :is(.methods-list, .treatment-list) li .li-dropdown-menu .li-content p {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: break-word;
+  }
+  .navbar :is(.methods-list, .treatment-list) li .li-dropdown-menu .li-content img {
+    justify-self: end;
+  }
+  .navbar .navbar_dropdown-menu li .a-services {
+    height: auto;
+    min-height: 44px;
+    line-height: 1.35;
+    margin: 0;
+    display: flex;
+  }
+  .navbar .navbar_dropdown-back-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 1.0625rem;
+  }
+}
+
+/* Na niskich ekranach dwie kolumny zamiast ściskania celów dotykowych.
+   Podmenu nadal zajmuje całą szerokość i ma własne przewijanie awaryjne. */
+@media (width < 900px) and (max-height: 620px) {
+  .navbar .navbar_nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .navbar .navbar_nav > li > a { height: 100%; }
+  .navbar .navbar_nav > li > .navbar_dropdown-btn {
+    display: flex !important;
+    gap: 6px;
+  }
+  .navbar .navbar_dropdown-btn::before { display: none; }
+  .navbar .navbar_nav > li.navbar_nav-cta { grid-column: 1 / -1; }
+}
+@media (width < 900px) and (min-width: 500px) and (max-height: 360px) {
+  .navbar .navbar_nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Na bardzo niskim ekranie zachowaj poprzedni kompaktowy rozmiar. */
+  .navbar .navbar_nav > li > a {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 1.0625rem;
+  }
+  .navbar .navbar_nav > li.navbar_nav-cta > a { min-height: 48px; }
+}
+@media (min-width: 900px) {
+  .navbar .navbar_nav-cta-mobile { display: none; }
+}
+
+/* Linki pomocnicze mają inną kolejność w hamburgerze i na desktopie.
+   Ukrycie nieaktywnej grupy usuwa ją również z nawigacji klawiaturą. */
+@media (width < 900px) {
+  body .navbar .navbar_nav > li.navbar_nav-top { display: none; }
+}
+@media (min-width: 900px) {
+  body .navbar .navbar_nav > li.navbar_nav-mobile-only { display: none; }
+}
+
+// Dwurzędowy desktop od 900px: górny pasek 36px i główny 60px.
+// Ta sama wysokość jest wykorzystywana w odsunięciu nagłówka i kotwic.
+@media (min-width: 900px) {
+  body .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 96px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 0;
+    /* Wewnętrzna szerokość maks. 1200px — logo i CTA nie uciekają na brzegi szerokich ekranów. */
+    --ff-nav-side-space: max(24px, calc((100vw - 1200px) / 2));
+    --ff-nav-link-gap: 10px;
+    /* Wspólna szerokość przycisku rezerwacji i obszaru ikon nad nim. */
+    --ff-nav-booking-width: 136px;
+    padding: 0 var(--ff-nav-side-space);
+  }
+
+  body .navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 36px;
+    background: linear-gradient(to bottom, #1a1a1a, #121212);
+    pointer-events: none;
+  }
+
+  body .navbar .navbar_small-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-self: flex-end;
+    justify-content: flex-start;
+    flex: 0 0 110px;
+    width: 110px;
+    height: 60px;
+    padding: 0;
+  }
+  body .navbar .navbar_small-nav-burger { display: none; }
+  body .navbar .navbar_small-nav-home a img { width: 104px; height: 40px; }
+
+  body .navbar .navbar_small-nav-media {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: var(--ff-nav-side-space);
+    left: auto;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ff-nav-booking-width);
+    height: 36px;
+    gap: 10px;
+  }
+  body .navbar .navbar_small-nav-media a { width: 28px; height: 28px; }
+  body .navbar .navbar_small-nav-media img { width: 19px; height: 19px; }
+  body .navbar .navbar_nav-big-media { display: none; }
+
+  body .navbar .navbar_nav-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    align-items: stretch;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 96px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+  body .navbar .navbar_nav {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 96px;
+    padding: 0;
+    /* Identyczny odstęp w obu rzędach, zmieniający się przy szerokości 1100/1200px. */
+    gap: 0 var(--ff-nav-link-gap);
+  }
+  body .navbar .navbar_nav::before {
+    content: '';
+    order: 0;
+    flex: 0 0 100%;
+    height: 0;
+  }
+  body .navbar .navbar_nav > li {
+    width: auto;
+    flex: 0 0 auto;
+    height: 60px;
+    order: 1;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  body .navbar .navbar_nav > li.navbar_nav-top {
+    order: -1;
+    height: 36px;
+    margin: 0;
+  }
+  /* Oba rzędy zachowują wspólną oś; CTA nie przesuwa grupy linków. */
+  body .navbar .navbar_nav > li.navbar_dropdown.treatment { margin-left: 0; }
+  body .navbar .navbar_nav > li.navbar_nav-cta {
+    position: absolute;
+    top: 36px;
+    right: var(--ff-nav-side-space);
+    height: 60px;
+    margin-left: 0;
+  }
+  body .navbar .navbar_nav > li::after { display: none; }
+  body .navbar .navbar_nav > li > a,
+  body .navbar .navbar_dropdown-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 44px;
+    /* Powiększenie obszaru klikania o 6 px po każdej stronie głównych linków. */
+    padding: 0 6px !important;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: #fff;
+    background: none;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, .2);
+  }
+  body .navbar .navbar_nav > li.navbar_nav-top > a {
+    height: 36px;
+    min-height: 36px;
+    /* Tak jak w dolnym rzędzie: większy obszar klikania bez zmiany odstępu gap. */
+    padding: 0 6px !important;
+    font-size: 16px;
+    text-shadow: none;
+  }
+  body .navbar .navbar_nav > li > a:hover,
+  body .navbar .navbar_nav > li > a:focus-visible,
+  body .navbar .navbar_dropdown-btn:hover,
+  body .navbar .navbar_dropdown-btn:focus-visible { color: #001e32; }
+  body .navbar .navbar_nav > li.navbar_nav-top > a:hover,
+  body .navbar .navbar_nav > li.navbar_nav-top > a:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,.16);
+  }
+  /* Wyraźniejszy hover CTA w nawigacji desktopowej bez zmiany wymiarów. */
+  body .navbar .navbar_nav > li.navbar_nav-cta > a {
+    width: var(--ff-nav-booking-width);
+    min-height: 38px;
+    padding: 0 16px !important;
+    border-radius: 8px;
+    background: #fff;
+    color: #064d78;
+    font-weight: 700;
+    text-shadow: none;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  body .navbar .navbar_nav > li.navbar_nav-cta > a:hover {
+    background: #b8e8ff;
+    color: #003c5f;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+  }
+  body .navbar .navbar_nav > li.navbar_nav-cta > a:focus-visible {
+    background: #b8e8ff;
+    color: #003c5f;
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  body .navbar .navbar_dropdown-btn { gap: 3px; }
+  body .navbar .navbar_dropdown-btn::before { display: none !important; }
+  body .navbar .navbar_dropdown-btn .arrow-next { width: 17px; height: 17px; }
+
+  body .navbar .navbar_dropdown-menu,
+  body .navbar .navbar_dropdown:hover .navbar_dropdown-menu,
+  body .navbar .navbar_dropdown:focus-within .navbar_dropdown-menu,
+  body .navbar .navbar_dropdown.is-open .navbar_dropdown-menu {
+    position: absolute;
+    /* Równo pod dolną krawędzią dwurzędowej nawigacji, bez nachodzenia na pasek. */
+    top: 100%;
+    left: 50%;
+    width: 350px;
+    max-width: min(350px, calc(100vw - 24px));
+    transform: translateX(-50%);
+  }
+  body .navbar .navbar_dropdown-menu {
+    max-height: min(75vh, 700px);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  body .navbar .navbar_dropdown:hover .navbar_dropdown-menu,
+  body .navbar .navbar_dropdown:focus-within .navbar_dropdown-menu,
+  body .navbar .navbar_dropdown.is-open .navbar_dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  body .navbar .navbar_dropdown:focus-within .navbar_dropdown-btn,
+  body .navbar .navbar_dropdown.is-open .navbar_dropdown-btn { color: #001e32; }
+  body .navbar .navbar_dropdown:focus-within .navbar_dropdown-btn .arrow-next,
+  body .navbar .navbar_dropdown.is-open .navbar_dropdown-btn .arrow-next {
+    transform: rotate(180deg);
+    filter: brightness(0);
+  }
+}
+
+/* Wspólny gap obu rzędów: 900–999: 10px, 1000–1099: 20px, 1100–1199: 30px, od 1200: 45px. */
+@media (min-width: 1000px) {
+  body .navbar { --ff-nav-link-gap: 20px; }
+}
+@media (min-width: 1100px) {
+  body .navbar { --ff-nav-link-gap: 30px; }
+}
+@media (min-width: 1200px) {
+  body .navbar { --ff-nav-link-gap: 45px; }
+}

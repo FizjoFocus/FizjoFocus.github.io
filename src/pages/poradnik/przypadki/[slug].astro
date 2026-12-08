@@ -1,0 +1,57 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../../layouts/MethodLayout.astro';
+import { getPublishedPatientCases } from '../../../data/patientCases';
+import type { PatientCase } from '../../../data/patientCases';
+import '../../../styles/pages/poradnik.scss';
+
+export const getStaticPaths = (() => getPublishedPatientCases().map(story => ({
+  params: { slug: story.slug },
+  props: { story }
+}))) satisfies GetStaticPaths;
+
+const { story } = Astro.props as { story: PatientCase };
+const formatDate = (s: string) => new Intl.DateTimeFormat('pl-PL', {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'))+' r.';
+---
+<Layout title={`${story.title} – opis przypadku | Fizjo Focus`} description={story.excerpt}>
+  <article class="ff-simple-page ff-guide ff-guide--post">
+    <header class="ff-guide__hero">
+      <p class="ff-guide__eyebrow ff-eyebrow"><a href="/poradnik/">Poradnik Fizjo Focus</a> · Historia z praktyki</p>
+      <h1 class="ff-page-title">{story.title}</h1>
+      <p class="ff-guide__lead">{story.excerpt}</p>
+      <p class="ff-guide__hero-note">Opis przypadku udostępniony za zgodą pacjenta. Zmieniono lub pominięto szczegóły mogące pozwolić na identyfikację osoby.</p>
+      <p class="ff-guide__hero-note">Opracowanie: <a href="/o-mnie/">mgr Paweł Kozyra</a>, fizjoterapeuta PWZFz 66039. Publikacja: <time datetime={story.datePublished}>{formatDate(story.datePublished)}</time>.</p>
+    </header>
+
+    <section aria-labelledby="case-start">
+      <h2 id="case-start" class="ff-content-title">Z czym pacjent zgłosił się na wizytę?</h2>
+      <p>{story.startingPoint}</p>
+    </section>
+    <section aria-labelledby="case-exam">
+      <h2 id="case-exam" class="ff-content-title">Co wykazało badanie?</h2>
+      <ul>{story.assessment.map(f => <li>{f}</li>)}</ul>
+    </section>
+    <section aria-labelledby="case-treatment">
+      <h2 id="case-treatment" class="ff-content-title">Jak wyglądało postępowanie?</h2>
+      <ul>{story.treatment.map(f => <li>{f}</li>)}</ul>
+    </section>
+    <section aria-labelledby="case-course">
+      <h2 id="case-course" class="ff-content-title">Przebieg i liczba wizyt</h2>
+      <p>{story.course}</p>
+    </section>
+    <section aria-labelledby="case-result">
+      <h2 id="case-result" class="ff-content-title">Co zmieniło się u pacjenta?</h2>
+      <p>{story.result}</p>
+    </section>
+    <section class="ff-guide__summary" aria-labelledby="case-limits">
+      <h2 id="case-limits" class="ff-content-title">Ograniczenia tej historii</h2>
+      <p>{story.limitations}</p>
+      <p>To opis jednostkowego przypadku, a nie dowód skuteczności określonej metody. Nie oznacza, że u innej osoby można oczekiwać takiego samego rezultatu.</p>
+    </section>
+    <nav class="ff-guide__bottom-links" aria-label="Nawigacja">
+      <a href="/poradnik/">← Wróć do poradnika</a>
+      <a href="/o-mnie/">O fizjoterapeucie</a>
+      <a href="/umow-wizyte/">Umów wizytę</a>
+    </nav>
+  </article>
+</Layout>

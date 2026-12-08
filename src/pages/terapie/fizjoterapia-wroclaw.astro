@@ -1,120 +1,25 @@
 ---
-    import Layout from '../../layouts/therapieslayout.astro';
+import { officeVisitPrice } from '../../lib/siteIdentity';
+    import Layout from '../../layouts/TherapyLayout.astro';
 ---
 
 <Layout
-  title="Fizjoterapia Wrocław – gabinet i dojazd | Fizjo Focus"
-  description="Indywidualna fizjoterapia we Wrocławiu. Pomoc w bólu, ograniczeniu ruchomości, przeciążeniach i powrocie do sprawności. Umów wizytę."
-  schema='
-{
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  "name": "Fizjo Focus Fizjoterapia – Paweł Kozyra",
-  "url": "https://www.fizjofocus.com/",
-  "logo": "https://www.fizjofocus.com/img/LOGO_header.svg",
-  "image": [
-    "https://www.fizjofocus.com/img/og/og-image.png"
-  ],
-  "telephone": "+48661228200",
-  "priceRange": "200 PLN",
-  "founder": {
-    "@type": "Person",
-    "name": "Paweł Kozyra",
-    "jobTitle": "Fizjoterapeuta"
-  },
-  "sameAs": [
-        "https://www.facebook.com/profile.php?id=100085838256435",
-        "https://www.znanylekarz.pl/pawel-kozyra/fizjoterapeuta/wroclaw",
-        "https://www.google.com/maps/place/Fizjo+Focus+Fizjoterapia+-+Pawe%C5%82+Kozyra/@51.1039286,17.0837197,17z/data=!3m1!4b1!4m6!3m5!1s0x470fe938b7021b3d:0xe8415d05c8d16e53!8m2!3d51.1039253!4d17.0862946!16s%2Fg%2F11myjzr96v"
-      ],
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "ul. Zygmunta Wróblewskiego 25",
-    "addressLocality": "Wrocław",
-    "postalCode": "51-657",
-    "addressCountry": "PL"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 51.1039253, 
-    "longitude": 17.0862946
-  },
-  "areaServed": {
-    "@type": "City",
-    "name": "Wrocław"
-  },
-  "medicalSpecialty": [
-    "Physiotherapy",
-    "Neurology"
-  ],
-  "knowsAbout": [
-    "Fizjoterapia ortopedyczna",
-    "Fizjoterapia neurologiczna",
-    "Rehabilitacja po urazach",
-    "Ból kręgosłupa",
-    "Terapia manualna",
-    "P-DTR",
-    "NeuroSeminars",
-    "PNF",
-    "DNS",
-    "Masaż tkanek głębokich"
-  ],
-
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Usługi fizjoterapeutyczne",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Fizjoterapia indywidualna"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Rehabilitacja ortopedyczna"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Fizjoterapia neurologiczna"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Terapia manualna"
-        }
-      }
-    ]
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-    ],
-    "opens": "07:00",
-    "closes": "21:00"
-  }
-} '
+  title="Fizjoterapia prywatnie Wrocław – pierwsza wizyta | Fizjo Focus"
+  description={`Fizjoterapia prywatnie we Wrocławiu: pierwsza wizyta, wywiad, badanie i plan postępowania. Gabinet przy ul. Wróblewskiego 25, wizyta ${officeVisitPrice} zł.`}
 >
 
 <section class="therapies-page-detail">
     <div class="container">
         <header class="therapies-page-header">
-            <h1>Fizjoterapia Wrocław – indywidualna pomoc w&nbsp;odzyskaniu sprawności</h1>
+            <h1 class="ff-page-title">Fizjoterapia prywatnie Wrocław – jak wygląda pierwsza wizyta?</h1>
         </header>
 
-        <div class="therapies-text-main">           
+        <div class="therapies-text-main">
             <p>Ból, ograniczenie ruchomości lub nawracające przeciążenia mogą utrudniać codzienne funkcjonowanie, pracę i&nbsp;aktywność fizyczną. W&nbsp;gabinecie Fizjo&nbsp;Focus we Wrocławiu pomagam pacjentom znaleźć możliwe przyczyny występujących dolegliwości oraz stopniowo odzyskać większą swobodę ruchu.</p>
 
-            <p>Nie korzystam z&nbsp;jednego, identycznego schematu terapii dla wszystkich. Sposób pracy dobieram indywidualnie na podstawie rozmowy, badania funkcjonalnego, obserwacji ruchu oraz reakcji organizmu na zastosowane techniki.</p>
+            <p>Nie korzystam z&nbsp;jednego, identycznego schematu terapii dla wszystkich. Sposób pracy dobieram na podstawie rozmowy, badania funkcjonalnego, obserwacji ruchu i&nbsp;reakcji na zastosowane techniki.</p>
+
+            <p>Na tej podstronie opisuję praktyczną stronę <strong>prywatnej wizyty fizjoterapeutycznej</strong>: przygotowanie, przebieg badania oraz możliwe dalsze postępowanie. Przyjmuję w gabinecie Fizjo&nbsp;Focus przy ul. Wróblewskiego 25 we Wrocławiu. Cena wizyty w&nbsp;gabinecie wynosi {officeVisitPrice}&nbsp;zł. Termin możesz wybrać w&nbsp;<a href="/umow-wizyte/">kalendarzu rezerwacji online</a>.</p>
         </div>
 
         <div class="cta-block">
@@ -122,7 +27,7 @@
                 <p class="cta-block_title">Masz ból lub problem z&nbsp;poruszaniem się?</p>
                 <p class="cta-block_text">Umów konsultację fizjoterapeutyczną we Wrocławiu.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
@@ -130,22 +35,22 @@
         <div class="therapies-content">
             <div class="therapies-text-content">
                 <div class="section-title">
-                    <h2>W&nbsp;jakich sytuacjach może pomóc fizjoterapia?</h2>
+                    <h2 class="ff-content-title">W&nbsp;jakich sytuacjach może pomóc fizjoterapia?</h2>
                 </div>
 
                 <p>Na wizytę warto zgłosić się nie tylko po poważnym urazie. Fizjoterapia może być pomocna także wtedy, gdy dolegliwości rozwijają się stopniowo, nawracają lub pojawiają się podczas wykonywania określonych ruchów.</p>
 
                 <p class="small-header">Pracuję między innymi z&nbsp;pacjentami, u&nbsp;których występują:</p>
-                
-                <ul> 
-                    <li>bóle kręgosłupa, szyi i&nbsp;okolicy lędźwiowej,</li> 
-                    <li>dolegliwości barków, bioder, kolan i&nbsp;innych stawów,</li> 
-                    <li>nadmierne napięcie mięśniowe,</li> 
-                    <li>ograniczenie ruchomości i&nbsp;uczucie sztywności,</li> 
-                    <li>przeciążenia związane z&nbsp;pracą lub aktywnością sportową,</li> 
-                    <li>problemy po urazach i&nbsp;okresach unieruchomienia,</li> 
-                    <li>zaburzenia koordynacji, stabilizacji lub kontroli ruchu,</li> 
-                    <li>nawracające dolegliwości, które utrudniają normalne funkcjonowanie.</li> 
+
+                <ul>
+                    <li>bóle kręgosłupa, szyi i&nbsp;okolicy lędźwiowej,</li>
+                    <li>dolegliwości barków, bioder, kolan i&nbsp;innych stawów,</li>
+                    <li>nadmierne napięcie mięśniowe,</li>
+                    <li>ograniczenie ruchomości i&nbsp;uczucie sztywności,</li>
+                    <li>przeciążenia związane z&nbsp;pracą lub aktywnością sportową,</li>
+                    <li>problemy po urazach i&nbsp;okresach unieruchomienia,</li>
+                    <li>zaburzenia koordynacji, stabilizacji lub kontroli ruchu,</li>
+                    <li>nawracające dolegliwości, które utrudniają normalne funkcjonowanie.</li>
                 </ul>
 
                 <p>Każdy przypadek wymaga indywidualnej oceny. Podobne objawy mogą wynikać z&nbsp;różnych zaburzeń funkcjonalnych, dlatego istotnym elementem pierwszej wizyty jest dokładne zebranie informacji i&nbsp;sprawdzenie sposobu poruszania się pacjenta.</p>
@@ -155,47 +60,61 @@
         <div class="therapies-content">
             <div class="therapies-text-content" >
                 <div class="section-title">
-                    <h2>Jak przebiega wizyta fizjoterapeutyczna?</h2>
+                    <h2 class="ff-content-title">Jak wygląda pierwsza prywatna wizyta u&nbsp;fizjoterapeuty?</h2>
                 </div>
 
-                <h3>Rozmowa i&nbsp;ocena problemu</h3>
 
-                <p>Pierwsze spotkanie rozpoczynam od rozmowy dotyczącej występujących objawów, wcześniejszych urazów, aktywności fizycznej, charakteru pracy oraz sytuacji, w&nbsp;których dolegliwości się nasilają.</p>
-
-                <p>Następnie przeprowadzam badanie funkcjonalne. Sprawdzam między innymi zakres ruchu, napięcie tkanek, kontrolę motoryczną, siłę, stabilizację i&nbsp;reakcję organizmu na określone bodźce.</p>
-
-                <h3>Indywidualnie dobrana terapia</h3>
-
-                <p>Na podstawie uzyskanych informacji dobieram techniki odpowiadające aktualnym potrzebom pacjenta. W&nbsp;zależności od problemu terapia może obejmować pracę manualną, oddziaływanie na tkanki miękkie, ćwiczenia, reedukację ruchową oraz metody ukierunkowane na funkcjonowanie układu nerwowego.</p>
-
-                <h3>Zalecenia do samodzielnej pracy</h3>
-
-                <p>W&nbsp;razie potrzeby pacjent otrzymuje ćwiczenia lub wskazówki do wykonywania poza gabinetem. Ich zadaniem jest utrwalanie uzyskanych efektów, poprawa kontroli ruchu i&nbsp;stopniowe zwiększanie możliwości organizmu.</p>
+                <ol class="ff-process-steps">
+                  <li class="ff-process-steps__item">
+                    <div class="ff-process-steps__content">
+                      <h3 class="ff-process-steps__title">Rozmowa o&nbsp;problemie</h3>
+                      <span class="ff-process-steps__description">Pierwsze spotkanie rozpoczynam od rozmowy dotyczącej występujących objawów, wcześniejszych urazów, aktywności fizycznej, charakteru pracy oraz sytuacji, w&nbsp;których dolegliwości się nasilają.</span>
+                    </div>
+                  </li>
+                  <li class="ff-process-steps__item">
+                    <div class="ff-process-steps__content">
+                      <h3 class="ff-process-steps__title">Badanie funkcjonalne</h3>
+                      <span class="ff-process-steps__description">Następnie przeprowadzam badanie funkcjonalne. Sprawdzam między innymi zakres ruchu, napięcie tkanek, kontrolę motoryczną, siłę, stabilizację i&nbsp;reakcję organizmu na określone bodźce.</span>
+                    </div>
+                  </li>
+                  <li class="ff-process-steps__item">
+                    <div class="ff-process-steps__content">
+                      <h3 class="ff-process-steps__title">Indywidualnie dobrana terapia</h3>
+                      <span class="ff-process-steps__description">Na podstawie uzyskanych informacji dobieram techniki odpowiadające aktualnym potrzebom pacjenta. W&nbsp;zależności od problemu terapia może obejmować pracę manualną, oddziaływanie na tkanki miękkie, ćwiczenia, reedukację ruchową oraz metody ukierunkowane na funkcjonowanie układu nerwowego.</span>
+                    </div>
+                  </li>
+                  <li class="ff-process-steps__item">
+                    <div class="ff-process-steps__content">
+                      <h3 class="ff-process-steps__title">Zalecenia do samodzielnej pracy</h3>
+                      <span class="ff-process-steps__description">W&nbsp;razie potrzeby pacjent otrzymuje ćwiczenia lub wskazówki do wykonywania poza gabinetem. Ich zadaniem jest utrwalanie uzyskanych efektów, poprawa kontroli ruchu i&nbsp;stopniowe zwiększanie możliwości organizmu.</span>
+                    </div>
+                  </li>
+                </ol>
 
                 <div class="section-title">
-                    <h2>Metody wykorzystywane w&nbsp;fizjoterapii</h2>
+                    <h2 class="ff-content-title">Metody wykorzystywane w&nbsp;fizjoterapii</h2>
                 </div>
 
                 <p>Podczas terapii korzystam z&nbsp;różnych koncepcji i&nbsp;technik. Dobór metody zależy od wyniku badania, a&nbsp;nie wyłącznie od nazwy rozpoznania lub miejsca występowania bólu.</p>
 
                 <p class="small-header">W&nbsp;swojej pracy wykorzystuję między innymi:</p>
 
-                <ul class="link-list"> 
-                    <li><a href="/metody/pdtr-wroclaw/">P-DTR</a>,</li> 
-                    <li><a href="/metody/neuroseminars-wroclaw/">NeuroSeminars</a>,</li> 
-                    <li><a href="/metody/dns-wroclaw/">Dynamiczną Stabilizację Nerwowo-Mięśniową DNS</a>,</li> 
-                    <li><a href="/metody/pnf-wroclaw/">metodę PNF</a>,</li> 
-                    <li><a href="/metody/terapia-manualna-wroclaw/">terapię manualną</a>,</li> 
-                    <li><a href="/metody/mtg-wroclaw/">masaż tkanek głębokich MTG</a>,</li> 
+                <ul class="link-list">
+                    <li><a href="/metody/pdtr-wroclaw/">P-DTR</a>,</li>
+                    <li><a href="/metody/neuroseminars-wroclaw/">NeuroSeminars</a>,</li>
+                    <li><a href="/metody/dns-wroclaw/">Dynamiczną Stabilizację Nerwowo-Mięśniową DNS</a>,</li>
+                    <li><a href="/metody/pnf-wroclaw/">metodę PNF</a>,</li>
+                    <li><a href="/metody/terapia-manualna-wroclaw/">terapię manualną</a>,</li>
+                    <li><a href="/metody/mtg-wroclaw/">masaż tkanek głębokich MTG</a>,</li>
                     <li><a href="/metody/terapia-miesniowo-powieziowa-wroclaw/">terapię mięśniowo-powięziową</a>,</li>
-                    <li><a href="/metody/trening-rehabilitacyjny-wroclaw/">trening medyczny</a>,</li> 
-                    <li><a href="/metody/masaz-wroclaw/">masaż</a>.</li> 
+                    <li><a href="/metody/trening-rehabilitacyjny-wroclaw/">ćwiczenia rehabilitacyjne</a>,</li>
+                    <li><a href="/metody/masaz-wroclaw/">masaż</a>.</li>
                 </ul>
-                    
+
                 <p>Łączenie różnych metod pozwala spojrzeć na problem szerzej i&nbsp;dopasować postępowanie do aktualnych możliwości pacjenta.</p>
 
                 <div class="section-title">
-                    <h2>Fizjoterapia dopasowana do Twojego celu</h2>
+                    <h2 class="ff-content-title">Fizjoterapia dopasowana do Twojego celu</h2>
                 </div>
 
                 <p>Dla jednej osoby celem terapii będzie zmniejszenie dolegliwości podczas pracy przy biurku. Dla innej – odzyskanie możliwości swobodnego chodzenia, powrót do treningów albo poprawa sprawności po urazie.</p>
@@ -203,13 +122,13 @@
                 <p>Plan fizjoterapii ustalam indywidualnie. W&nbsp;trakcie kolejnych spotkań oceniam reakcję organizmu i&nbsp;w&nbsp;razie potrzeby modyfikuję stosowane techniki oraz ćwiczenia.</p>
 
                 <div class="section-title">
-                    <h2>Umów fizjoterapię we Wrocławiu</h2>
+                    <h2 class="ff-content-title">Umów prywatną wizytę fizjoterapeutyczną we Wrocławiu</h2>
                 </div>
 
                 <p>Nie musisz czekać, aż dolegliwości zaczną całkowicie ograniczać Twoją aktywność. Wczesna ocena problemu pozwala ustalić, jakie działania będą w&nbsp;danej sytuacji najbardziej odpowiednie.</p>
 
                 <p>Przyjmuję pacjentów w&nbsp;gabinecie we Wrocławiu. Po wcześniejszym uzgodnieniu możliwa jest również wizyta domowa.</p>
-   
+
             </div>
         </div>
 
@@ -220,7 +139,7 @@
                 <p class="cta-block_title">Skontaktuj się ze mną i&nbsp;opisz, z&nbsp;jakim problemem się zmagasz.</p>
                 <p class="cta-block_text">Umów konsultację fizjoterapeutyczną we Wrocławiu.</p>
                 <div class="cta-block_actions">
-                    <a href="/#kontakt" class="btn-cta-primary">Skontaktuj się ze mną!</a>
+                    <a href="/umow-wizyte/" class="btn-cta-primary">Umów wizytę online</a>
                 </div>
             </div>
         </div>
@@ -229,42 +148,40 @@
 
         <section id="faq" class="faq">
             <div class="section-title">
-                <h2>Najczęściej zadawane pytania</h2>
+                <h2 class="ff-section-title">Najczęściej zadawane pytania</h2>
             </div>
             <div class="faq_container" id="faqContainer">
                 <div class="faq_container-item">
                     <h3>Jak przygotować się do pierwszej wizyty?</h3>
-                    <button class="faq_container-item-btn" aria-label="Przeczytaj o z jakimi problemami pracuję"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Jak przygotować się do pierwszej wizyty?" aria-expanded="false" aria-controls="faq-b8b645c-1"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-b8b645c-1" aria-hidden="true" inert>
                     <div class="scroll-container">
-                        <p>Zabierz posiadaną dokumentację medyczną i&nbsp;wyniki badań związane z aktualnym problemem. Warto założyć wygodny strój, który umożliwi wykonanie podstawowych testów ruchowych.</p>
+                        <p>Zabierz posiadaną dokumentację medyczną i&nbsp;wyniki badań związane z&nbsp;aktualnym problemem. Warto założyć wygodny strój, który umożliwi wykonanie podstawowych testów ruchowych.</p>
                     </div>
                 </div>
                 <div class="faq_container-item">
                     <h3>Ile wizyt będzie potrzebnych?</h3>
-                    <button class="faq_container-item-btn"
-                        aria-label="Przeczytaj o dlaczego fizjoterapia często nie działa"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Ile wizyt będzie potrzebnych?" aria-expanded="false" aria-controls="faq-b8b645c-2"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-b8b645c-2" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Liczba spotkań zależy od rodzaju problemu, czasu jego trwania, stanu funkcjonalnego i&nbsp;reakcji organizmu na terapię. Wstępny plan dalszego postępowania można określić po przeprowadzeniu pierwszej wizyty.</p>
                     </div>
                 </div>
                 <div class="faq_container-item">
                     <h3>Czy podczas wizyty otrzymam ćwiczenia?</h3>
-                    <button class="faq_container-item-btn"
-                        aria-label="Przeczytaj o Jak wygląda terapia - krok po kroku"><img
-                            src="/icons/circle-down-solid-full.svg" alt="Ikona strzałki"></button>
+                    <button class="faq_container-item-btn" type="button" aria-label="Pytanie: Czy podczas wizyty otrzymam ćwiczenia?" aria-expanded="false" aria-controls="faq-b8b645c-3"><img
+                            src="/icons/circle-down-solid-full.svg" alt="" aria-hidden="true"></button>
                 </div>
-                <div class="faq_container-item-text">
+                <div class="faq_container-item-text" id="faq-b8b645c-3" aria-hidden="true" inert>
                     <div class="scroll-container">
                         <p>Jeżeli ćwiczenia będą odpowiednim elementem postępowania, zostaną indywidualnie dobrane i&nbsp;wyjaśnione. Ich zakres może zmieniać się wraz z&nbsp;postępami terapii.</p>
                     </div>
                 </div>
-                
+
             </div>
         </section>
 
