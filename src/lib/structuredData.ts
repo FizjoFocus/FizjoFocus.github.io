@@ -10,7 +10,7 @@ import {
 const siteMap = 'https://www.google.com/maps/search/?api=1&query=Fizjo%20Focus%20Fizjoterapia%20-%20Pawe%C5%82%20Kozyra%2C%20Zygmunta%20Wr%C3%B3blewskiego%2025%2C%2051-627%20Wroc%C5%82aw%2C%20Polska&query_place_id=ChIJPRsCtzjpD0cRU27RyAVdQeg';
 
 const siteBusiness = {
-  '@type': ['MedicalBusiness', 'Physiotherapy'],
+  '@type': 'MedicalBusiness',
   '@id': businessId,
   name: businessName,
   url: base + '/',
@@ -21,7 +21,6 @@ const siteBusiness = {
   priceRange: `${officeVisitPrice}–${homeVisitPrice} PLN`,
   address: { '@type': 'PostalAddress', ...businessAddress },
   geo: { '@type': 'GeoCoordinates', latitude: 51.1039253, longitude: 17.0862946 },
-  medicalSpecialty: 'https://schema.org/Physiotherapy',
   areaServed: ['Wrocław', 'Kiełczów', 'Wilczyce', 'Łany'],
   founder: { '@id': personId },
   hasMap: siteMap,
